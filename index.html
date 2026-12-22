@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikivi Manase · 事业发展预测与决策辅助</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            sand: '#F6F4EF',
+            'sand-dark': '#111518',
+            surface: '#FFFFFF',
+            'surface-dark': '#192025',
+            hairline: '#E5E0D5',
+            'hairline-dark': '#2A333A',
+            jade: {
+              50: '#EEF5F3',
+              100: '#D9EAE5',
+              200: '#B5D5CC',
+              500: '#2E6F63',
+              600: '#1F564D',
+              700: '#17433C',
+              800: '#10312C',
+              900: '#0B221F'
+            },
+            brass: {
+              50: '#FBF7EE',
+              100: '#F4EBD7',
+              200: '#E5D3AD',
+              500: '#B48B4B',
+              600: '#936F36'
+            },
+            ink: {
+              900: '#1A2126',
+              800: '#273138',
+              700: '#3B454D',
+              500: '#657078',
+              400: '#8A949C'
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif SC"', '"Songti SC"', '"STSong"', 'Georgia', 'serif'],
+            sans: ['"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', '"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- 高精度定气法历法库（主备双 CDN 自动容灾） -->
+  <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.6.12/lunar.min.js"
+    onerror="var s=document.createElement('script');s.src='https://unpkg.com/lunar-javascript@1.6.12/lunar.min.js';document.head.appendChild(s);"></script>
+  <!-- 高清长图导出库（主备双 CDN 自动容灾） -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"
+    onerror="var s=document.createElement('script');s.src='https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js';document.head.appendChild(s);"></script>
+
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(31, 86, 77, 0.25); border-radius: 999px; }
+
+    .elev-card {
+      box-shadow: 0 2px 18px rgba(17, 36, 33, 0.045);
+    }
+    .dark .elev-card {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
+    }
+    .step-badge {
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="bg-sand dark:bg-sand-dark text-ink-900 dark:text-stone-100 font-sans antialiased min-h-screen transition-colors duration-300">
+
+  <!-- 全局轻提示 Toast -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-jade-700 dark:bg-jade-500 text-white text-sm shadow-lg opacity-0 pointer-events-none transition-all duration-300 max-w-[92vw] text-center"></div>
+
+  <div class="max-w-3xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10">
+
+    <!-- ==================== 顶部品牌与引导页眉 ==================== -->
+    <header class="relative text-center mb-7 sm:mb-9">
+      <button id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="切换浅色或深色主题"
+        class="no-print absolute right-0 top-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark shadow-sm flex items-center justify-center text-jade-600 dark:text-brass-200 hover:scale-105 active:scale-95 transition">
+        <span id="themeIcon" class="text-base leading-none">☾</span>
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brass-50 dark:bg-jade-900/60 text-brass-600 dark:text-brass-200 border border-brass-200/80 dark:border-jade-700 text-[11px] sm:text-xs tracking-[0.14em] mb-3">
+        <span>VIKIVI MANASE</span>
+        <span>·</span>
+        <span>事业建议</span>
+        <span>·</span>
+        <span>发展预测</span>
+        <span>·</span>
+        <span>决策辅助</span>
+      </div>
+
+      <h1 class="font-serif text-2xl sm:text-[30px] font-bold tracking-wide text-ink-900 dark:text-stone-50 leading-snug">
+        个人事业节律与决策辅助评估
+      </h1>
+      <p class="text-xs sm:text-sm text-ink-500 dark:text-stone-400 mt-2 max-w-xl mx-auto leading-relaxed">
+        结合出生时间节律与你当下的真实工作处境，客观梳理顺手的行业方向、近一年状态回顾、未来一年发展基调与近 4 个月行动节奏，不做武断猜测，只给务实参考。
+      </p>
+    </header>
+
+    <!-- 历法库加载异常处理条 -->
+    <div id="libErrorBanner" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-sm">
+      历法校准组件加载受限，请检查网络连接后刷新页面重试。
+    </div>
+
+    <!-- ==================== 输入表单区（两步式决策采集，严格零预设） ==================== -->
+    <section id="inputSection" class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-4 sm:p-7 mb-6">
+
+      <!-- 步骤 01：出生时间与地点校准 -->
+      <div class="mb-7 pb-6 border-b border-hairline dark:border-hairline-dark">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="step-badge inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-jade-600 text-white text-[11px] font-semibold tracking-wider">STEP 01</span>
+              <h2 class="font-serif text-base sm:text-lg font-bold text-ink-900 dark:text-stone-50">填写出生信息，校准个人时间节律</h2>
+            </div>
+            <p class="text-xs text-ink-400 dark:text-stone-400 mt-1">系统会自动依据出生地经度与历史夏令时换算真实太阳时间，确保周期节点不偏移。</p>
+          </div>
+        </div>
+
+        <!-- 阳历 / 阴历切换 -->
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          <button type="button" id="tabSolar" onclick="setCalendarType('solar')"
+            class="py-2.5 rounded-xl text-sm font-medium transition-all border">阳历（公历）</button>
+          <button type="button" id="tabLunar" onclick="setCalendarType('lunar')"
+            class="py-2.5 rounded-xl text-sm font-medium transition-all border">阴历（农历）</button>
+        </div>
+
+        <!-- 年 / 月 / 日 / 时 / 分 -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3 mb-3">
+          <div>
+            <label for="inputYear" class="block text-xs text-ink-500 dark:text-stone-400 mb-1">出生年份 <span class="text-rose-500">*</span></label>
+            <select id="inputYear" onchange="onDateInputChange()"
+              class="w-full px-3 py-2.5 rounded-xl bg-sand/75 dark:bg-stone-800/75 border border-hairline dark:border-hairline-dark text-sm focus:outline-none focus:ring-2 focus:ring-jade-600/35"></select>
+          </div>
+          <div>
+            <label for="inputMonth" class="block text-xs text-ink-500 dark:text-stone-400 mb-1">出生月份 <span class="text-rose-500">*</span></label>
+            <select id="inputMonth" onchange="onDateInputChange()"
+              class="w-full px-3 py-2.5 rounded-xl bg-sand/75 dark:bg-stone-800/75 border border-hairline dark:border-hairline-dark text-sm focus:outline-none focus:ring-2 focus:ring-jade-600/35"></select>
+          </div>
+          <div>
+            <label for="inputDay" class="block text-xs text-ink-500 dark:text-stone-400 mb-1">出生日期 <span class="text-rose-500">*</span></label>
+            <select id="inputDay" onchange="onDateInputChange()"
+              class="w-full px-3 py-2.5 rounded-xl bg-sand/75 dark:bg-stone-800/75 border border-hairline dark:border-hairline-dark text-sm focus:outline-none focus:ring-2 focus:ring-jade-600/35"></select>
+          </div>
+          <div id="hourFieldWrap">
+            <label for="inputHour" class="block text-xs text-ink-500 dark:text-stone-400 mb-1">小时 (00–23) <span class="text-rose-500">*</span></label>
+            <select id="inputHour" onchange="onDateInputChange()"
+              class="w-full px-3 py-2.5 rounded-xl bg-sand/75 dark:bg-stone-800/75 border border-hairline dark:border-hairline-dark text-sm focus:outline-none focus:ring-2 focus:ring-jade-600/35"></select>
+          </div>
+          <div id="minuteFieldWrap" class="col-span-2 sm:col-span-1">
+            <label for="inputMinute" class="block text-xs text-ink-500 dark:text-stone-400 mb-1">分钟 (00–59) <span class="text-rose-500">*</span></label>
+            <select id="inputMinute" onchange="onDateInputChange()"
+              class="w-full px-3 py-2.5 rounded-xl bg-sand/75 dark:bg-stone-800/75 border border-hairline dark:border-hairline-dark text-sm focus:outline-none focus:ring-2 focus:ring-jade-600/35"></select>
+          </div>
+        </div>
+
+        <!-- 不确定具体出生时间（三柱降级开关） -->
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-sand/60 dark:bg-stone-800/50 border border-hairline/80 dark:border-hairline-dark text-xs text-ink-700 dark:text-stone-300">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="inputUnknownTime" onchange="onUnknownTimeToggle()" class="w-4 h-4 accent-jade-600 rounded" />
+            <span>记不清具体出生时间（启用基础三柱模式推演）</span>
+          </label>
+          <span id="unknownTimeHint" class="text-[11px] text-ink-400 dark:text-stone-500">尽量填写具体时分，留钱习惯与细节节奏会更贴合</span>
+        </div>
+
+        <!-- 农历闰月勾选 -->
+        <div id="leapMonthRow" class="hidden mb-4 flex flex-wrap items-center gap-2 text-sm text-ink-700 dark:text-stone-300 bg-jade-50/75 dark:bg-jade-900/30 px-3.5 py-2.5 rounded-xl border border-jade-200/70 dark:border-jade-800/60">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="inputIsLeap" onchange="onDateInputChange()" class="w-4 h-4 accent-jade-600 rounded" />
+            <span>所选月份为闰月</span>
+          </label>
+          <span id="leapHintText" class="text-xs text-ink-500 dark:text-stone-400 ml-auto">请先选择农历年份</span>
+        </div>
+
+        <!-- 1986–1991 中国历史夏令时自动识别提示条 -->
+        <div id="dstNoticeBox" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/80 dark:border-amber-700/70 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="text-xs sm:text-sm text-amber-900 dark:text-amber-200 flex items-start gap-2">
+            <span class="text-base leading-none mt-0.5">⏰</span>
+            <span id="dstNoticeText">检测到出生日期落在中国历史夏令时期间，当时钟表拨快了 1 小时。</span>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-amber-950 dark:text-amber-100 cursor-pointer select-none bg-white/85 dark:bg-amber-900/50 px-3 py-1.5 rounded-xl border border-amber-200 dark:border-amber-700">
+            <input type="checkbox" id="inputApplyDst" checked class="w-4 h-4 accent-amber-600 rounded" />
+            <span>-1小时夏令时修正</span>
+          </label>
+        </div>
+
+        <!-- 出生城市与真太阳时坐标（含海外/手动经度支持） -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-4">
+          <div class="sm:col-span-7 relative" id="cityPickerWrap">
+            <div class="flex items-center justify-between mb-1">
+              <label for="inputCitySearch" class="block text-xs text-ink-500 dark:text-stone-400">出生地点（支持全国省/市/县搜索）<span class="text-rose-500">*</span></label>
+              <button type="button" onclick="selectCustomLng()" class="text-[11px] text-jade-600 dark:text-jade-200 hover:underline font-medium">海外 / 手动输经度</button>
+            </div>
+            <div class="relative">
+              <input type="text" id="inputCitySearch" autocomplete="off"
+                placeholder="输入省/市/县关键词（如：上海、成都、喀什、义乌）"
+                onfocus="openCityDropdown()" oninput="onCitySearchInput()"
+                class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-sand/75 dark:bg-stone-800/75 border border-hairline dark:border-hairline-dark text-sm focus:outline-none focus:ring-2 focus:ring-jade-600/35" />
+              <button type="button" id="clearCityBtn" onclick="clearCitySelection()" aria-label="清除所选城市"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-stone-200/80 dark:bg-stone-700 text-stone-500 dark:text-stone-300 text-xs leading-none flex items-center justify-center hover:bg-stone-300 dark:hover:bg-stone-600">×</button>
+            </div>
+            <input type="hidden" id="inputCity" value="" />
+            <div id="cityDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 max-h-64 overflow-y-auto rounded-2xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark shadow-xl divide-y divide-hairline/60 dark:divide-hairline-dark/70"></div>
+          </div>
+
+          <!-- 自定义/海外经度与时区 -->
+          <div id="customLngWrap" class="hidden sm:col-span-5 grid grid-cols-2 gap-2">
+            <div>
+              <label for="inputLongitude" class="block text-xs text-ink-500 dark:text-stone-400 mb-1">经度 (东正西负) <span class="text-rose-500">*</span></label>
+              <input type="number" id="inputLongitude" step="0.01" min="-180" max="180" placeholder="如 113.26 或 -118.24"
+                class="w-full px-2.5 py-2.5 rounded-xl bg-sand/75 dark:bg-stone-800/75 border border-hairline dark:border-hairline-dark text-sm focus:outline-none focus:ring-2 focus:ring-jade-600/35" />
+            </div>
+            <div>
+              <label for="inputTimezone" class="block text-xs text-ink-500 dark:text-stone-400 mb-1">出生地时区</label>
+              <select id="inputTimezone"
+                class="w-full px-2 py-2.5 rounded-xl bg-sand/75 dark:bg-stone-800/75 border border-hairline dark:border-hairline-dark text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-jade-600/35"></select>
+            </div>
+          </div>
+
+          <div id="selectedLngInfoWrap" class="sm:col-span-5 flex items-end">
+            <div id="selectedLngInfo" class="w-full px-3.5 py-2.5 rounded-xl bg-sand/50 dark:bg-stone-800/50 border border-hairline/80 dark:border-hairline-dark text-xs text-ink-500 dark:text-stone-400 truncate">
+              搜索并点选城市，自动换算真太阳时
+            </div>
+          </div>
+        </div>
+
+        <!-- 性别与晚子时 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-ink-500 dark:text-stone-400 mb-1">性别（用于确定大周期运行方向）<span class="text-rose-500">*</span></label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btnMale" onclick="setGender('male')"
+                class="py-2.5 rounded-xl text-sm font-medium transition-all border">男</button>
+              <button type="button" id="btnFemale" onclick="setGender('female')"
+                class="py-2.5 rounded-xl text-sm font-medium transition-all border">女</button>
+            </div>
+          </div>
+          <div id="ziRuleWrap">
+            <label class="block text-xs text-ink-500 dark:text-stone-400 mb-1">23:00–23:59 出生口径（可保持默认）</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-hairline dark:border-hairline-dark bg-sand/75 dark:bg-stone-800/75 text-xs sm:text-sm cursor-pointer select-none">
+                <input type="radio" name="ziRule" value="next" checked class="accent-jade-600" />
+                <span>23:00 换日</span>
+              </label>
+              <label class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-hairline dark:border-hairline-dark bg-sand/75 dark:bg-stone-800/75 text-xs sm:text-sm cursor-pointer select-none">
+                <input type="radio" name="ziRule" value="same" class="accent-jade-600" />
+                <span>区分早晚子时</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 步骤 02：当下事业处境与决策诉求 -->
+      <div class="mb-6">
+        <div class="mb-4">
+          <div class="flex items-center gap-2">
+            <span class="step-badge inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-brass-500 text-white text-[11px] font-semibold tracking-wider">STEP 02</span>
+            <h2 class="font-serif text-base sm:text-lg font-bold text-ink-900 dark:text-stone-50">选择当下工作处境，定制决策参考</h2>
+          </div>
+          <p class="text-xs text-ink-400 dark:text-stone-400 mt-1">同样的时间节律在不同职业身份下的落点不同，请如实勾选以获得贴合现实的建议。</p>
+        </div>
+
+        <!-- 1. 当前核心身份（单选） -->
+        <div class="mb-5">
+          <label class="block text-xs font-medium text-ink-700 dark:text-stone-300 mb-2">当前核心身份（单选）<span class="text-rose-500">*</span></label>
+          <div id="identityGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- 2. 当前核心动作与诉求（多选，限 1–2 项） -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="block text-xs font-medium text-ink-700 dark:text-stone-300">当下最关注的方向或正在考虑的动作（限选 1–2 项）<span class="text-rose-500">*</span></label>
+            <span id="actionCountHint" class="text-[11px] text-ink-400 dark:text-stone-500">已选 0 / 2</span>
+          </div>
+          <div id="actionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- 行内表单校验提示 -->
+      <div id="formErrorMsg" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-xs sm:text-sm"></div>
+
+      <!-- 主提交按钮与重置 -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <button type="button" onclick="runCareerAssessment()"
+          class="sm:col-span-9 py-3.5 rounded-2xl bg-gradient-to-r from-jade-600 to-jade-700 hover:from-jade-700 hover:to-jade-800 text-white font-medium tracking-[0.12em] text-sm sm:text-base shadow-md shadow-jade-700/20 active:scale-[0.99] transition-all">
+          生成个人事业建议与发展预测
+        </button>
+        <button type="button" onclick="resetAll()"
+          class="sm:col-span-3 py-3.5 rounded-2xl bg-sand dark:bg-stone-800 border border-hairline dark:border-hairline-dark text-ink-700 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-700 text-sm font-medium transition">
+          清空重置
+        </button>
+      </div>
+
+      <p id="emptyGuideHint" class="mt-3 text-center text-xs text-ink-400 dark:text-stone-500">
+        所有节律推演均在您的设备本地即时完成，不上传或留存任何个人出生及职业隐私。
+      </p>
+    </section>
+
+    <!-- ==================== 顶部快捷操作栏（生成报告后显示） ==================== -->
+    <div id="topActionBar" class="no-print hidden flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+      <div class="text-xs text-ink-500 dark:text-stone-400">评估报告已生成，支持保存长图或复制文字简报</div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="exportLongImage()"
+          class="px-3.5 py-1.5 rounded-xl bg-jade-600 hover:bg-jade-700 text-white text-xs font-medium shadow-sm transition">
+          一键保存长图
+        </button>
+        <button type="button" onclick="copyBriefReport()"
+          class="px-3.5 py-1.5 rounded-xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark text-jade-700 dark:text-jade-200 hover:bg-jade-50 dark:hover:bg-jade-900/30 text-xs font-medium transition">
+          复制文字简报
+        </button>
+        <button type="button" onclick="resetAll()"
+          class="px-3 py-1.5 rounded-xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark text-ink-500 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs transition">
+          重新评估
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 完整报告与长图导出包裹区（初始隐藏） ==================== -->
+    <div id="exportContainer" class="space-y-5 hidden">
+
+      <!-- 报告顶部概览铭牌 -->
+      <section class="elev-card bg-gradient-to-br from-jade-800 via-jade-700 to-ink-900 text-white rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-brass-500/15 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] tracking-[0.18em] text-brass-200 uppercase font-medium">Vikivi Manase · 事业发展预测与决策辅助</span>
+            <span id="reportDateBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-stone-200 border border-white/15"></span>
+          </div>
+          <h2 id="reportHeadline" class="font-serif text-xl sm:text-2xl font-bold tracking-wide mb-2"></h2>
+          <p id="reportSubMeta" class="text-xs sm:text-sm text-stone-200/90 leading-relaxed"></p>
+          <div id="reportContextTags" class="flex flex-wrap gap-2 mt-3.5"></div>
+          <div id="reportBoundaryNotice" class="hidden mt-3.5 p-3 rounded-xl bg-amber-400/15 border border-amber-300/30 text-xs text-amber-100 leading-relaxed"></div>
+        </div>
+      </section>
+
+      <!-- 模块一：你的做事底色与赚钱习惯 -->
+      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-5 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-jade-600 dark:text-jade-200 text-sm">01</span> 你的做事底色与赚钱习惯
+          </h3>
+          <span class="text-xs text-ink-400 dark:text-stone-400">个人工作说明书</span>
+        </div>
+        <p class="text-xs text-ink-500 dark:text-stone-400 mb-4">先看清自己天生的精力特点和拿结果的方式，做选择才不容易事倍功半。</p>
+        <div id="module1Body" class="space-y-3.5"></div>
+      </section>
+
+      <!-- 模块二：适合你的行业方向与做事方式 -->
+      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-5 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-jade-600 dark:text-jade-200 text-sm">02</span> 适合你的行业方向与做事方式
+          </h3>
+          <span class="text-xs text-ink-400 dark:text-stone-400">顺势定位参考</span>
+        </div>
+        <p class="text-xs text-ink-500 dark:text-stone-400 mb-4">同在一个行业里，做业务、做交付、做管理的体感完全不同，重点在于把长处放在省力的位置上。</p>
+        <div id="module2Body" class="space-y-3.5"></div>
+      </section>
+
+      <!-- 模块三：近一年回顾与未来一年发展预测 -->
+      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-5 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-jade-600 dark:text-jade-200 text-sm">03</span> 近一年回顾与未来一年发展预测
+          </h3>
+          <span id="currentStagePill" class="text-xs px-3 py-1 rounded-full bg-brass-50 dark:bg-brass-600/25 text-brass-600 dark:text-brass-200 border border-brass-200 dark:border-brass-500/40 font-medium"></span>
+        </div>
+        <p class="text-xs text-ink-500 dark:text-stone-400 mb-4">把“心里的紧绷感”与“现实里的实际推进”拆开来看，能帮你分清当下究竟是情绪焦虑，还是客观阻力。</p>
+        <div id="module3Body" class="space-y-4"></div>
+      </section>
+
+      <!-- 模块四：结合你当下处境的决策辅助与建议 -->
+      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-5 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-jade-600 dark:text-jade-200 text-sm">04</span> 结合你当下处境的决策辅助
+          </h3>
+          <span id="scenarioBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-jade-50 dark:bg-jade-900/50 text-jade-700 dark:text-jade-200 border border-jade-200/70 dark:border-jade-700 font-medium"></span>
+        </div>
+        <p class="text-xs text-ink-500 dark:text-stone-400 mb-4">客观列出未来一年在你当前处境下可能遇到的几种常见走向与应对思路，不做单一结果的武断猜测。</p>
+        <div id="module4Body" class="space-y-4"></div>
+      </section>
+
+      <!-- 模块五：大环境下的防坑与止损提醒 -->
+      <section class="elev-card bg-brass-50/75 dark:bg-surface-dark rounded-3xl border border-brass-200/90 dark:border-brass-600/40 p-5 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+          <h3 class="font-serif text-base sm:text-lg font-bold text-ink-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-brass-600 dark:text-brass-200 text-sm">05</span> 值得提前留意的防坑与风控提醒
+          </h3>
+          <span class="text-xs text-brass-600 dark:text-brass-200">预防性底线参考</span>
+        </div>
+        <p class="text-xs text-ink-500 dark:text-stone-400 mb-3.5">在大环境波动时，少踩一个大坑往往比多抓一个机会更重要。</p>
+        <ul id="module5Body" class="space-y-2.5 text-sm text-ink-700 dark:text-stone-200 leading-relaxed"></ul>
+      </section>
+
+      <!-- 模块六：未来 4 个月行动节奏提醒 + 深度推算引导 -->
+      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-5 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-jade-600 dark:text-jade-200 text-sm">06</span> 未来 4 个月行动节奏提醒
+          </h3>
+          <span class="text-xs text-ink-400 dark:text-stone-400">近期进退参考</span>
+        </div>
+        <p class="text-xs text-ink-500 dark:text-stone-400 mb-4">按自然节气划分的近 4 个月行动节奏简表，帮你把关键沟通、推进或复盘安排在更顺手的月份。</p>
+
+        <div id="module6Grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+        <!-- 固定深度分析引导卡 -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-jade-50/85 dark:bg-jade-900/35 border border-jade-200/80 dark:border-jade-700/70">
+          <div class="text-xs font-semibold tracking-wider text-jade-700 dark:text-jade-200 mb-1.5">进一步深度决策支持</div>
+          <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">
+            以上为你近 4 个月的简明行动节奏提示。如果你正面临转行、创业、合伙或大额投入等关键抉择，或希望提前摸清全年的进退窗口与细节安排，可联系 <strong class="text-jade-700 dark:text-brass-200">Vikivi Manase</strong> 获取<strong>【全年 12 个月逐月职业与事业详细推算】</strong>及结合你个人现实处境的一对一深度分析。
+          </p>
+        </div>
+      </section>
+
+      <!-- 客观免责声明 -->
+      <div class="px-4 py-3.5 rounded-2xl bg-surface/80 dark:bg-surface-dark border border-hairline dark:border-hairline-dark text-xs text-ink-400 dark:text-stone-400 leading-relaxed text-center">
+        本报告由 Vikivi Manase 基于传统时间节律模型整理，仅作为个人事业规划、职场选择与经营思路的客观参考，不构成任何投资、财务或法律决策的刚性依据。
+      </div>
+
+      <!-- 底部操作栏 -->
+      <div class="no-print space-y-3 pt-1 pb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" id="saveImgBtn" onclick="exportLongImage()"
+            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-jade-600 to-jade-700 hover:from-jade-700 hover:to-jade-800 text-white font-medium tracking-widest text-sm sm:text-base shadow-md shadow-jade-700/20 active:scale-[0.99] transition-all">
+            一键保存完整长图
+          </button>
+          <button type="button" onclick="copyBriefReport()"
+            class="w-full py-3.5 rounded-2xl bg-brass-50 dark:bg-jade-900/40 hover:bg-brass-100 dark:hover:bg-jade-900/65 border border-brass-200 dark:border-jade-700 text-ink-900 dark:text-stone-100 font-medium tracking-widest text-sm sm:text-base active:scale-[0.99] transition-all">
+            复制事业评估简报
+          </button>
+        </div>
+        <button type="button" onclick="resetAll()"
+          class="w-full py-3 rounded-2xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark text-ink-700 dark:text-stone-200 hover:bg-sand dark:hover:bg-stone-800 text-sm font-medium transition">
+          清空重置，重新评估
+        </button>
+      </div>
+    </div>
+
+    <footer class="no-print text-center text-xs text-ink-400 dark:text-stone-500 py-5">
+      Vikivi Manase · 事业发展预测与决策辅助 · 纯本地实时演算
+    </footer>
+  </div>
+
+<script>
+/* ============================================================================
+ * 一、基础天文常量、400+ 中国省市县坐标库与 1986–1991 历史夏令时表
+ * ============================================================================ */
+
+const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+const STEM_WX = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
+const BRANCH_WX = ['水', '土', '木', '木', '土', '火', '火', '土', '金', '金', '土', '水'];
+const WX_ORDER = ['木', '火', '土', '金', '水'];
+const WX_IDX = { '木': 0, '火': 1, '土': 2, '金': 3, '水': 4 };
+
+const HIDDEN_STEMS = {
+  '子': ['癸'],
+  '丑': ['己', '癸', '辛'],
+  '寅': ['甲', '丙', '戊'],
+  '卯': ['乙'],
+  '辰': ['戊', '乙', '癸'],
+  '巳': ['丙', '戊', '庚'],
+  '午': ['丁', '己'],
+  '未': ['己', '丁', '乙'],
+  '申': ['庚', '壬', '戊'],
+  '酉': ['辛'],
+  '戌': ['戊', '辛', '丁'],
+  '亥': ['壬', '甲']
+};
+
+const CHANGSHENG_NAMES = ['长生', '沐浴', '冠带', '临官', '帝旺', '衰', '病', '死', '墓', '绝', '胎', '养'];
+const CHANGSHENG_START = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
+
+const JIE_KEY_NORM = {
+  '小寒': '小寒', 'XIAO_HAN': '小寒',
+  '立春': '立春', 'LI_CHUN': '立春',
+  '惊蛰': '惊蛰', 'JING_ZHE': '惊蛰',
+  '清明': '清明', 'QING_MING': '清明',
+  '立夏': '立夏', 'LI_XIA': '立夏',
+  '芒种': '芒种', 'MANG_ZHONG': '芒种',
+  '小暑': '小暑', 'XIAO_SHU': '小暑',
+  '立秋': '立秋', 'LI_QIU': '立秋',
+  '白露': '白露', 'BAI_LU': '白露',
+  '寒露': '寒露', 'HAN_LU': '寒露',
+  '立冬': '立冬', 'LI_DONG': '立冬',
+  '大雪': '大雪', 'DA_XUE': '大雪'
+};
+const JIE_TO_MONTH_ZHI = {
+  '小寒': 1, '立春': 2, '惊蛰': 3, '清明': 4, '立夏': 5, '芒种': 6,
+  '小暑': 7, '立秋': 8, '白露': 9, '寒露': 10, '立冬': 11, '大雪': 0
+};
+
+// 全国 400+ 省市县及西部跨时区偏远县市坐标库
+const CHINA_CITY_RAW = [
+  '直辖市:北京,116.40|上海,121.47|天津,117.20|重庆,106.55|重庆万州,108.41|重庆黔江,108.77|重庆涪陵,107.39',
+  '港澳台:香港,114.17|澳门,113.54|台北,121.56|新北,121.46|桃园,121.30|台中,120.68|台南,120.23|高雄,120.30|花莲,121.60',
+  '新疆:乌鲁木齐,87.62|克拉玛依,84.89|吐鲁番,89.19|哈密,93.51|昌吉,87.31|阜康,87.98|博乐,82.07|阿拉山口,82.57|库尔勒,86.15|轮台,84.25|若羌,88.17|且末,85.53|阿克苏,80.26|库车,82.96|阿图什,76.17|喀什,75.99|莎车,77.25|叶城,77.42|塔什库尔干,75.23|和田,79.92|民丰,82.69|于田,81.67|伊宁,81.32|霍尔果斯,80.41|奎屯,84.90|塔城,82.98|乌苏,84.68|阿勒泰,88.14|布尔津,86.86|富蕴,89.53|石河子,86.08|阿拉尔,81.28|图木舒克,79.07|五家渠,87.54|昆玉,79.29',
+  '西藏:拉萨,91.11|日喀则,88.88|江孜,89.60|聂拉木,85.98|亚东,88.91|昌都,97.17|林芝,94.36|波密,95.77|墨脱,95.33|察隅,97.47|山南,91.77|那曲,92.05|安多,91.68|阿里狮泉河,80.10|普兰,81.18|札达,79.80|改则,84.06',
+  '内蒙古:呼和浩特,111.75|包头,109.84|乌海,106.79|赤峰,118.89|通辽,122.24|霍林郭勒,119.66|鄂尔多斯,109.78|呼伦贝尔海拉尔,119.77|满洲里,117.38|牙克石,120.73|扎兰屯,122.74|额尔古纳,120.18|根河,121.52|巴彦淖尔临河,107.39|乌兰察布集宁,113.13|丰镇,113.16|乌兰浩特,122.06|阿尔山,119.94|锡林浩特,116.05|二连浩特,111.98|阿拉善左旗,105.73|阿拉善右旗,101.67|额济纳旗,101.07',
+  '青海:西宁,101.78|海东,102.10|海晏,100.99|门源,101.62|同仁,102.02|共和,100.62|玛沁,100.24|玉树,97.01|杂多,95.30|德令哈,97.37|格尔木,94.90|茫崖,90.85|都兰,98.09|乌兰,98.48',
+  '广东:广州,113.26|深圳,114.06|珠海,113.58|汕头,116.68|佛山,113.12|顺德,113.29|韶关,113.60|湛江,110.36|肇庆,112.46|江门,113.08|台山,112.79|开平,112.70|茂名,110.92|惠州,114.42|梅州,116.12|汕尾,115.37|陆丰,115.65|河源,114.70|阳江,111.98|阳春,111.78|清远,113.06|东莞,113.75|中山,113.38|潮州,116.62|揭阳,116.37|普宁,116.17|云浮,112.04',
+  '浙江:杭州,120.15|宁波,121.55|慈溪,121.27|余姚,121.15|温州,120.70|乐清,120.98|瑞安,120.66|嘉兴,120.76|海宁,120.68|桐乡,120.56|湖州,120.09|绍兴,120.58|诸暨,120.24|金华,119.65|义乌,120.08|东阳,120.24|永康,120.05|衢州,118.87|舟山,122.21|台州,121.42|温岭,121.39|临海,121.14|丽水,119.92',
+  '江苏:南京,118.80|无锡,120.31|江阴,120.28|宜兴,119.82|徐州,117.28|常州,119.97|苏州,120.62|昆山,120.98|常熟,120.75|张家港,120.55|太仓,121.13|南通,120.89|启东,121.66|如皋,120.57|连云港,119.22|淮安,119.02|盐城,120.16|扬州,119.41|镇江,119.43|泰州,119.92|靖江,120.27|宿迁,118.28',
+  '山东:济南,117.12|青岛,120.38|胶州,120.03|淄博,118.05|枣庄,117.32|滕州,117.17|东营,118.67|烟台,121.45|龙口,120.48|潍坊,119.16|寿光,118.79|诸城,119.41|济宁,116.59|曲阜,116.99|泰安,117.09|威海,122.12|荣成,122.49|日照,119.53|临沂,118.36|德州,116.36|聊城,115.99|滨州,117.97|菏泽,115.48',
+  '福建:福州,119.30|福清,119.38|厦门,118.09|莆田,119.01|三明,117.64|泉州,118.68|晋江,118.55|石狮,118.65|南安,118.39|漳州,117.65|南平,118.18|武夷山,118.03|龙岩,117.02|宁德,119.55',
+  '安徽:合肥,117.23|芜湖,118.43|蚌埠,117.39|淮南,117.00|马鞍山,118.51|淮北,116.80|铜陵,117.81|安庆,117.06|黄山,118.34|滁州,118.33|阜阳,115.81|宿州,116.96|六安,116.52|亳州,115.78|池州,117.49|宣城,118.76',
+  '江西:南昌,115.86|景德镇,117.18|萍乡,113.85|九江,116.00|新余,114.92|鹰潭,117.07|赣州,114.93|吉安,114.99|宜春,114.42|抚州,116.36|上饶,117.94',
+  '湖北:武汉,114.30|黄石,115.04|十堰,110.80|宜昌,111.29|襄阳,112.12|鄂州,114.89|荆门,112.20|孝感,113.92|荆州,112.24|黄冈,114.87|咸宁,114.32|随州,113.38|恩施,109.49|仙桃,113.45|潜江,112.90|天门,113.17|神农架,110.68',
+  '湖南:长沙,112.94|浏阳,113.64|宁乡,112.55|株洲,113.13|醴陵,113.50|湘潭,112.94|衡阳,112.57|邵阳,111.47|岳阳,113.13|常德,111.70|张家界,110.48|益阳,112.36|郴州,113.01|永州,111.61|怀化,110.00|娄底,112.00|吉首,109.70',
+  '河南:郑州,113.62|开封,114.31|洛阳,112.45|平顶山,113.19|安阳,114.39|鹤壁,114.30|新乡,113.93|焦作,113.24|濮阳,115.03|许昌,113.85|漯河,114.02|三门峡,111.20|南阳,112.53|商丘,115.66|信阳,114.09|周口,114.70|驻马店,114.02|济源,112.60',
+  '河北:石家庄,114.51|唐山,118.18|秦皇岛,119.60|邯郸,114.54|邢台,114.50|保定,115.46|张家口,114.89|承德,117.96|沧州,116.84|廊坊,116.68|衡水,115.67|定州,115.00|辛集,115.22',
+  '山西:太原,112.55|大同,113.30|阳泉,113.58|长治,113.12|晋城,112.85|朔州,112.43|晋中,112.75|运城,111.01|忻州,112.73|临汾,111.52|吕梁,111.14',
+  '辽宁:沈阳,123.43|大连,121.61|鞍山,122.99|抚顺,123.96|本溪,123.77|丹东,124.35|锦州,121.13|营口,122.24|阜新,121.67|辽阳,123.24|盘锦,122.07|铁岭,123.84|朝阳,120.45|葫芦岛,120.84',
+  '吉林:长春,125.32|吉林,126.55|四平,124.35|辽源,125.14|通化,125.94|白山,126.42|松原,124.83|白城,122.84|延吉,129.51|珲春,130.37',
+  '黑龙江:哈尔滨,126.64|齐齐哈尔,123.92|鸡西,130.97|鹤岗,130.30|双鸭山,131.16|大庆,125.10|伊春,128.90|佳木斯,130.32|抚远,134.29|七台河,131.00|牡丹江,129.63|绥芬河,131.15|黑河,127.53|绥化,126.97|大兴安岭加格达奇,124.12|漠河,122.54',
+  '广西:南宁,108.37|柳州,109.42|桂林,110.29|梧州,111.28|北海,109.12|防城港,108.35|钦州,108.65|贵港,109.60|玉林,110.18|百色,106.62|贺州,111.57|河池,108.09|来宾,109.22|崇左,107.36',
+  '海南:海口,110.20|三亚,109.51|三沙,112.34|儋州,109.58|五指山,109.52|琼海,110.47|文昌,110.80|万宁,110.39|东方,108.65',
+  '四川:成都,104.07|都江堰,103.65|自贡,104.78|攀枝花,101.72|泸州,105.44|德阳,104.40|绵阳,104.68|广元,105.84|遂宁,105.59|内江,105.06|乐山,103.77|南充,106.11|眉山,103.85|宜宾,104.64|广安,106.63|达州,107.47|雅安,103.00|巴中,106.75|资阳,104.63|马尔康,102.21|若尔盖,102.96|康定,101.96|理塘,100.27|稻城,100.30|西昌,102.26',
+  '贵州:贵阳,106.63|六盘水,104.83|遵义,106.93|安顺,105.95|毕节,105.29|铜仁,109.19|兴义,104.91|凯里,107.98|都匀,107.52',
+  '云南:昆明,102.71|曲靖,103.80|玉溪,102.55|保山,99.16|腾冲,98.49|昭通,103.72|丽江,100.23|普洱,100.97|临沧,100.09|楚雄,101.53|蒙自,103.38|文山,104.22|景洪,100.80|大理,100.27|芒市,98.59|瑞丽,97.85|泸水,98.86|香格里拉,99.70',
+  '陕西:西安,108.94|铜川,108.95|宝鸡,107.24|咸阳,108.71|渭南,109.51|延安,109.49|汉中,107.02|榆林,109.73|神木,110.50|安康,109.03|商洛,109.94',
+  '甘肃:兰州,103.83|嘉峪关,98.29|金昌,102.19|白银,104.14|天水,105.72|武威,102.64|张掖,100.45|平凉,106.67|酒泉,98.49|敦煌,94.66|庆阳,107.64|定西,104.63|陇南,104.92|临夏,103.21|合作,102.91',
+  '宁夏:银川,106.23|石嘴山,106.38|吴忠,106.20|固原,106.24|中卫,105.20'
+];
+
+const ALL_CITIES = [];
+const CITY_MAP = {};
+CHINA_CITY_RAW.forEach((row, pIdx) => {
+  const [prov, rest] = row.split(':');
+  rest.split('|').forEach((item, cIdx) => {
+    const [cityName, lngStr] = item.split(',');
+    const lng = parseFloat(lngStr);
+    const id = `c_${pIdx}_${cIdx}`;
+    const display = (prov === '直辖市' || prov === '港澳台') ? cityName : `${prov} · ${cityName}`;
+    const obj = { id, prov, name: cityName, display, lng, tz: 8, searchKey: `${prov}${cityName}`.toLowerCase() };
+    ALL_CITIES.push(obj);
+    CITY_MAP[id] = obj;
+  });
+});
+
+const FEATURED_CITY_NAMES = ['北京', '上海', '广州', '深圳', '杭州', '成都', '重庆', '武汉', '南京', '西安', '苏州', '郑州', '乌鲁木齐', '喀什', '拉萨', '哈尔滨'];
+const FEATURED_CITIES = FEATURED_CITY_NAMES.map(n => ALL_CITIES.find(c => c.name === n)).filter(Boolean);
+
+const CHINA_DST_RANGES = [
+  { year: 1986, start: [1986, 5, 4, 2, 0], end: [1986, 9, 14, 2, 0], label: '1986年5月4日–9月14日' },
+  { year: 1987, start: [1987, 4, 12, 2, 0], end: [1987, 9, 13, 2, 0], label: '1987年4月12日–9月13日' },
+  { year: 1988, start: [1988, 4, 10, 2, 0], end: [1988, 9, 11, 2, 0], label: '1988年4月10日–9月11日' },
+  { year: 1989, start: [1989, 4, 16, 2, 0], end: [1989, 9, 17, 2, 0], label: '1989年4月16日–9月17日' },
+  { year: 1990, start: [1990, 4, 15, 2, 0], end: [1990, 9, 16, 2, 0], label: '1990年4月15日–9月16日' },
+  { year: 1991, start: [1991, 4, 14, 2, 0], end: [1991, 9, 15, 2, 0], label: '1991年4月14日–9月15日' }
+];
+
+/* ============================================================================
+ * 二、业务输入选项配置与纯白话事业数据底座（零术语、零极端词）
+ * ============================================================================ */
+
+const IDENTITY_OPTIONS = [
+  { id: 'salaried', title: '职场上班族', desc: '体制内、企业全职或在成熟平台任职' },
+  { id: 'business', title: '自己做生意', desc: '有实体门店、公司团队、库存或固定场地' },
+  { id: 'freelance', title: '自由职业 / 个人单干', desc: '独立接单、轻资产个体、顾问或副业过渡' },
+  { id: 'job_seeking', title: '待业 / 正在找工作', desc: '求职空窗期、准备转行或重新定位方向' }
+];
+
+const ACTION_OPTIONS = [
+  { id: 'defend', title: '稳守现状与控风险', desc: '评估现有岗位或业务的稳固度与现金流' },
+  { id: 'switch', title: '准备跳槽、转行或求职破局', desc: '看清发力窗口、定位与沟通注意事项' },
+  { id: 'expand', title: '考虑创业、副业或业务扩张', desc: '评估个人扛事耐力、轻重投入与节奏' },
+  { id: 'partner', title: '评估合伙、入股或对外投资', desc: '提前梳理合作分寸、常见摩擦与风控底线' }
+];
+
+// 60 组日柱专属「做事风格与职业底色」大白话词库（纯事业视角，零术语）
+const SIXTY_CAREER_DB = {
+  '甲子': '做事讲究先理清前因后果再动手，学习吸收快，看重长远口碑，不太爱赚快进快出的短线钱。',
+  '乙丑': '表面随和不争风头，实则耐力和执行韧性都很强，越是在沉闷期越能默默攒下真本事与回头客。',
+  '丙寅': '行动力爽快、自带破冰和感染力，适合牵头开新局，最怕待在层层推诿、拖泥带水的环境里。',
+  '丁卯': '眼光细腻、对细节和品质很挑剔，擅长以柔克刚，在需要专业深度、审美或沟通分寸的事上很出彩。',
+  '戊辰': '稳重顾大局，习惯先把基本盘和规则搭牢再往外扩，很少被短期噪音带偏，容易成为身边人的主心骨。',
+  '己巳': '务实又带点灵巧，既懂人情世故，也清楚实际利益在哪里，擅长用温和周全的方式把难题慢慢摆平。',
+  '庚午': '原则感强、干事讲究效率和体面，面对混乱局面敢迅速立规矩、抓重点，对敷衍和含糊容忍度低。',
+  '辛未': '重品质与口碑，外在克制有分寸，内心对专业标准要求不低，做决定前习惯反复权衡性价比。',
+  '壬申': '脑筋转得快、好奇心强，擅长捕捉新风向和跨界机会，讨厌死板重复，更适合边做边调整的活儿。',
+  '癸酉': '直觉敏锐、看人看事很通透，习惯冷静观察、想清楚再出手，在细分专业或精细把关上优势明显。',
+  '甲戌': '独立意识强、眼光务实，既想把事情做长远，也看重真金白银的回报，遇到难关更习惯自己找解法。',
+  '乙亥': '亲和力强、共情力好，容易赢得客户和同事的信任，擅长用沟通化解矛盾，但有时在谈条件时容易心软。',
+  '丙子': '外在热情大方、其实心里有杆很清的秤，关键决策并不冲动，懂得在拉近关系与守住底线之间找平衡。',
+  '丁丑': '低调实在、不爱画大饼，习惯先做到八分再开口，对认定的事和长期客户非常专注，属于越久越吃香的类型。',
+  '戊寅': '责任心重、自带一股想突破现状的拼劲，面对高标准或竞争压力反而更容易被激发，适合扛关键任务。',
+  '己卯': '心思细密、对隐性风险很警觉，不爱冒无谓的险，擅长在稳妥的前提下一点点把流程和效率磨出来。',
+  '庚辰': '爽朗大气、能扛大事，不爱在鸡毛蒜皮的小事上纠缠，看重实在成果，偏好直接高效的合作方式。',
+  '辛巳': '头脑机灵、极重效率与专业体面，擅长把复杂局面梳顺并漂亮收尾，习惯对自己提较高要求。',
+  '壬午': '外在活络健谈、点子落地快，懂得把人脉和兴趣变成实际价值，只是战线拉得太宽时容易心累。',
+  '癸未': '外表温和不抢功，骨子里很有定力和耐熬劲，不爱在口头上争输赢，更习惯用稳定交付赢得认可。',
+  '甲申': '思维犀利、做事讲逻辑和效率，面对低效拖延容易着急，很适合在规则清晰、靠硬实力说话的环境发展。',
+  '乙酉': '条理分明、审美与细节把控力在线，不喜欢粗放凑合，在品质把关、专业顾问或精细服务上很拿手。',
+  '丙戌': '直爽重信誉，认准方向就愿意长期投入，既有冲劲也能守底盘，但碰到反复折腾的环境容易积攒焦躁。',
+  '丁亥': '遇事沉得住气、悟性高，不爱大张旗鼓硬碰硬，常能靠巧妙思路或关键人点拨把事情顺过去。',
+  '戊子': '外表踏实厚道，心里账算得很清楚，对资金流向和现实得失有分寸，属于越经营越稳的类型。',
+  '己丑': '可靠实在、耐力出众，习惯一步一个脚印攒家底和口碑，面对外界诱惑定力足，只是有时略显慢热。',
+  '庚寅': '果敢利落、对商业机会反应快，不满足于原地踏步，看到有价值的目标会很快调动精力去拿结果。',
+  '辛卯': '待人得体、脑筋灵活，擅长在轻松融洽的氛围里把实事谈成，偏好有序、体面、有质感的工作环境。',
+  '壬辰': '格局偏开阔，平时显得不慌不忙，越到复杂局面越冷静，擅长把多方需求收拢成可执行方案。',
+  '癸巳': '适应力极强、脑子转得很快，擅长同时协调多件事，总能在细节里发现别人忽略的切入点。',
+  '甲午': '想法多、表达有感染力，适合靠专业内容、创意输出或热情沟通打动人，但需留意保持后劲不透支。',
+  '乙未': '外表随和顾大局，其实心里主见很稳，擅长把琐碎事务打理得井井有条，靠柔和坚持慢慢拿结果。',
+  '丙申': '活络大方、对市场风向敏感，擅长在变化里找机会，不喜欢守着旧规矩一成不变，注意收尾细节更佳。',
+  '丁酉': '注重工作质感与分寸感，不爱大起大落的赌博式做法，擅长在熟悉领域精耕细作、积累稳定口碑。',
+  '戊戌': '原则性极强、重承诺守信用，抗压和承重能力很扎实，在需要长期坚守的事务上极具定力。',
+  '己亥': '宽厚踏实、人缘不差，看重安稳与实际回报，不太爱跟人争意气，合作起来通常让人觉得省心。',
+  '庚子': '头脑冷静清醒、表达直击重点，习惯抽离情绪看问题，擅长分析、策划与独立把关，不爱无意义的应酬。',
+  '辛丑': '沉稳自律、耐得住寂寞，习惯把基本功打扎实再出手，在需要耐心与高精度的工作上很有优势。',
+  '壬寅': '心态开阔、点子丰富，喜欢把新想法做成有温度的成果，注意适度收拢战线能让产出更集中。',
+  '癸卯': '温和有亲和力、极懂换位思考，很少与人正面起冲突，在服务、教育、设计或细腻沟通上很讨喜。',
+  '甲辰': '根基稳、气度宽，既想把事情做大，又懂得踏实积累，不爱走偏门捷径，适合经营长期复利的事业。',
+  '乙巳': '聪明鲜活、表达流畅，总能把专业内容讲得生动易懂，但精力外放较快，需要留出固定复盘回血时间。',
+  '丙午': '精力足、有魄力、认准目标就敢全力往前冲，自带带头气场，给冲动多留几分钟缓冲会更稳妥。',
+  '丁未': '外在谦和有礼、实则耐心和韧劲十足，按自己节奏把细节磨好，更看重经得起时间检验的踏实回报。',
+  '戊申': '外表稳重不张扬，内里专业巧思和动手能力都很强，习惯拿作品和硬实力说话，不爱虚头巴脑。',
+  '己酉': '条理清晰、表达温和有说服力，既接地气又注重秩序，擅长把繁杂事务理顺并交付得让人满意。',
+  '庚戌': '坦荡重义、原则稳固，遇事敢拍板扛责任，最看重契约精神，在需要铁腕落实的任务里表现很稳。',
+  '辛亥': '审美在线、见解独立，喜欢用巧妙省力的专业方法把事做好，重视自由度，不太爱随大流凑热闹。',
+  '壬子': '思维开阔、胆识足、自主意识强，面对变化反而更清醒，擅长抓大方向，稳住节奏会走得更远。',
+  '癸丑': '沉静有城府、极能扛压，习惯把筹码攒稳再慢慢布局，很少因一时起伏乱了方寸。',
+  '甲寅': '直率独立、行动力干脆，喜欢凭真本事光明磊落地赢，适合能自主掌握节奏或长期深耕的方向。',
+  '乙卯': '灵活有韧性、表面好商量但底线清楚，擅长顺势而为、以柔化刚，人缘和持久力通常都不错。',
+  '丙辰': '阳光大气又不失务实分寸，既推得动进度又能照顾各方感受，擅长用舒服的方式凝聚团队和客户。',
+  '丁巳': '专注度高、认准一件事就极其投入，执行果断，情绪上来时先放慢半拍表态会让合作顺很多。',
+  '戊午': '厚重有担当、骨子里带股不服输的韧劲，习惯把重任往自己肩上扛，学会适度分担会更持久。',
+  '己未': '诚恳厚道、极其有耐心，不爱冒险折腾，习惯一步步把家底和手艺做厚，稳重可靠是最大招牌。',
+  '庚申': '干脆利落、讲究效率与规则，极擅长快刀斩乱麻解决棘手难题，沟通时多添几分温和会更顺畅。',
+  '辛酉': '自律严谨、逻辑清楚、极爱惜专业羽毛，很少犯低级失误，对人对己标准偏高，适当松弛更从容。',
+  '壬戌': '沉稳有全局观，既懂变通也守规矩，面对风浪不易慌，擅长把波动的局面一点点拉回可控轨道。',
+  '癸亥': '通透敏锐、领悟力强，看问题不受条条框框束缚，对合作氛围较敏感，选对同频搭档尤为重要。'
+};
+
+// 喜用五行 -> 现代行业方向大白话词库
+const INDUSTRY_MAP = {
+  '木': {
+    title: '成长、创意与人文陪伴类方向',
+    examples: '教育培训、知识内容、文化创意、设计策划、健康养护、家居日用、农林绿植与长期陪伴型服务',
+    why: '这类需要耐心积累、靠想法和口碑慢慢生长的领域，能让你把专注力和创造力顺畅用出来，越往后越省力。'
+  },
+  '火': {
+    title: '表达、品牌曝光与科技应用类方向',
+    examples: '品牌宣传、自媒体与视频表达、餐饮烘焙、美学妆造、能源光电、人工智能与科技应用、活动策划',
+    why: '这类节奏明快、需要热情展示和直面市场的环境，最容易放大你的感染力与行动力，不容易让你觉得憋闷。'
+  },
+  '土': {
+    title: '实业交付、空间管理与民生服务类方向',
+    examples: '供应链与实体经营、建筑装修与空间管理、本地生活服务、企业运营与后勤把关、仓储物流基建、稳健民生服务',
+    why: '这类讲究实在交付、靠谱口碑和长期沉淀的领域，很贴合求稳扎实的节奏，越做熟客越多。'
+  },
+  '金': {
+    title: '标准技术、财务合规与精密管理类方向',
+    examples: '财务审计、法律合规、工程研发与硬件技术、数据分析、风控管理、五金精密制造、标准化运营管理',
+    why: '这类规则清晰、标准明确、靠硬本事说话的环境，能减少无谓的人情消耗，让你的判断力和专业度更值钱。'
+  },
+  '水': {
+    title: '流通贸易、信息连接与灵活咨询类方向',
+    examples: '商贸流通与跨境贸易、物流调度、市场渠道拓展、咨询顾问、旅游出行、软件与信息服务、饮品水产',
+    why: '这类强调灵活变通、信息流动和人脉衔接的领域，最能发挥你脑子活、适应快的优势，不容易被死规矩困住。'
+  }
+};
+
+// 四类工作方式（基于核心十神轴）
+const WORKSTYLE_MAP = {
+  'platform_manage': {
+    badge: '平台借势 · 统筹把关',
+    platform: '现阶段更适合借助成熟平台、大机构或老牌渠道的信用背书，比完全从零单打独斗省力得多。',
+    role: '适合负责项目管理、专业把关、大客户维护或带团队拿结果，靠可靠口碑与统筹能力换取稳步回报。'
+  },
+  'solo_skill': {
+    badge: '轻资产输出 · 手艺变现',
+    platform: '比较适合轻资产单干、自由职业，或在团队里独立负责一块完整业务，减少繁琐的层层审批。',
+    role: '适合直接靠专业手艺、好点子、内容表达或高质量交付面对客户，越能展现个人特色越容易拿到正向回馈。'
+  },
+  'frontline_deals': {
+    badge: '一线拓展 · 资源撮合',
+    platform: '适合结果导向强、反馈快的小团队或弹性合作机制，按实际产出拿回报会比死工资更有干劲。',
+    role: '适合冲在前面跑业务、谈合作、整合人脉或抓市场变化，不太适合整天坐冷板凳做一成不变的重复杂活。'
+  },
+  'steady_delivery': {
+    badge: '深耕交付 · 稳健长线',
+    platform: '适合留在稳定平台做核心骨干，或经营现金流清晰、复购稳定的小而美业务，尽量避开高风险盲目扩张。',
+    role: '适合在幕后把产品、服务、账目或流程做细做稳，靠精细运营、控成本和老客转介绍把基本盘越做越厚。'
+  }
+};
+
+// 双面代价与预防性优化建议（温和务实，绝无极端词）
+const TWO_SIDED_COSTS = {
+  'yin_heavy': {
+    strength: '你思考周全、抗风险意识强，不容易一时脑热踩低级坑。',
+    optimize: '值得提前优化的是：面对新机会时有时会顾虑偏多、反复权衡，建议给小成本试错定个截止时间，先动起来再边走边调。'
+  },
+  'output_heavy': {
+    strength: '你的想法活络、表达和解决问题的巧劲很足，容易凭创意和专业脱颖而出。',
+    optimize: '值得提前优化的是：精力外放偏快，遇上死板规矩或琐碎流程容易心烦，平时留意收拢战线、把力气留给最值钱的 1–2 件事。'
+  },
+  'peer_heavy': {
+    strength: '你有主见、敢扛事、行动力实在，不习惯凡事依赖别人。',
+    optimize: '值得提前优化的是：有时容易太讲义气或习惯一个人硬扛，涉及金钱往来和分工时，把账算在前面能省去很多后续拉扯。'
+  },
+  'officer_heavy': {
+    strength: '你责任感强、自律守规矩，对交付标准有要求，容易赢得上级和客户信赖。',
+    optimize: '值得提前优化的是：心里那根弦常年绷得比较紧，容易自己给自己加压，学会分清哪些责任该扛、哪些可以大方拒绝或协调。'
+  },
+  'wealth_heavy': {
+    strength: '你对现实机会和市场需求很敏锐，干活务实，懂得围绕实际回报分配精力。',
+    optimize: '值得提前优化的是：容易同时操心太多外务，导致精力被切碎，守住主线、留出固定的休整和复盘时间会让产出更稳。'
+  },
+  'balanced': {
+    strength: '你的处事节奏比较均衡，进退有度、适应环境的能力不错，很少走极端。',
+    optimize: '值得提前优化的是：因为方方面面都能应付，有时反而不容易下决心做取舍，每隔半年帮自己明确一个核心突破点会更有后劲。'
+  }
+};
+
+// 未来 4 个月行动节奏词库（6 类纯白话标签）
+const FLOW_MONTH_TEMPLATES = {
+  'push_forward': {
+    label: '适合推进落地',
+    tone: 'emerald',
+    tips: {
+      salaried: '外部阻力相对较小，之前卡住的沟通、跨部门推进、述职或外部面试，适合在这个月集中推一把。',
+      business: '市场反馈与推进效率偏顺，之前谈了一半的客户、回款跟进或新方案落地，适合趁势往前推。',
+      freelance: '接单与交付节奏相对顺滑，适合主动联系意向客户、推出新服务或把拖延已久的作品收尾上线。',
+      job_seeking: '投递反馈和沟通顺畅度有所回升，适合集中投递目标岗位、约见内推人并认真准备关键面试。'
+    }
+  },
+  'steady_accumulate': {
+    label: '平稳积累期',
+    tone: 'jade',
+    tips: {
+      salaried: '节奏不算大起大落，适合安心把日常核心工作做扎实，顺手沉淀作品集、数据成果或人脉信任。',
+      business: '整体波动不大，适合把重心放在服务好老客户、优化产品细节和理顺内部日常流程上。',
+      freelance: '状态相对平稳，适合专心做好手头交付、整理客户案例并顺手维护老客户转介绍。',
+      job_seeking: '适合沉下心打磨简历、复盘面试高频问题或补齐核心技能短板，稳步投递不急躁。'
+    }
+  },
+  'caution_communication': {
+    label: '留意沟通分寸',
+    tone: 'amber',
+    tips: {
+      salaried: '这个月在汇报、协作或谈条件时容易出现理解偏差，重要事项尽量留文字确认，少顺着情绪表态。',
+      business: '与客户、员工或合作方对接容易产生摩擦，报价、交期和权责尽量白纸黑字说清，避免口头含糊。',
+      freelance: '容易在需求范围、改稿次数或尾款结算上拉扯，开工前先把交付标准和定金节奏约清楚。',
+      job_seeking: '面试或谈薪环节容易出现预期落差，沟通时保持平和务实，别因对方一句反问就急着妥协或放弃。'
+    }
+  },
+  'watch_cash_and_energy': {
+    label: '留心账目与精力',
+    tone: 'orange',
+    tips: {
+      salaried: '临时琐事、加班或计划外开销容易增多，工作上抓大放小，避免熬夜透支影响后续判断。',
+      business: '隐性开销或回款节奏容易承压，这个月重点盯紧账目、控制非必要支出，别盲目压货垫资。',
+      freelance: '精力容易被零碎沟通和杂事切碎，注意管好收支账目，少接低价又特别耗神的勉强单子。',
+      job_seeking: '奔波等待容易让人心累，合理规划生活备用金和求职节奏，每周留出一天彻底放空回血。'
+    }
+  },
+  'review_and_adjust': {
+    label: '整理复盘窗口',
+    tone: 'slate',
+    tips: {
+      salaried: '适合停下来复盘前几个月的投入产出，梳理接下来的升迁或转型路径，不宜匆忙拍板大变动。',
+      business: '适合算一笔真实的利润账，砍掉只赚吆喝不赚钱的耗人业务，把资源集中到最稳的拳头产品上。',
+      freelance: '适合整理前阶段客户来源与单价结构，调整下一阶段的服务定位，不急着盲目铺新摊子。',
+      job_seeking: '如果前面投递回响平平，这个月很适合停下来微调岗位方向、城市范围或薪资梯度，换个打法再试。'
+    }
+  },
+  'stay_calm_observe': {
+    label: '先稳观察期',
+    tone: 'rose',
+    tips: {
+      salaried: '外部变动信号偏杂、职场风向容易反复，遇事多观察几天再表态，先稳住手头主线最划算。',
+      business: '外界噪音和临时变量较多，重大签约、扩店或大额采购建议多留几天核实期，以稳为主。',
+      freelance: '合作节奏容易被打乱或出现临时变卦，别急着做长线承诺，先把手头确定性高的单子稳稳落袋。',
+      job_seeking: '外部机会看着热闹但水分不一，收到模糊许诺或需先交费用的岗位务必多核实，宁可慢一步。'
+    }
+  }
+};
+
+// 应用全局状态（严格零预设）
+const APP_STATE = {
+  calendarType: 'solar',
+  gender: null,
+  unknownTime: false,
+  identity: null,
+  actions: [],
+  lastResult: null
+};
+
+/* ============================================================================
+ * 三、UI 初始化与表单交互逻辑
+ * ============================================================================ */
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('opacity-0');
+  el.classList.add('opacity-100');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    el.classList.remove('opacity-100');
+    el.classList.add('opacity-0');
+  }, 2600);
+}
+
+function showFormError(msg) {
+  const box = document.getElementById('formErrorMsg');
+  if (!msg) {
+    box.classList.add('hidden');
+    box.textContent = '';
+    return;
+  }
+  box.textContent = msg;
+  box.classList.remove('hidden');
+  showToast(msg);
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  document.getElementById('themeIcon').textContent = isDark ? '☀' : '☾';
+  try { localStorage.setItem('vm_career_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+}
+
+function initUI() {
+  try {
+    if (localStorage.getItem('vm_career_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.getElementById('themeIcon').textContent = '☀';
+    }
+  } catch (e) {}
+
+  setTimeout(() => {
+    if (typeof Solar === 'undefined' || typeof Lunar === 'undefined') {
+      document.getElementById('libErrorBanner').classList.remove('hidden');
+    }
+  }, 1500);
+
+  // 年份 1920–2030
+  const ySel = document.getElementById('inputYear');
+  ySel.innerHTML = '<option value="">请选择年份</option>';
+  for (let y = 2030; y >= 1920; y--) {
+    const opt = document.createElement('option');
+    opt.value = String(y);
+    opt.textContent = y + '年';
+    ySel.appendChild(opt);
+  }
+
+  // 月份 1–12
+  const mSel = document.getElementById('inputMonth');
+  mSel.innerHTML = '<option value="">请选择月份</option>';
+  for (let m = 1; m <= 12; m++) {
+    const opt = document.createElement('option');
+    opt.value = String(m);
+    opt.textContent = m + '月';
+    mSel.appendChild(opt);
+  }
+
+  populateDayOptions('');
+
+  // 小时 00–23
+  const hSel = document.getElementById('inputHour');
+  hSel.innerHTML = '<option value="">请选择时</option>';
+  for (let h = 0; h <= 23; h++) {
+    const opt = document.createElement('option');
+    opt.value = String(h);
+    opt.textContent = String(h).padStart(2, '0') + '时';
+    hSel.appendChild(opt);
+  }
+
+  // 分钟 00–59
+  const minSel = document.getElementById('inputMinute');
+  minSel.innerHTML = '<option value="">请选择分</option>';
+  for (let mi = 0; mi <= 59; mi++) {
+    const opt = document.createElement('option');
+    opt.value = String(mi);
+    opt.textContent = String(mi).padStart(2, '0') + '分';
+    minSel.appendChild(opt);
+  }
+
+  // 海外/自定义时区下拉（UTC-12 至 UTC+14，默认 UTC+8）
+  const tzSel = document.getElementById('inputTimezone');
+  tzSel.innerHTML = '';
+  for (let tz = -12; tz <= 14; tz++) {
+    const opt = document.createElement('option');
+    opt.value = String(tz);
+    const sign = tz >= 0 ? '+' : '';
+    const extra = tz === 8 ? ' (北京/新加坡)' : (tz === 0 ? ' (伦敦)' : (tz === -8 ? ' (美西)' : (tz === -5 ? ' (美东)' : (tz === 9 ? ' (东京)' : ''))));
+    opt.textContent = `UTC${sign}${tz}${extra}`;
+    if (tz === 8) opt.selected = true;
+    tzSel.appendChild(opt);
+  }
+
+  document.addEventListener('click', (e) => {
+    const wrap = document.getElementById('cityPickerWrap');
+    const dd = document.getElementById('cityDropdown');
+    if (wrap && dd && !wrap.contains(e.target)) dd.classList.add('hidden');
+  });
+
+  renderIdentityOptions();
+  renderActionOptions();
+  setCalendarType('solar');
+  setGender(null);
+}
+
+function renderIdentityOptions() {
+  const wrap = document.getElementById('identityGrid');
+  wrap.innerHTML = IDENTITY_OPTIONS.map(opt => {
+    const active = APP_STATE.identity === opt.id;
+    const cls = active
+      ? 'border-jade-600 bg-jade-50/85 dark:bg-jade-900/45 ring-1 ring-jade-600/30'
+      : 'border-hairline dark:border-hairline-dark bg-sand/50 dark:bg-stone-800/50 hover:border-jade-500/60';
+    return `
+      <button type="button" onclick="selectIdentity('${opt.id}')"
+        class="text-left p-3.5 rounded-2xl border transition-all flex items-start gap-3 ${cls}">
+        <span class="mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${active ? 'border-jade-600 bg-jade-600' : 'border-stone-300 dark:border-stone-600'}">
+          ${active ? '<i class="w-1.5 h-1.5 rounded-full bg-white block"></i>' : ''}
+        </span>
+        <div>
+          <div class="text-sm font-semibold ${active ? 'text-jade-700 dark:text-jade-200' : 'text-ink-900 dark:text-stone-100'}">${opt.title}</div>
+          <div class="text-xs text-ink-500 dark:text-stone-400 mt-0.5 leading-snug">${opt.desc}</div>
+        </div>
+      </button>
+    `;
+  }).join('');
+}
+
+function renderActionOptions() {
+  const wrap = document.getElementById('actionsGrid');
+  document.getElementById('actionCountHint').textContent = `已选 ${APP_STATE.actions.length} / 2`;
+  wrap.innerHTML = ACTION_OPTIONS.map(opt => {
+    const active = APP_STATE.actions.includes(opt.id);
+    const cls = active
+      ? 'border-brass-500 bg-brass-50/90 dark:bg-brass-600/20 ring-1 ring-brass-500/30'
+      : 'border-hairline dark:border-hairline-dark bg-sand/50 dark:bg-stone-800/50 hover:border-brass-500/60';
+    return `
+      <button type="button" onclick="toggleAction('${opt.id}')"
+        class="text-left p-3.5 rounded-2xl border transition-all flex items-start gap-3 ${cls}">
+        <span class="mt-0.5 w-4 h-4 rounded-md border-2 flex items-center justify-center shrink-0 text-[10px] font-bold ${active ? 'border-brass-500 bg-brass-500 text-white' : 'border-stone-300 dark:border-stone-600'}">
+          ${active ? '✓' : ''}
+        </span>
+        <div>
+          <div class="text-sm font-semibold ${active ? 'text-brass-600 dark:text-brass-200' : 'text-ink-900 dark:text-stone-100'}">${opt.title}</div>
+          <div class="text-xs text-ink-500 dark:text-stone-400 mt-0.5 leading-snug">${opt.desc}</div>
+        </div>
+      </button>
+    `;
+  }).join('');
+}
+
+function selectIdentity(id) {
+  APP_STATE.identity = id;
+  renderIdentityOptions();
+  showFormError('');
+}
+
+function toggleAction(id) {
+  const idx = APP_STATE.actions.indexOf(id);
+  if (idx >= 0) {
+    APP_STATE.actions.splice(idx, 1);
+  } else {
+    if (APP_STATE.actions.length >= 2) {
+      showToast('最多选择 2 项最关注的诉求，聚焦核心更准确');
+      return;
+    }
+    APP_STATE.actions.push(id);
+  }
+  renderActionOptions();
+  showFormError('');
+}
+
+function onUnknownTimeToggle() {
+  const checked = document.getElementById('inputUnknownTime').checked;
+  APP_STATE.unknownTime = checked;
+  document.getElementById('hourFieldWrap').classList.toggle('opacity-40', checked);
+  document.getElementById('minuteFieldWrap').classList.toggle('opacity-40', checked);
+  document.getElementById('inputHour').disabled = checked;
+  document.getElementById('inputMinute').disabled = checked;
+  document.getElementById('ziRuleWrap').classList.toggle('opacity-40', checked);
+  document.querySelectorAll('input[name="ziRule"]').forEach(r => r.disabled = checked);
+  document.getElementById('unknownTimeHint').textContent = checked
+    ? '已切换三柱模式：将侧重做事底色、适合行业与大周期节奏'
+    : '尽量填写具体时分，留钱习惯与细节节奏会更贴合';
+  if (checked) {
+    document.getElementById('inputHour').value = '';
+    document.getElementById('inputMinute').value = '';
+  }
+  onDateInputChange();
+}
+
+function populateDayOptions(preserveVal) {
+  const yVal = document.getElementById('inputYear').value;
+  const mVal = document.getElementById('inputMonth').value;
+  const dSel = document.getElementById('inputDay');
+
+  let maxDays = 31;
+  if (APP_STATE.calendarType === 'solar') {
+    if (yVal && mVal) maxDays = new Date(parseInt(yVal, 10), parseInt(mVal, 10), 0).getDate();
+  } else {
+    maxDays = 30;
+  }
+
+  dSel.innerHTML = '<option value="">请选择日期</option>';
+  for (let d = 1; d <= maxDays; d++) {
+    const opt = document.createElement('option');
+    opt.value = String(d);
+    opt.textContent = d + '日';
+    dSel.appendChild(opt);
+  }
+  if (preserveVal && parseInt(preserveVal, 10) <= maxDays) {
+    dSel.value = preserveVal;
+  }
+}
+
+function setCalendarType(type) {
+  APP_STATE.calendarType = type;
+  const tabSolar = document.getElementById('tabSolar');
+  const tabLunar = document.getElementById('tabLunar');
+  const activeCls = 'bg-jade-600 text-white border-jade-600 shadow-sm';
+  const inactiveCls = 'bg-sand/75 dark:bg-stone-800/60 text-ink-700 dark:text-stone-300 border-hairline dark:border-hairline-dark hover:border-jade-500';
+
+  tabSolar.className = 'py-2.5 rounded-xl text-sm font-medium transition-all border ' + (type === 'solar' ? activeCls : inactiveCls);
+  tabLunar.className = 'py-2.5 rounded-xl text-sm font-medium transition-all border ' + (type === 'lunar' ? activeCls : inactiveCls);
+
+  document.getElementById('leapMonthRow').classList.toggle('hidden', type !== 'lunar');
+  populateDayOptions(document.getElementById('inputDay').value);
+  onDateInputChange();
+}
+
+function setGender(g) {
+  APP_STATE.gender = g;
+  const btnM = document.getElementById('btnMale');
+  const btnF = document.getElementById('btnFemale');
+  const activeCls = 'bg-jade-600 text-white border-jade-600 shadow-sm';
+  const inactiveCls = 'bg-sand/75 dark:bg-stone-800/60 text-ink-700 dark:text-stone-300 border-hairline dark:border-hairline-dark hover:border-jade-500';
+
+  btnM.className = 'py-2.5 rounded-xl text-sm font-medium transition-all border ' + (g === 'male' ? activeCls : inactiveCls);
+  btnF.className = 'py-2.5 rounded-xl text-sm font-medium transition-all border ' + (g === 'female' ? activeCls : inactiveCls);
+  if (g) showFormError('');
+}
+
+function renderCityDropdown(queryStr) {
+  const dd = document.getElementById('cityDropdown');
+  const q = (queryStr || '').trim().toLowerCase().replace(/[\s·省市县区]/g, '');
+  const qRaw = (queryStr || '').trim().toLowerCase();
+
+  let list = [];
+  let heading = '';
+  if (!qRaw) {
+    list = FEATURED_CITIES;
+    heading = `热门城市与西部节点（共收录 ${ALL_CITIES.length} 个国内省市县，可搜索任意地名）`;
+  } else {
+    list = ALL_CITIES.filter(c =>
+      c.searchKey.includes(qRaw) || (q && c.searchKey.includes(q)) || c.display.toLowerCase().includes(qRaw)
+    ).slice(0, 40);
+    heading = list.length > 0 ? `匹配结果（${list.length}${list.length === 40 ? '+' : ''}）` : '未找到国内地名，可点击下方手动输入经度与时区';
+  }
+
+  const itemsHtml = list.map(c => {
+    const diff = ((c.lng - 120) * 4).toFixed(1);
+    return `
+      <button type="button" onmousedown="event.preventDefault(); selectCity('${c.id}')"
+        class="w-full px-3.5 py-2.5 text-left hover:bg-jade-50/80 dark:hover:bg-jade-900/40 flex items-center justify-between gap-2 text-xs sm:text-sm transition">
+        <span class="font-medium text-ink-900 dark:text-stone-100">${c.display}</span>
+        <span class="text-[11px] text-ink-400 dark:text-stone-500 shrink-0">${c.lng.toFixed(2)}°E (${diff >= 0 ? '+' : ''}${diff}分)</span>
+      </button>
+    `;
+  }).join('');
+
+  dd.innerHTML = `
+    <div class="px-3.5 py-1.5 text-[11px] text-ink-400 dark:text-stone-500 bg-sand/75 dark:bg-stone-800/70 sticky top-0">${heading}</div>
+    ${itemsHtml}
+    <button type="button" onmousedown="event.preventDefault(); selectCustomLng()"
+      class="w-full px-3.5 py-2.5 text-left bg-brass-50/75 dark:bg-jade-900/50 hover:bg-brass-100/80 dark:hover:bg-jade-900/70 text-xs font-medium text-jade-700 dark:text-brass-200 flex items-center justify-between">
+      <span>海外出生或手动输入经度与时区</span>
+      <span>→</span>
+    </button>
+  `;
+  dd.classList.remove('hidden');
+}
+
+function openCityDropdown() {
+  const input = document.getElementById('inputCitySearch');
+  const curId = document.getElementById('inputCity').value;
+  renderCityDropdown(curId && CITY_MAP[curId] && input.value === CITY_MAP[curId].display ? '' : input.value);
+}
+
+function onCitySearchInput() {
+  const val = document.getElementById('inputCitySearch').value;
+  document.getElementById('inputCity').value = '';
+  document.getElementById('clearCityBtn').classList.toggle('hidden', !val);
+  document.getElementById('customLngWrap').classList.add('hidden');
+  document.getElementById('selectedLngInfoWrap').classList.remove('hidden');
+  document.getElementById('selectedLngInfo').textContent = '请从下拉列表点选城市，或点击「海外 / 手动输经度」';
+  renderCityDropdown(val);
+}
+
+function selectCity(cityId) {
+  const c = CITY_MAP[cityId];
+  if (!c) return;
+  document.getElementById('inputCity').value = c.id;
+  document.getElementById('inputCitySearch').value = c.display;
+  document.getElementById('clearCityBtn').classList.remove('hidden');
+  document.getElementById('cityDropdown').classList.add('hidden');
+  document.getElementById('customLngWrap').classList.add('hidden');
+  document.getElementById('selectedLngInfoWrap').classList.remove('hidden');
+  const lngDiff = ((c.lng - 120) * 4).toFixed(1);
+  document.getElementById('selectedLngInfo').innerHTML =
+    `<span class="text-ink-900 dark:text-stone-100 font-medium">${c.display}</span> · ${c.lng.toFixed(2)}°E（经度差 ${lngDiff >= 0 ? '+' : ''}${lngDiff}分）`;
+  showFormError('');
+}
+
+function selectCustomLng() {
+  document.getElementById('inputCity').value = '__custom__';
+  document.getElementById('inputCitySearch').value = '海外 / 自定义经度';
+  document.getElementById('clearCityBtn').classList.remove('hidden');
+  document.getElementById('cityDropdown').classList.add('hidden');
+  document.getElementById('customLngWrap').classList.remove('hidden');
+  document.getElementById('selectedLngInfoWrap').classList.add('hidden');
+  document.getElementById('inputLongitude').focus();
+  showFormError('');
+}
+
+function clearCitySelection() {
+  document.getElementById('inputCity').value = '';
+  document.getElementById('inputCitySearch').value = '';
+  document.getElementById('clearCityBtn').classList.add('hidden');
+  document.getElementById('customLngWrap').classList.add('hidden');
+  document.getElementById('selectedLngInfoWrap').classList.remove('hidden');
+  document.getElementById('selectedLngInfo').textContent = '搜索并点选城市，自动换算真太阳时';
+  document.getElementById('inputCitySearch').focus();
+  renderCityDropdown('');
+}
+
+function checkChinaDST(y, m, d, h, mi) {
+  const ts = Date.UTC(y, m - 1, d, h, mi, 0);
+  for (const r of CHINA_DST_RANGES) {
+    if (r.year === y) {
+      const sTs = Date.UTC(r.start[0], r.start[1] - 1, r.start[2], r.start[3], r.start[4], 0);
+      const eTs = Date.UTC(r.end[0], r.end[1] - 1, r.end[2], r.end[3], r.end[4], 0);
+      if (ts >= sTs && ts < eTs) return r;
+    }
+  }
+  return null;
+}
+
+function onDateInputChange() {
+  showFormError('');
+  const yVal = document.getElementById('inputYear').value;
+  const mVal = document.getElementById('inputMonth').value;
+  populateDayOptions(document.getElementById('inputDay').value);
+  const dVal = document.getElementById('inputDay').value;
+  const hVal = document.getElementById('inputHour').value;
+  const miVal = document.getElementById('inputMinute').value;
+
+  if (APP_STATE.calendarType === 'lunar') {
+    const hint = document.getElementById('leapHintText');
+    const leapCb = document.getElementById('inputIsLeap');
+    if (yVal && typeof LunarYear !== 'undefined') {
+      try {
+        const leapM = LunarYear.fromYear(parseInt(yVal, 10)).getLeapMonth();
+        if (leapM > 0) {
+          hint.textContent = `${yVal}年有闰${leapM}月`;
+          if (mVal && parseInt(mVal, 10) !== leapM) leapCb.checked = false;
+        } else {
+          hint.textContent = `${yVal}年无闰月`;
+          leapCb.checked = false;
+        }
+      } catch (e) {}
+    } else {
+      hint.textContent = '请先选择农历年份';
+    }
+  }
+
+  const dstBox = document.getElementById('dstNoticeBox');
+  if (!yVal || !mVal || !dVal || APP_STATE.unknownTime) {
+    dstBox.classList.add('hidden');
+    return;
+  }
+
+  let checkY = parseInt(yVal, 10), checkM = parseInt(mVal, 10), checkD = parseInt(dVal, 10);
+  const checkH = hVal !== '' ? parseInt(hVal, 10) : 12;
+  const checkMi = miVal !== '' ? parseInt(miVal, 10) : 0;
+
+  if (APP_STATE.calendarType === 'lunar' && typeof Lunar !== 'undefined') {
+    try {
+      const isLeap = document.getElementById('inputIsLeap').checked;
+      const leapM = LunarYear.fromYear(checkY).getLeapMonth();
+      const lm = (isLeap && leapM === checkM) ? -checkM : checkM;
+      const sol = Lunar.fromYmd(checkY, lm, checkD).getSolar();
+      checkY = sol.getYear(); checkM = sol.getMonth(); checkD = sol.getDay();
+    } catch (e) {
+      dstBox.classList.add('hidden');
+      return;
+    }
+  }
+
+  const dstHit = checkChinaDST(checkY, checkM, checkD, checkH, checkMi);
+  if (dstHit) {
+    dstBox.classList.remove('hidden');
+    document.getElementById('dstNoticeText').textContent =
+      `检测到所选日期处于 ${dstHit.label} 中国历史夏令时期间，当时钟表拨快了 1 小时。`;
+  } else {
+    dstBox.classList.add('hidden');
+  }
+}
+
+/* ============================================================================
+ * 四、高精度天文历法、真太阳时与地支关系工具
+ * ============================================================================ */
+
+function makeUtcMs(y, m, d, h, mi, s = 0) {
+  return Date.UTC(y, m - 1, d, h, mi, s);
+}
+
+function msToParts(ms) {
+  const dt = new Date(ms);
+  return {
+    y: dt.getUTCFullYear(),
+    m: dt.getUTCMonth() + 1,
+    d: dt.getUTCDate(),
+    h: dt.getUTCHours(),
+    mi: dt.getUTCMinutes(),
+    s: dt.getUTCSeconds()
+  };
+}
+
+function fmtParts(p) {
+  return `${p.y}年${String(p.m).padStart(2, '0')}月${String(p.d).padStart(2, '0')}日 ${String(p.h).padStart(2, '0')}:${String(p.mi).padStart(2, '0')}`;
+}
+
+function getDayOfYear(y, m, d) {
+  return Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
+}
+
+// 支持全球经度与任意标准时区偏移的真太阳时换算
+function calcTrueSolarTime(localStdParts, longitude, tzOffsetHours) {
+  const N = getDayOfYear(localStdParts.y, localStdParts.m, localStdParts.d);
+  const B = (2 * Math.PI * (N - 81)) / 365;
+  const eotMin = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  const stdMeridian = tzOffsetHours * 15;
+  const lngOffsetMin = (longitude - stdMeridian) * 4;
+  const totalOffsetMin = lngOffsetMin + eotMin;
+  const stdMs = makeUtcMs(localStdParts.y, localStdParts.m, localStdParts.d, localStdParts.h, localStdParts.mi, localStdParts.s);
+  const tstMs = stdMs + Math.round(totalOffsetMin * 60000);
+  // 同时换算为东八区北京时间用于比对天文定气法节气表
+  const bjtMs = stdMs + Math.round((8 - tzOffsetHours) * 3600000);
+  return { tstParts: msToParts(tstMs), tstMs, bjtMs, bjtParts: msToParts(bjtMs), lngOffsetMin, eotMin, totalOffsetMin };
+}
+
+function getExactJieListRange(startYear, endYear) {
+  const map = new Map();
+  for (let yy = startYear; yy <= endYear; yy++) {
+    const sampleLunar = Solar.fromYmd(yy, 6, 15).getLunar();
+    const table = sampleLunar.getJieQiTable();
+    for (const key in table) {
+      const normName = JIE_KEY_NORM[key];
+      if (!normName) continue;
+      const sol = table[key];
+      const ms = makeUtcMs(sol.getYear(), sol.getMonth(), sol.getDay(), sol.getHour(), sol.getMinute(), sol.getSecond());
+      const uid = `${sol.getYear()}-${normName}`;
+      if (!map.has(uid)) {
+        map.set(uid, {
+          name: normName,
+          year: sol.getYear(),
+          ms,
+          parts: { y: sol.getYear(), m: sol.getMonth(), d: sol.getDay(), h: sol.getHour(), mi: sol.getMinute(), s: sol.getSecond() },
+          monthZhiIdx: JIE_TO_MONTH_ZHI[normName]
+        });
+      }
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => a.ms - b.ms);
+}
+
+function getDayGanZhiIndex(y, m, d) {
+  const a = Math.floor((14 - m) / 12);
+  const yy = y + 4800 - a;
+  const mm = m + 12 * a - 3;
+  const jdn = d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  const idx60 = ((jdn + 49) % 60 + 60) % 60;
+  return { ganIdx: idx60 % 10, zhiIdx: idx60 % 12, idx60 };
+}
+
+function getTenGod(dmGanIdx, targetGanIdx) {
+  const dmWx = WX_IDX[STEM_WX[dmGanIdx]];
+  const tgWx = WX_IDX[STEM_WX[targetGanIdx]];
+  const samePol = (dmGanIdx % 2) === (targetGanIdx % 2);
+  const diff = (tgWx - dmWx + 5) % 5;
+  if (diff === 0) return samePol ? '比肩' : '劫财';
+  if (diff === 1) return samePol ? '食神' : '伤官';
+  if (diff === 2) return samePol ? '偏财' : '正财';
+  if (diff === 3) return samePol ? '七杀' : '正官';
+  return samePol ? '偏印' : '正印';
+}
+
+function getChangSheng(dmGanIdx, zhiIdx) {
+  const start = CHANGSHENG_START[dmGanIdx];
+  const isYang = dmGanIdx % 2 === 0;
+  const offset = isYang ? (zhiIdx - start + 12) % 12 : (start - zhiIdx + 12) % 12;
+  return CHANGSHENG_NAMES[offset];
+}
+
+function getXunKong(ganIdx, zhiIdx) {
+  const startZhi = (zhiIdx - ganIdx + 12) % 12;
+  return [(startZhi + 10) % 12, (startZhi + 11) % 12];
+}
+
+const isChong = (a, b) => Math.abs(a - b) === 6;
+const isStemChong = (a, b) => [[0,6],[1,7],[2,8],[3,9]].some(p => (p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
+const isChuanHai = (a, b) => [[0,7],[1,6],[2,5],[3,4],[8,11],[9,10]].some(p => (p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
+
+function isXing(a, b) {
+  if ((a===0&&b===3)||(a===3&&b===0)) return true;
+  if (a===b && [4,6,9,11].includes(a)) return true;
+  const s1 = [2,5,8], s2 = [1,7,10];
+  return (s1.includes(a)&&s1.includes(b)&&a!==b) || (s2.includes(a)&&s2.includes(b)&&a!==b);
+}
+
+function getLiuHeDetail(a, b) {
+  const key = [Math.min(a, b), Math.max(a, b)].join(',');
+  const map = {
+    '0,1': { name: '子丑合湿土', wx: '土', climate: 'wet' },
+    '2,11': { name: '寅亥合木', wx: '木', climate: 'mild' },
+    '3,10': { name: '卯戌合火', wx: '火', climate: 'dry' },
+    '4,9': { name: '辰酉合金', wx: '金', climate: 'cool' },
+    '5,8': { name: '巳申合水', wx: '水', climate: 'tense' },
+    '6,7': { name: '午未合火土', wx: '火', climate: 'dry' }
+  };
+  return map[key] || null;
+}
+
+function getStemHeDetail(a, b) {
+  if (Math.abs(a - b) !== 5) return null;
+  const pair = [Math.min(a, b), Math.max(a, b)].join(',');
+  const map = {
+    '0,5': { name: '甲己合', wx: '土' },
+    '1,6': { name: '乙庚合', wx: '金' },
+    '2,7': { name: '丙辛合', wx: '水' },
+    '3,8': { name: '丁壬合', wx: '木' },
+    '4,9': { name: '戊癸合', wx: '火' }
+  };
+  return map[pair] || null;
+}
+
+function detectTriads(zhiArr) {
+  const set = new Set(zhiArr);
+  const res = [];
+  if (set.has(2) && set.has(6) && set.has(10)) res.push({ name: '寅午戌', wx: '火' });
+  if (set.has(8) && set.has(0) && set.has(4)) res.push({ name: '申子辰', wx: '水' });
+  if (set.has(5) && set.has(9) && set.has(1)) res.push({ name: '巳酉丑', wx: '金' });
+  if (set.has(11) && set.has(3) && set.has(7)) res.push({ name: '亥卯未', wx: '木' });
+  return res;
+}
+
+// 某五行对应四库墓支（木库未、火库戌、金库丑、水土库辰）
+function getTreasuryBranch(wx) {
+  const map = { '木': 7, '火': 10, '金': 1, '水': 4, '土': 4 };
+  return map[wx];
+}
+
+/* ============================================================================
+ * 五、升级版后台量化与四层联立事业引擎（完全在后台静默运行）
+ * ============================================================================ */
+
+function computeNatalEngine(bjtParts, bjtMs, tstParts, ziRule, gender, unknownTime) {
+  const jieList = getExactJieListRange(bjtParts.y - 1, bjtParts.y + 1);
+  let prevJie = null, nextJie = null;
+  for (let i = 0; i < jieList.length; i++) {
+    if (jieList[i].ms <= bjtMs) prevJie = jieList[i];
+    else { nextJie = jieList[i]; break; }
+  }
+
+  let jieQiWarning = null;
+  if (!unknownTime) {
+    if (prevJie && (bjtMs - prevJie.ms) <= 30 * 60 * 1000) {
+      const mins = Math.round((bjtMs - prevJie.ms) / 60000);
+      jieQiWarning = `您的出生时刻刚过节气「${prevJie.name}」仅 ${mins} 分钟，已按精确天文节气切入新月份周期；若实际出生时间存在误差，建议进一步人工核对。`;
+    } else if (nextJie && (nextJie.ms - bjtMs) <= 30 * 60 * 1000) {
+      const mins = Math.round((nextJie.ms - bjtMs) / 60000);
+      jieQiWarning = `您的出生时刻距离节气「${nextJie.name}」仅差 ${mins} 分钟，处于月份交替临界窗口，已按精确时间归入当前月份周期。`;
+    }
+  }
+
+  const liChunThisYear = jieList.find(j => j.name === '立春' && j.year === bjtParts.y);
+  const baziYear = (liChunThisYear && bjtMs < liChunThisYear.ms) ? (bjtParts.y - 1) : bjtParts.y;
+  const yearGanIdx = ((baziYear - 4) % 10 + 10) % 10;
+  const yearZhiIdx = ((baziYear - 4) % 12 + 12) % 12;
+
+  const monthZhiIdx = prevJie.monthZhiIdx;
+  const yinGanStart = ((yearGanIdx % 5) * 2 + 2) % 10;
+  const monthGanIdx = (yinGanStart + (monthZhiIdx - 2 + 12) % 12) % 10;
+
+  let dayBase = { ...tstParts };
+  if (!unknownTime && tstParts.h === 23 && ziRule === 'next') {
+    const nd = msToParts(makeUtcMs(tstParts.y, tstParts.m, tstParts.d, 12, 0, 0) + 86400000);
+    dayBase.y = nd.y; dayBase.m = nd.m; dayBase.d = nd.d;
+  }
+  const dayGZ = getDayGanZhiIndex(dayBase.y, dayBase.m, dayBase.d);
+  const dayGanIdx = dayGZ.ganIdx;
+  const dayZhiIdx = dayGZ.zhiIdx;
+
+  const xunKong = getXunKong(dayGanIdx, dayZhiIdx);
+
+  const rawPillars = [
+    { label: '年柱', ganIdx: yearGanIdx, zhiIdx: yearZhiIdx, stemW: 4, branchW: 12 },
+    { label: '月柱', ganIdx: monthGanIdx, zhiIdx: monthZhiIdx, stemW: 5, branchW: 42 },
+    { label: '日柱', ganIdx: dayGanIdx, zhiIdx: dayZhiIdx, stemW: 3, branchW: 18, isDay: true }
+  ];
+
+  let hourZhiIdx = null, hourGanIdx = null;
+  if (!unknownTime) {
+    hourZhiIdx = Math.floor((tstParts.h + 1) / 2) % 12;
+    hourGanIdx = ((dayGanIdx % 5) * 2 + hourZhiIdx) % 10;
+    rawPillars.push({ label: '时柱', ganIdx: hourGanIdx, zhiIdx: hourZhiIdx, stemW: 4, branchW: 12 });
+  }
+
+  const pillars = rawPillars.map(p => {
+    const zhiChar = BRANCHES[p.zhiIdx];
+    const hidden = HIDDEN_STEMS[zhiChar].map(st => {
+      const sIdx = STEMS.indexOf(st);
+      return { stem: st, stemIdx: sIdx, wx: STEM_WX[sIdx], tenGod: getTenGod(dayGanIdx, sIdx) };
+    });
+    return {
+      ...p,
+      gan: STEMS[p.ganIdx],
+      zhi: zhiChar,
+      ganWx: STEM_WX[p.ganIdx],
+      zhiWx: BRANCH_WX[p.zhiIdx],
+      tenGod: p.isDay ? '日主' : getTenGod(dayGanIdx, p.ganIdx),
+      changSheng: getChangSheng(dayGanIdx, p.zhiIdx),
+      hidden,
+      isKongWang: !p.isDay && xunKong.includes(p.zhiIdx)
+    };
+  });
+
+  // 辅助宫位（缺时辰时仅保留胎元）
+  const taiYuanGan = (monthGanIdx + 1) % 10;
+  const taiYuanZhi = (monthZhiIdx + 3) % 12;
+  const auxPalaces = [{ name: '胎元', ganIdx: taiYuanGan, zhiIdx: taiYuanZhi }];
+  if (!unknownTime) {
+    const mVal = (monthZhiIdx - 2 + 12) % 12 + 1;
+    const hVal = (hourZhiIdx - 2 + 12) % 12 + 1;
+    const mingZhiIdx = ((26 - mVal - hVal) % 12 + 1) % 12;
+    const mingGanIdx = (yinGanStart + (mingZhiIdx - 2 + 12) % 12) % 10;
+    const shenZhiIdx = (2 + (mVal - 1) + hourZhiIdx) % 12;
+    const shenGanIdx = (yinGanStart + (shenZhiIdx - 2 + 12) % 12) % 10;
+    auxPalaces.push(
+      { name: '命宫', ganIdx: mingGanIdx, zhiIdx: mingZhiIdx },
+      { name: '身宫', ganIdx: shenGanIdx, zhiIdx: shenZhiIdx }
+    );
+  }
+  auxPalaces.forEach(a => {
+    a.ganWx = STEM_WX[a.ganIdx];
+    a.zhiWx = BRANCH_WX[a.zhiIdx];
+    a.isKongWang = xunKong.includes(a.zhiIdx);
+  });
+
+  // 1. 加权五行定量（兼容四柱 / 三柱自动归一化）
+  const wxWeight = { '木': 0, '火': 0, '土': 0, '金': 0, '水': 0 };
+  const tgScore = {};
+  let dryEarthPts = 0, wetEarthPts = 0;
+
+  pillars.forEach(p => {
+    wxWeight[p.ganWx] += p.stemW;
+    if (!p.isDay) tgScore[p.tenGod] = (tgScore[p.tenGod] || 0) + p.stemW * 0.45;
+    const ratios = p.hidden.length === 1 ? [1.0] : (p.hidden.length === 2 ? [0.72, 0.28] : [0.62, 0.24, 0.14]);
+    p.hidden.forEach((h, hi) => {
+      const pts = p.branchW * ratios[hi];
+      wxWeight[h.wx] += pts;
+      tgScore[h.tenGod] = (tgScore[h.tenGod] || 0) + pts * 0.15;
+      if (h.wx === '土') {
+        if (p.zhi === '未' || p.zhi === '戌') dryEarthPts += pts;
+        if (p.zhi === '辰' || p.zhi === '丑') wetEarthPts += pts;
+      }
+    });
+  });
+
+  const natalBranches = pillars.map(p => p.zhiIdx);
+  const natalTriads = detectTriads(natalBranches);
+  natalTriads.forEach(t => { wxWeight[t.wx] += 10; });
+
+  const totalW = Object.values(wxWeight).reduce((a, b) => a + b, 0);
+  const wxPct = {};
+  let wxSum = 0;
+  WX_ORDER.forEach(w => {
+    wxPct[w] = Math.round((wxWeight[w] / totalW) * 100);
+    wxSum += wxPct[w];
+  });
+  if (wxSum !== 100) {
+    const topW = WX_ORDER.slice().sort((a, b) => wxWeight[b] - wxWeight[a])[0];
+    wxPct[topW] += (100 - wxSum);
+  }
+
+  const dmWx = STEM_WX[dayGanIdx];
+  const resWx = WX_ORDER[(WX_IDX[dmWx] + 4) % 5]; // 印星
+  const outWx = WX_ORDER[(WX_IDX[dmWx] + 1) % 5]; // 食伤
+  const weaWx = WX_ORDER[(WX_IDX[dmWx] + 2) % 5]; // 财星
+  const offWx = WX_ORDER[(WX_IDX[dmWx] + 3) % 5]; // 官杀
+
+  const isSummer = [5, 6, 7].includes(monthZhiIdx);
+  const isWinter = [11, 0, 1].includes(monthZhiIdx);
+
+  // 2. 五档旺衰与燥湿土精细修正
+  let supportScore = (wxWeight[dmWx] + wxWeight[resWx]) / totalW * 100;
+  const monthStrong = (pillars[1].changSheng === '临官' || pillars[1].changSheng === '帝旺');
+
+  if (dmWx === '火') {
+    supportScore += (dryEarthPts / totalW) * 100 * 0.52 - (wetEarthPts / totalW) * 100 * 0.25;
+    if (monthStrong) supportScore += 6.5;
+  } else if (dmWx === '水') {
+    supportScore += (wetEarthPts / totalW) * 100 * 0.50 - (dryEarthPts / totalW) * 100 * 0.28;
+    if (monthStrong) supportScore += 6.0;
+  } else if (dmWx === '金') {
+    if (isSummer || wxPct['火'] >= 24) supportScore -= (dryEarthPts / totalW) * 100 * 0.45;
+    if (!isWinter) supportScore += (wetEarthPts / totalW) * 100 * 0.20;
+    if (monthStrong) supportScore += 5.5;
+  } else if (dmWx === '木') {
+    if (natalBranches.includes(4)) supportScore += 3.5;
+    if (monthStrong) supportScore += 5.5;
+  } else if (dmWx === '土') {
+    if (isSummer && dryEarthPts > 0) supportScore += 4.5;
+    if (isWinter && wetEarthPts > 0) supportScore -= 3.0;
+  }
+
+  let strengthTier = '中和';
+  if (supportScore < 36) strengthTier = '偏弱';
+  else if (supportScore < 45) strengthTier = '中和偏弱';
+  else if (supportScore < 52) strengthTier = '中和';
+  else if (supportScore < 62) strengthTier = '中和偏强';
+  else strengthTier = '偏强';
+
+  // 3. 基础喜忌 + 夏冬调候优先 + 金木通关
+  let primaryUseful = [], bufferUseful = [], avoidElements = [];
+  if (isSummer) {
+    if (dmWx === '火') {
+      primaryUseful = ['偏强', '中和偏强', '中和'].includes(strengthTier) ? ['水', '金'] : ['水', '木'];
+      avoidElements = ['火'];
+    } else {
+      primaryUseful = ['水'];
+      if (strengthTier === '偏弱' || strengthTier === '中和偏弱') {
+        bufferUseful = [resWx, dmWx].filter(x => x !== '火' && x !== '水');
+      } else {
+        primaryUseful = ['水', outWx === '火' ? '金' : outWx].filter((v, i, a) => a.indexOf(v) === i);
+      }
+      avoidElements = ['火'];
+    }
+  } else if (isWinter) {
+    primaryUseful = ['火'];
+    if (strengthTier === '偏弱' || strengthTier === '中和偏弱') {
+      bufferUseful = [resWx, dmWx].filter(x => x !== '水' && x !== '火');
+    } else {
+      primaryUseful = ['火', '木'];
+    }
+    avoidElements = ['水'];
+  } else {
+    if (strengthTier === '偏强' || strengthTier === '中和偏强') {
+      primaryUseful = [outWx, weaWx, offWx].slice(0, 2);
+      avoidElements = [dmWx, resWx];
+    } else if (strengthTier === '中和') {
+      primaryUseful = [resWx, outWx];
+      const topWx = WX_ORDER.slice().sort((a, b) => wxPct[b] - wxPct[a])[0];
+      avoidElements = primaryUseful.includes(topWx) ? [offWx] : [topWx];
+    } else {
+      primaryUseful = [resWx, dmWx];
+      avoidElements = [offWx];
+    }
+  }
+  if (wxPct['金'] >= 25 && wxPct['木'] >= 23 && wxPct['水'] <= 12 && !primaryUseful.includes('水')) {
+    bufferUseful = [...new Set([...bufferUseful, '水'])];
+  }
+
+  // 4. 升级项：全五行 × 核心十神「孤弱关键星」通用扫描器
+  const solitaryKeyStars = [];
+  const checkSolitary = (wx, role, desc) => {
+    if (wxPct[wx] >= 1 && wxPct[wx] <= 11) {
+      solitaryKeyStars.push({ wx, role, desc, pct: wxPct[wx], attackerWx: WX_ORDER[(WX_IDX[wx] + 3) % 5] });
+    }
+  };
+  if (strengthTier === '偏弱' || strengthTier === '中和偏弱') {
+    checkSolitary(resWx, 'sole_resource', '护身蓄能关键位');
+  }
+  checkSolitary(weaWx, 'sole_wealth', '财源承载关键位');
+  checkSolitary(offWx, 'sole_officer', '平台秩序关键位');
+  if (isSummer) checkSolitary('水', 'sole_climate', '调候平衡关键位');
+  if (isWinter) checkSolitary('火', 'sole_climate', '调候暖局关键位');
+
+  // 5. 生成完整 12 步大运（严格锁死精确起运年月）
+  const isYangYear = yearGanIdx % 2 === 0;
+  const isForward = (isYangYear && gender === 'male') || (!isYangYear && gender === 'female');
+  const targetJie = isForward ? nextJie : prevJie;
+  const diffMin = Math.abs(targetJie.ms - bjtMs) / 60000;
+  const totalLunarDays = Math.round(diffMin / 12.0);
+  let startYears = Math.floor(totalLunarDays / 360);
+  let remDays = totalLunarDays % 360;
+  let startMonths = Math.floor(remDays / 30);
+  let startDays = remDays % 30;
+  if (startDays >= 30) { startDays -= 30; startMonths++; }
+  if (startMonths >= 12) { startMonths -= 12; startYears++; }
+
+  const exactStartDate = new Date(Date.UTC(bjtParts.y + startYears, bjtParts.m - 1 + startMonths, bjtParts.d + startDays));
+  const firstDayunYear = exactStartDate.getUTCFullYear();
+  const firstDayunMonth = exactStartDate.getUTCMonth() + 1;
+  const firstDayunDay = exactStartDate.getUTCDate();
+
+  const allDayun = [];
+  for (let i = 1; i <= 12; i++) {
+    const step = isForward ? i : -i;
+    const gIdx = (monthGanIdx + step + 120) % 10;
+    const zIdx = (monthZhiIdx + step + 120) % 12;
+    const sYear = firstDayunYear + (i - 1) * 10;
+    const eYear = sYear + 9;
+    allDayun.push({
+      stepIndex: i, ganIdx: gIdx, zhiIdx: zIdx,
+      gan: STEMS[gIdx], zhi: BRANCHES[zIdx], pillar: STEMS[gIdx] + BRANCHES[zIdx],
+      ganWx: STEM_WX[gIdx], zhiWx: BRANCH_WX[zIdx],
+      tenGod: getTenGod(dayGanIdx, gIdx),
+      startYear: sYear, endYear: eYear,
+      startMs: makeUtcMs(sYear, firstDayunMonth, firstDayunDay, 0, 0, 0)
+    });
+  }
+
+  return {
+    unknownTime, pillars, auxPalaces, dmGanIdx: dayGanIdx, dmZhiIdx: dayZhiIdx,
+    dayPillarKey: STEMS[dayGanIdx] + BRANCHES[dayZhiIdx],
+    dmWx, resWx, outWx, weaWx, offWx,
+    xunKongIdx: xunKong,
+    wxWeight, totalW, wxPct, tgScore, dryEarthPts, wetEarthPts,
+    supportScore, strengthTier, isSummer, isWinter,
+    primaryUseful, bufferUseful, avoidElements, solitaryKeyStars,
+    jieQiWarning, birthYear: bjtParts.y,
+    dayunMeta: { isForward, startYears, startMonths, startDays, firstDayunYear, firstDayunMonth, firstDayunDay },
+    allDayun
+  };
+}
+
+// 精准锚定任意公历时间点所处真实大运与是否处于交脱运换轨窗口（前后 1.2 年）
+function getActiveDayunAtMs(natal, targetMs) {
+  let active = natal.allDayun[0];
+  let idx = 0;
+  for (let i = 0; i < natal.allDayun.length; i++) {
+    if (targetMs >= natal.allDayun[i].startMs) {
+      active = natal.allDayun[i];
+      idx = i;
+    } else break;
+  }
+  const notEnteredFirst = targetMs < natal.allDayun[0].startMs;
+  const distToStartDays = Math.abs(targetMs - active.startMs) / 86400000;
+  const nextDy = natal.allDayun[idx + 1] || null;
+  const distToNextDays = nextDy ? Math.abs(nextDy.startMs - targetMs) / 86400000 : 9999;
+  const isTransitionWindow = (!notEnteredFirst && (distToStartDays <= 420 || distToNextDays <= 420));
+  return { dy: active, dyIdx: idx, notEnteredFirst, isTransitionWindow };
+}
+
+// 分运动态喜用神重算（继承并升级）
+function recalcDecadeBalance(natal, dy) {
+  const dyW = { ...natal.wxWeight };
+  const dyHidden = HIDDEN_STEMS[dy.zhi];
+  const ratios = dyHidden.length === 1 ? [1.0] : (dyHidden.length === 2 ? [0.72, 0.28] : [0.62, 0.24, 0.14]);
+  dyW[dy.ganWx] += 9;
+  let dyDry = natal.dryEarthPts, dyWet = natal.wetEarthPts;
+  dyHidden.forEach((st, hi) => {
+    const w = STEM_WX[STEMS.indexOf(st)];
+    const pts = 26 * ratios[hi];
+    dyW[w] += pts;
+    if (w === '土') {
+      if (dy.zhi === '未' || dy.zhi === '戌') dyDry += pts;
+      if (dy.zhi === '辰' || dy.zhi === '丑') dyWet += pts;
+    }
+  });
+
+  const decTotalW = natal.totalW + 35;
+  const { dmWx, resWx, outWx, weaWx, offWx } = natal;
+  let score = (dyW[dmWx] + dyW[resWx]) / decTotalW * 100;
+  const monthStrong = (natal.pillars[1].changSheng === '临官' || natal.pillars[1].changSheng === '帝旺');
+
+  if (dmWx === '火') {
+    score += (dyDry / decTotalW) * 100 * 0.52 - (dyWet / decTotalW) * 100 * 0.25 + (monthStrong ? 5.0 : 0);
+  } else if (dmWx === '水') {
+    score += (dyWet / decTotalW) * 100 * 0.50 - (dyDry / decTotalW) * 100 * 0.28 + (monthStrong ? 4.8 : 0);
+  } else if (dmWx === '金') {
+    if (natal.isSummer || (dyW['火'] / decTotalW) >= 0.24) score -= (dyDry / decTotalW) * 100 * 0.45;
+    if (!natal.isWinter && dyWet > 0) score += (dyWet / decTotalW) * 100 * 0.20;
+    if (monthStrong) score += 4.5;
+  } else if (dmWx === '木') {
+    if (natal.pillars.some(p => p.zhi === '辰') || dy.zhi === '辰') score += 3.0;
+    if (monthStrong) score += 4.5;
+  } else if (dmWx === '土') {
+    if (natal.isSummer && dyDry > 0) score += 4.0;
+    if (natal.isWinter && dyWet > 0) score -= 2.5;
+  }
+
+  let decTier = '中和';
+  if (score < 36) decTier = '偏弱';
+  else if (score < 45) decTier = '中和偏弱';
+  else if (score < 53) decTier = '中和';
+  else if (score < 63) decTier = '中和偏强';
+  else decTier = '偏强';
+
+  let decUseful = [...natal.primaryUseful];
+  let decBuffer = [...natal.bufferUseful];
+  let decAvoid = [...natal.avoidElements];
+
+  if (decTier === '偏强' || decTier === '中和偏强') {
+    if (natal.isSummer && dmWx === '火') {
+      decUseful = ['水', '金'];
+      decAvoid = ['火'];
+    } else if (natal.isWinter && dmWx === '火') {
+      decUseful = ['火', '土'];
+      decAvoid = ['水'];
+    } else {
+      decUseful = [outWx, weaWx];
+      decBuffer = [offWx];
+      decAvoid = [dmWx, resWx];
+    }
+  } else if (decTier === '偏弱' || decTier === '中和偏弱') {
+    if (natal.isSummer && dmWx === '水') {
+      decUseful = ['金', '水'];
+      decAvoid = ['火'];
+    } else if (natal.isWinter && dmWx === '火') {
+      decUseful = ['木', '火'];
+      decAvoid = ['水'];
+    } else {
+      decUseful = [resWx, dmWx];
+      decAvoid = [...new Set([...natal.avoidElements, offWx])];
+    }
+  }
+  decUseful = [...new Set(decUseful)];
+  decBuffer = [...new Set(decBuffer.filter(x => !decUseful.includes(x)))];
+  decAvoid = [...new Set(decAvoid.filter(x => !decUseful.includes(x)))];
+
+  return { decSupportScore: score, decTier, decUseful, decBuffer, decAvoid, dyW, decTotalW };
+}
+
+// 评估任意时间切片【原局 + 大运 + 流年 (+ 可选流月)】的十神高张力、表里分层与体感/结果双轨分
+function evaluateSlice(natal, dyInfo, yearGanIdx, yearZhiIdx, monthGanIdx = null, monthZhiIdx = null) {
+  const dy = dyInfo.dy;
+  const decCtx = recalcDecadeBalance(natal, dy);
+  const { dmGanIdx, dmWx, resWx, outWx, weaWx, offWx } = natal;
+  const isWeak = (decCtx.decTier === '偏弱' || decCtx.decTier === '中和偏弱');
+  const isStrong = (decCtx.decTier === '偏强' || decCtx.decTier === '中和偏强');
+
+  // 合并天干池与地支池
+  const activeStems = [
+    ...natal.pillars.filter(p => !p.isDay).map(p => ({ idx: p.ganIdx, wx: p.ganWx, tg: p.tenGod, src: 'natal' })),
+    { idx: dy.ganIdx, wx: dy.ganWx, tg: dy.tenGod, src: 'dayun' },
+    { idx: yearGanIdx, wx: STEM_WX[yearGanIdx], tg: getTenGod(dmGanIdx, yearGanIdx), src: 'year' }
+  ];
+  const activeBranches = [
+    ...natal.pillars.map(p => ({ idx: p.zhiIdx, wx: p.zhiWx, zhi: p.zhi, src: 'natal', label: p.label })),
+    { idx: dy.zhiIdx, wx: dy.zhiWx, zhi: dy.zhi, src: 'dayun', label: '大运' },
+    { idx: yearZhiIdx, wx: BRANCH_WX[yearZhiIdx], zhi: BRANCHES[yearZhiIdx], src: 'year', label: '流年' }
+  ];
+
+  if (monthGanIdx !== null && monthZhiIdx !== null) {
+    activeStems.push({ idx: monthGanIdx, wx: STEM_WX[monthGanIdx], tg: getTenGod(dmGanIdx, monthGanIdx), src: 'month' });
+    activeBranches.push({ idx: monthZhiIdx, wx: BRANCH_WX[monthZhiIdx], zhi: BRANCHES[monthZhiIdx], src: 'month', label: '流月' });
+  }
+
+  const yrGanWx = STEM_WX[yearGanIdx];
+  const yrZhiWx = BRANCH_WX[yearZhiIdx];
+  const yrGanTG = getTenGod(dmGanIdx, yearGanIdx);
+  const focusGanIdx = monthGanIdx !== null ? monthGanIdx : yearGanIdx;
+  const focusZhiIdx = monthZhiIdx !== null ? monthZhiIdx : yearZhiIdx;
+  const focusGanWx = STEM_WX[focusGanIdx];
+  const focusZhiWx = BRANCH_WX[focusZhiIdx];
+  const focusGanTG = getTenGod(dmGanIdx, focusGanIdx);
+
+  // 扫描事业高张力结构池
+  const tensions = new Set();
+  let surfaceTension = 0; // 天干表层张力（外在沟通/合作/显性变动）
+  let rootTension = 0;    // 地支里层张力（内在心态/资金底盘/精力消耗）
+  let feelScore = 58;     // 主观身心体感线 (0-100)
+  let resultScore = 56;   // 客观世俗结果线 (0-100)
+
+  const countStemTG = (names) => activeStems.filter(s => names.includes(s.tg)).length;
+  const hasNatalTG = (names) => natal.pillars.some(p => (!p.isDay && names.includes(p.tenGod)) || p.hidden.some(h => names.includes(h.tenGod)));
+
+  // 1. 喜用与调候基线作用（分别映射至体感与结果）
+  if (decCtx.decUseful.includes(focusZhiWx)) { feelScore += 9; resultScore += 10; }
+  if (decCtx.decUseful.includes(focusGanWx)) { feelScore += 5; resultScore += 7; }
+  if (decCtx.decBuffer.includes(focusZhiWx)) { feelScore += 4; resultScore += 4; }
+  if (decCtx.decAvoid.includes(focusZhiWx)) { feelScore -= 9; resultScore -= 9; rootTension += 1.2; }
+  if (decCtx.decAvoid.includes(focusGanWx)) { feelScore -= 4; resultScore -= 6; surfaceTension += 1.0; }
+
+  // 大运本身对流年的宏观托底或压制
+  if (natal.primaryUseful.includes(dy.zhiWx)) { feelScore += 5; resultScore += 6; }
+  if (natal.avoidElements.includes(dy.zhiWx)) { feelScore -= 5; resultScore -= 5; }
+
+  // 2. 体感 vs 结果「背离机制」核心识别
+  const focusSupportsDM = (focusZhiWx === dmWx || focusZhiWx === resWx || focusGanWx === resWx);
+  const focusDrainsForOutcome = (focusZhiWx === weaWx || focusZhiWx === outWx || focusZhiWx === offWx);
+
+  if (isWeak && focusSupportsDM) {
+    // 印比帮身：主观心态稳、底气足；但若同时压食伤或比劫分财，世俗变现放缓
+    feelScore += 12;
+    if (focusZhiWx === resWx || focusGanWx === resWx) {
+      if (countStemTG(['食神', '伤官']) > 0 || hasNatalTG(['食神'])) resultScore -= 6;
+    }
+    if (focusGanTG === '劫财' || focusGanTG === '比肩') {
+      resultScore -= 7;
+    }
+  }
+  if (isWeak && focusDrainsForOutcome) {
+    // 身弱逢旺财官食伤：外部机会流水在动，但主观消耗大、易疲惫焦虑
+    feelScore -= 11;
+    resultScore += 9;
+    rootTension += 1.0;
+  }
+  if (isStrong && (focusZhiWx === weaWx || focusZhiWx === outWx)) {
+    // 身强逢食伤财星：体感顺畅且变现效率高
+    feelScore += 6;
+    resultScore += 13;
+  }
+  if (isStrong && focusSupportsDM) {
+    // 身强再逢印比：竞争加大、思路易固执，结果偏慢
+    feelScore -= 4;
+    resultScore -= 9;
+    surfaceTension += 0.9;
+  }
+
+  // 3. 经典事业高张力十神结构扫描（仅当目标流年/流月切实引动时触发，保证月度/年度区分度）
+  const focusZhiMainTG = getTenGod(dmGanIdx, STEMS.indexOf(HIDDEN_STEMS[BRANCHES[focusZhiIdx]][0]));
+  // (a) 枭神夺食
+  if ((focusGanTG === '偏印' || focusZhiMainTG === '偏印') && (countStemTG(['食神']) > 0 || hasNatalTG(['食神'])) && countStemTG(['偏财']) === 0) {
+    tensions.add('xiao_duo_shi');
+    feelScore -= 10;
+    resultScore -= 8;
+    surfaceTension += 1.4;
+    rootTension += 1.2;
+  }
+  // (b) 劫财夺财 / 争合财星
+  if ((focusGanTG === '劫财' || focusZhiMainTG === '劫财' || (focusGanTG === '比肩' && countStemTG(['比肩', '劫财']) >= 2)) &&
+      (countStemTG(['正财', '偏财']) > 0 || hasNatalTG(['正财', '偏财']))) {
+    tensions.add('jie_duo_cai');
+    resultScore -= 11;
+    surfaceTension += 1.5;
+  }
+  // (c) 伤官见官
+  if (((focusGanTG === '伤官' || focusZhiMainTG === '伤官') && (countStemTG(['正官']) > 0 || hasNatalTG(['正官']))) ||
+      ((focusGanTG === '正官' || focusZhiMainTG === '正官') && (countStemTG(['伤官']) > 0 || hasNatalTG(['伤官'])))) {
+    if (countStemTG(['正印', '偏印']) === 0) {
+      tensions.add('shang_jian_guan');
+      feelScore -= 7;
+      resultScore -= 8;
+      surfaceTension += 1.8;
+    }
+  }
+  // (d) 财坏印
+  if ((focusGanTG === '正财' || focusGanTG === '偏财' || focusZhiWx === weaWx) && isWeak &&
+      (hasNatalTG(['正印', '偏印']) || dy.ganWx === resWx || dy.zhiWx === resWx)) {
+    tensions.add('cai_huai_yin');
+    feelScore -= 9;
+    resultScore -= 6;
+    rootTension += 1.4;
+  }
+
+  // (e) 财库开合（财星墓库逢冲或逢刑）
+  const wealthTreasury = getTreasuryBranch(weaWx);
+  const allZhiIdx = activeBranches.map(b => b.idx);
+  if (allZhiIdx.includes(wealthTreasury) && (isChong(focusZhiIdx, wealthTreasury) || isXing(focusZhiIdx, wealthTreasury))) {
+    tensions.add('cai_ku_open');
+    rootTension += 1.3;
+    if (isStrong) {
+      resultScore += 8; // 身强开库多偏资金回笼或大单落袋
+    } else {
+      resultScore -= 6; // 身弱冲库易见大额周转支出或留存压力
+      feelScore -= 6;
+    }
+  }
+
+  // 4. 地支冲、刑、穿、三刑、天克地冲、二冲一
+  let chongCount = 0;
+  natal.pillars.forEach(p => {
+    if (isStemChong(focusGanIdx, p.ganIdx) && isChong(focusZhiIdx, p.zhiIdx)) {
+      tensions.add('tian_ke_di_chong');
+      surfaceTension += 1.8;
+      rootTension += 2.0;
+      feelScore -= 11;
+      resultScore -= 7;
+    } else if (isChong(focusZhiIdx, p.zhiIdx)) {
+      chongCount++;
+      rootTension += 1.2;
+      feelScore -= 6;
+      if (p.label === '月柱' || p.isDay) tensions.add('core_pillar_clash');
+    } else if (isXing(focusZhiIdx, p.zhiIdx)) {
+      rootTension += 0.9;
+      feelScore -= 5;
+      tensions.add('branch_xing');
+    } else if (isChuanHai(focusZhiIdx, p.zhiIdx)) {
+      rootTension += 1.0;
+      feelScore -= 6;
+      tensions.add('branch_chuan');
+    }
+  });
+
+  if (isChong(focusZhiIdx, dy.zhiIdx)) {
+    rootTension += 1.2;
+    feelScore -= 6;
+    if (chongCount > 0) tensions.add('er_chong_yi');
+  }
+  if (isChuanHai(focusZhiIdx, dy.zhiIdx)) {
+    rootTension += 1.0;
+    feelScore -= 5;
+    tensions.add('branch_chuan');
+  }
+
+  const branchSet = new Set(allZhiIdx);
+  if (([1, 7, 10].every(b => branchSet.has(b))) || ([2, 5, 8].every(b => branchSet.has(b)))) {
+    tensions.add('san_xing');
+    rootTension += 1.6;
+    feelScore -= 8;
+    resultScore -= 5;
+  }
+
+  // 5. 合绊用神 / 六合增燥湿 / 空亡填实
+  const stemHeDy = getStemHeDetail(focusGanIdx, dy.ganIdx);
+  if (stemHeDy && decCtx.decUseful.includes(dy.ganWx) && !decCtx.decUseful.includes(stemHeDy.wx)) {
+    tensions.add('he_ban_yong_shen');
+    surfaceTension += 1.0;
+    resultScore -= 6;
+  }
+  const branchHeDy = getLiuHeDetail(focusZhiIdx, dy.zhiIdx);
+  if (branchHeDy && branchHeDy.climate === 'tense') {
+    tensions.add('he_ban_yong_shen');
+    rootTension += 0.8;
+  }
+  if (natal.xunKongIdx.includes(focusZhiIdx)) {
+    tensions.add('kong_wang_fill');
+    resultScore += 3;
+    feelScore -= 2;
+  }
+
+  // 6. 燥湿土事业显化（湿土晦火拖慢推进 / 燥土阻水流通滞涩）
+  const isWetEarthDy = (dy.zhi === '丑' || dy.zhi === '辰');
+  const isDryEarthDy = (dy.zhi === '未' || dy.zhi === '戌');
+  if (isWetEarthDy && !isChong(focusZhiIdx, dy.zhiIdx) && (focusGanWx === '火' || focusZhiWx === '火')) {
+    tensions.add('wet_earth_slow');
+    resultScore -= 6;
+    feelScore -= 3;
+  }
+  if (isDryEarthDy && !isChong(focusZhiIdx, dy.zhiIdx) && (focusGanWx === '水' || focusZhiWx === '水')) {
+    tensions.add('dry_earth_block');
+    resultScore -= 5;
+    surfaceTension += 0.7;
+  }
+
+  // 7. 孤弱关键星复核补丁
+  const triadsNow = detectTriads(allZhiIdx);
+  natal.solitaryKeyStars.forEach(sk => {
+    const attackedBySlice = (focusGanWx === sk.attackerWx && focusZhiWx === sk.attackerWx) ||
+      triadsNow.some(t => t.wx === sk.attackerWx) ||
+      (dy.zhiWx === sk.attackerWx && focusZhiWx === sk.attackerWx);
+    if (attackedBySlice) {
+      tensions.add('solitary_star_hit');
+      feelScore -= 7;
+      resultScore -= 8;
+      rootTension += 1.2;
+    }
+  });
+
+  // 8. 交脱大运换轨期加权
+  if (dyInfo.isTransitionWindow) {
+    tensions.add('dayun_transition');
+    feelScore -= 6;
+    surfaceTension += 0.6;
+    rootTension += 0.8;
+  }
+
+  feelScore = Math.max(24, Math.min(92, Math.round(feelScore)));
+  resultScore = Math.max(24, Math.min(92, Math.round(resultScore)));
+
+  return {
+    decCtx,
+    feelScore,
+    resultScore,
+    surfaceTension,
+    rootTension,
+    tensions: Array.from(tensions)
+  };
+}
+
+// 精确排布当月及未来 3 个节气月（共 4 个月），严格遵循立春换年与五虎遁
+function computeNext4FlowMonths(natal, nowDate) {
+  const nowY = nowDate.getFullYear();
+  const nowM = nowDate.getMonth() + 1;
+  const nowD = nowDate.getDate();
+  const nowMs = makeUtcMs(nowY, nowM, nowD, 12, 0, 0);
+
+  const jieList = getExactJieListRange(nowY - 1, nowY + 2);
+  let curJieIdx = 0;
+  for (let i = 0; i < jieList.length; i++) {
+    if (jieList[i].ms <= nowMs) curJieIdx = i;
+    else break;
+  }
+
+  const months = [];
+  for (let k = 0; k < 4; k++) {
+    const startJie = jieList[curJieIdx + k];
+    const endJie = jieList[curJieIdx + k + 1];
+    if (!startJie || !endJie) break;
+
+    const midMs = Math.round((startJie.ms + endJie.ms) / 2);
+    const midParts = msToParts(midMs);
+
+    // 锚定该节气月所属的精确八字流年（严格以立春为界）
+    const lcForMid = jieList.find(j => j.name === '立春' && j.year === midParts.y);
+    const effBaziYear = (lcForMid && midMs < lcForMid.ms) ? (midParts.y - 1) : midParts.y;
+    const yrGanIdx = ((effBaziYear - 4) % 10 + 10) % 10;
+    const yrZhiIdx = ((effBaziYear - 4) % 12 + 12) % 12;
+
+    // 五虎遁起流月天干
+    const mZhiIdx = startJie.monthZhiIdx;
+    const yinGanStart = ((yrGanIdx % 5) * 2 + 2) % 10;
+    const mGanIdx = (yinGanStart + (mZhiIdx - 2 + 12) % 12) % 10;
+
+    // 锚定该月真实所处大运
+    const dyInfo = getActiveDayunAtMs(natal, midMs);
+    const evalRes = evaluateSlice(natal, dyInfo, yrGanIdx, yrZhiIdx, mGanIdx, mZhiIdx);
+
+    // 映射为 6 类纯白话行动节奏标签
+    let code = 'steady_accumulate';
+    const ts = evalRes.tensions;
+    if (ts.includes('tian_ke_di_chong') || ts.includes('er_chong_yi') || ts.includes('san_xing') || (evalRes.feelScore < 44 && evalRes.resultScore < 46)) {
+      code = 'stay_calm_observe';
+    } else if (ts.includes('shang_jian_guan') || ts.includes('he_ban_yong_shen') || evalRes.surfaceTension >= 2.2) {
+      code = 'caution_communication';
+    } else if (ts.includes('jie_duo_cai') || ts.includes('cai_huai_yin') || ts.includes('xiao_duo_shi') || evalRes.feelScore < 50) {
+      code = 'watch_cash_and_energy';
+    } else if (evalRes.resultScore >= 64 && evalRes.feelScore >= 56) {
+      code = 'push_forward';
+    } else if (ts.includes('wet_earth_slow') || ts.includes('dayun_transition') || evalRes.resultScore < 52) {
+      code = 'review_and_adjust';
+    } else {
+      code = 'steady_accumulate';
+    }
+
+    const sP = startJie.parts;
+    const endMinus1 = msToParts(endJie.ms - 86400000);
+    const solarTitle = k === 0
+      ? `本月（${sP.m}月${sP.d}日–${endMinus1.m}月${endMinus1.d}日）`
+      : `${midParts.y}年${midParts.m}月（${sP.m}月${sP.d}日–${endMinus1.m}月${endMinus1.d}日）`;
+
+    months.push({
+      index: k,
+      solarTitle,
+      code,
+      feelScore: evalRes.feelScore,
+      resultScore: evalRes.resultScore
+    });
+  }
+  return months;
+}
+
+/* ============================================================================
+ * 六、结构化事业报告文案装配器（100% 大白话、中性、无术语）
+ * ============================================================================ */
+
+function buildCareerReportData(natal, identity, actions) {
+  const now = new Date();
+  const curY = now.getFullYear();
+  const curM = now.getMonth() + 1;
+  const curD = now.getDate();
+  const nowMs = makeUtcMs(curY, curM, curD, 12, 0, 0);
+
+  // 1. 锚定当前大运与动态喜用神
+  const curDyInfo = getActiveDayunAtMs(natal, nowMs);
+  const curDecCtx = recalcDecadeBalance(natal, curDyInfo.dy);
+
+  // 2. 精确滚动 12 个月窗口采样（按天文立春界限与精确交运时刻对过去 12 个月与未来 12 个月各做 4 节点加权）
+  const rollingJieList = getExactJieListRange(curY - 2, curY + 2);
+  const getBaziYearAtMs = (ms) => {
+    const p = msToParts(ms);
+    const lc = rollingJieList.find(j => j.name === '立春' && j.year === p.y);
+    return (lc && ms < lc.ms) ? (p.y - 1) : p.y;
+  };
+  const evalWindowOffsets = (dayOffsets) => {
+    const slices = dayOffsets.map(dOff => {
+      const tMs = nowMs + dOff * 86400000;
+      const dyInf = getActiveDayunAtMs(natal, tMs);
+      const bzYr = getBaziYearAtMs(tMs);
+      return evaluateSlice(natal, dyInf, ((bzYr - 4) % 10 + 10) % 10, ((bzYr - 4) % 12 + 12) % 12);
+    });
+    const avg = (fn) => Math.round(slices.reduce((s, x) => s + fn(x), 0) / slices.length);
+    const tFreq = {};
+    slices.forEach(sl => sl.tensions.forEach(t => { tFreq[t] = (tFreq[t] || 0) + 1; }));
+    const majorTensions = Object.keys(tFreq).filter(t => tFreq[t] >= 2 || t === 'dayun_transition' || t === 'tian_ke_di_chong');
+    return {
+      feelScore: avg(x => x.feelScore),
+      resultScore: avg(x => x.resultScore),
+      surfaceTension: slices.reduce((s, x) => s + x.surfaceTension, 0) / slices.length,
+      rootTension: slices.reduce((s, x) => s + x.rootTension, 0) / slices.length,
+      tensions: majorTensions
+    };
+  };
+
+  const pastWin = evalWindowOffsets([-315, -225, -135, -45]);
+  const nextWin = evalWindowOffsets([45, 135, 225, 315]);
+  const curBaziYear = getBaziYearAtMs(nowMs);
+  const curSlice = evaluateSlice(natal, curDyInfo, ((curBaziYear - 4) % 10 + 10) % 10, ((curBaziYear - 4) % 12 + 12) % 12);
+
+  const pastFeel = pastWin.feelScore;
+  const pastResult = pastWin.resultScore;
+  const futureFeel = nextWin.feelScore;
+  const futureResult = nextWin.resultScore;
+  const pastTensions = pastWin.tensions;
+  const futureTensions = nextWin.tensions;
+  const nextSlice = nextWin;
+
+  // 3. 模块一：做事底色、赚钱习惯、扛事耐力、留钱习惯与双面优化提醒
+  const getTG = (k) => natal.tgScore[k] || 0;
+  const outputSum = getTG('食神') + getTG('伤官');
+  const wealthSum = getTG('正财') + getTG('偏财');
+  const officerSum = getTG('正官') + getTG('七杀');
+  const resourceSum = getTG('正印') + getTG('偏印');
+  const peerSum = getTG('比肩') + getTG('劫财');
+
+  let earningText = '';
+  let workStyleKey = 'steady_delivery';
+  if (officerSum >= 3.5 && resourceSum >= 3.0) {
+    earningText = '你天生带着秩序感与统筹意识，更适合在规则清晰的平台上管事、带项目或做专业把关，靠承担责任与长久信誉换取稳步提升的回报。';
+    workStyleKey = 'platform_manage';
+  } else if (outputSum >= 3.5 && (wealthSum >= 2.8 || resourceSum >= 2.8)) {
+    earningText = '你更适合靠扎实手艺、好点子、表达力或好口碑慢慢把路走宽，把自己的专业能力变成别人看得见的交付成果，比靠关系应酬更容易出成绩。';
+    workStyleKey = 'solo_skill';
+  } else if (getTG('偏财') >= 2.5 || (peerSum >= 3.8 && wealthSum >= 2.5)) {
+    earningText = '你对市场风向、人情机会和信息差比较敏感，靠灵活沟通、跑一线业务或撮合资源更容易拿到结果，不太适合死守一成不变的固定流程。';
+    workStyleKey = 'frontline_deals';
+  } else {
+    earningText = '你更看重踏实和可预期，细水长流、一步一个脚印积累熟客或核心技能的挣钱方式最能让你安心，也最容易把优势越滚越厚。';
+    workStyleKey = 'steady_delivery';
+  }
+
+  let bearingText = '';
+  if (curDecCtx.decTier === '偏强' || curDecCtx.decTier === '中和偏强') {
+    bearingText = '抗压底子比较扎实，工作量或业务摊子突然放大时通常顶得住，有能力同时兼顾多条线。';
+  } else if (curDecCtx.decTier === '中和') {
+    bearingText = '精力耐力处于均衡状态，只要节奏不拉得太极限，日常压力和阶段性攻坚都能稳稳消化。';
+  } else {
+    bearingText = '专注做一两件核心事时效率很高，但如果同时大包大揽太多杂事，精力消耗会偏快，学会分工借力、保住主线会顺手很多。';
+  }
+
+  const leakyRisk = (peerSum >= 4.2 && wealthSum <= 3.5) || futureTensions.includes('jie_duo_cai') || futureTensions.includes('cai_huai_yin');
+  const retentionText = natal.unknownTime
+    ? (leakyRisk
+      ? '在留钱习惯上，进账后容易因为人情往来、临时周转或想尝试新方向而分流，建议养成收到钱先划出一笔固定储蓄的习惯。'
+      : '在花钱上整体心里有数，只要避开情绪化消费和冲动投入，慢慢都能把家底攒稳。')
+    : (leakyRisk
+      ? '进账能力不差，但钱到手后容易因为人情开销、临时垫资或突发琐事流出去，建议把生活备用金和业务/投资资金严格分开存放。'
+      : '对待财务偏务实克制，不容易乱花冤枉钱，只要选对稳定渠道并控制大额风险，资产沉淀能力相对较好。');
+
+  // 挑选最贴合的双面代价与预防性优化提醒
+  const maxAxis = [
+    { k: 'yin_heavy', v: resourceSum },
+    { k: 'output_heavy', v: outputSum },
+    { k: 'peer_heavy', v: peerSum },
+    { k: 'officer_heavy', v: officerSum },
+    { k: 'wealth_heavy', v: wealthSum }
+  ].sort((a, b) => b.v - a.v)[0];
+  const twoSided = maxAxis.v >= 4.0 ? TWO_SIDED_COSTS[maxAxis.k] : TWO_SIDED_COSTS.balanced;
+
+  let solitaryPreventNote = '';
+  if (natal.solitaryKeyStars.length > 0) {
+    solitaryPreventNote = '另外值得提前留意的是，你的整体精力结构里有几处比较细腻的平衡点：一旦工作节奏骤然被打乱，或同时面对多方人情和资金拉扯，状态容易跟着起伏。平时提前留出 15%–20% 的时间与资金缓冲，是最省心的优化方式。';
+  }
+
+  // 4. 模块二：基于分运动态喜用神（兼顾原局）推荐行业方向 + 做事方式
+  const usefulPick = [...new Set([...curDecCtx.decUseful, ...curDecCtx.decBuffer, ...natal.primaryUseful])].slice(0, 2);
+  const recommendedIndustries = usefulPick.map(wx => INDUSTRY_MAP[wx]);
+  const workStyle = WORKSTYLE_MAP[workStyleKey];
+
+  // 5. 模块三：近一年回顾、当下阶段（点到为止）、体感-结果背离与未来一年总基调
+  const classifyQuad = (f, r) => {
+    if (f >= 58 && r >= 58) return 'dual_high';
+    if (f >= 56 && r < 56) return 'feel_high_result_low';
+    if (f < 54 && r >= 56) return 'feel_low_result_high';
+    return 'dual_pressure';
+  };
+
+  const pastQuad = classifyQuad(pastFeel, pastResult);
+  const futureQuad = classifyQuad(futureFeel, futureResult);
+
+  const pastRecapMap = {
+    dual_high: '过去一年整体还算顺手，虽然也有忙碌和磨合，但付出的精力大多能看到实际回响，心里也比较有底。',
+    feel_high_result_low: '过去一年你心里其实比以前稳了、想通了不少事，不太容易被外界带着慌；只是现实里的收入、升职或业务推进总觉得慢了半拍，有种“心里明白，但手头还没跟上”的落差感。',
+    feel_low_result_high: '过去一年外人看着你挺忙、机会或业务也在往前走，甚至拿到了还不错的成绩；但只有你自己知道，这一年精力透支偏重，经常有种累得想彻底歇一阵的紧绷感。',
+    dual_pressure: '过去一年大概率经历过计划被打乱、做事阻力偏多，或者反复在“守着现状”和“要不要换条路”之间来回拉扯，辛苦忙活了不少，实际落袋却不太如预期。'
+  };
+
+  let pastExtraDetail = '';
+  if (pastTensions.includes('dayun_transition')) {
+    pastExtraDetail = '再加上你正处在人生大阶段的切换适应期，外部环境与内心想法都在重新洗牌，觉得节奏不够稳其实很正常。';
+  } else if (pastTensions.includes('wet_earth_slow')) {
+    pastExtraDetail = '许多原本谈好的事容易出现审批变慢、回款拖延或落地拉长的情况，考验的主要是耐心。';
+  } else if (pastTensions.includes('jie_duo_cai')) {
+    pastExtraDetail = '去年在钱财或业绩分配上容易遇到同行分流、人情破费或意外开销，显得“流水在走但留存偏薄”。';
+  }
+
+  // 当下所处阶段（仅一句话点明，不展开流年细析）
+  let currentStageLabel = '平稳过渡阶段';
+  let currentStageNote = '你目前正处在今年整体节奏的平稳过渡节点，适合边观察边理顺手头重点。';
+  if (curSlice.tensions.includes('dayun_transition')) {
+    currentStageLabel = '换轨适应阶段';
+    currentStageNote = '你目前正处在大周期交替的适应期，内外节奏都在重新磨合，不必急着一步到位。';
+  } else if (curSlice.feelScore < 48 && curSlice.resultScore < 52) {
+    currentStageLabel = '整理减负阶段';
+    currentStageNote = '你目前正处在全年的承压整理节点，核心任务是先卸下不必要的消耗、稳住基本盘。';
+  } else if (curSlice.feelScore < 52 && curSlice.resultScore >= 56) {
+    currentStageLabel = '压力测试阶段';
+    currentStageNote = '你目前正处在机会与消耗并存的压力测试节点，能拿到产出，但要防着精力过快透支。';
+  } else if (curSlice.resultScore >= 62 && curSlice.feelScore >= 58) {
+    currentStageLabel = '顺势推进阶段';
+    currentStageNote = '你目前正处在全年阻力相对较小的推进节点，之前筹备好的事可以稳步往前落。';
+  } else if (curSlice.feelScore >= 58 && curSlice.resultScore < 55) {
+    currentStageLabel = '蓄力沉淀阶段';
+    currentStageNote = '你目前正处在心态渐稳、默默打基础的蓄力节点，重点在于攒本事和理关系，不急于求快。';
+  }
+
+  // 心理感受 vs 现实结果对照解读（面向未来一年）
+  let divergenceExplain = '';
+  const diffFR = futureFeel - futureResult;
+  if (diffFR >= 10) {
+    divergenceExplain = '未来一年容易出现「心安但进账偏慢」的节奏差：你的心态会更稳、看问题也更清醒，但现实变现与晋升往往需要更长孵化期，切忌因为短期慢半拍就否定自己。';
+  } else if (diffFR <= -10) {
+    divergenceExplain = '未来一年容易出现「有成果但人偏累」的节奏差：外界机会、业务量或工作任务并不缺，但对体力和情绪的消耗偏高，重点在于学会借力、给日程做减法。';
+  } else if (futureFeel >= 58 && futureResult >= 58) {
+    divergenceExplain = '未来一年心理状态与现实推进相对同步，只要把精力聚焦在主线上，付出与回报的体感会比较匹配。';
+  } else {
+    divergenceExplain = '未来一年内外都带有一定的调整与磨合压力，与其四处出击碰运气，不如把力气收回来守好现金流与核心能力。';
+  }
+
+  // 未来一年总体基调（融合表里分层的大白话表达）
+  const futureOverviewMap = {
+    dual_high: '未来一年整体偏向「稳中有进、适合适度争取」的基调。顺手的机会比前一阶段更清晰，适合把打磨好的能力或产品往外推，同时在顺风期把老客户和应急资金沉淀下来。',
+    feel_high_result_low: '未来一年整体偏向「打牢底子、厚积薄发」的基调。外部大环境的变现速度不算快，但非常利于你静下心升级专业技能、理顺流程和筛选靠谱人脉，把内功练厚比盲目冲量更有价值。',
+    feel_low_result_high: '未来一年整体偏向「机会在前、重在节奏管控」的基调。事情多、机会也在动，真正拉开差距的不是拼谁更熬夜，而是谁能把高价值的事抓牢、把低效杂事交出去或果断推掉。',
+    dual_pressure: '未来一年整体偏向「收缩防守、清理内耗」的基调。不建议在这个阶段铺太大摊子或重仓赌单一风口，先把不赚钱的拖累项和消耗人的关系理干净，留足子弹反而能跑赢大多数人。'
+  };
+  let surfaceVsRootNote = '';
+  if (nextSlice.surfaceTension > nextSlice.rootTension + 0.6) {
+    surfaceVsRootNote = '从内外表现来看，明面上的沟通协作、同事或客户对接容易出现小摩擦，但你自己的后方底盘相对稳妥，做事留好书面约定就能化解大半。';
+  } else if (nextSlice.rootTension > nextSlice.surfaceTension + 0.6) {
+    surfaceVsRootNote = '从内外表现来看，表面上看着一切风平浪静，真正的压力多藏在心里反复权衡、现金流周转或精力恢复上，平时别一个人憋着硬扛，定期复盘算账会踏实很多。';
+  } else {
+    surfaceVsRootNote = '从内外表现来看，外界变化与自身节奏联动较紧，保持规律作息、把决定拆成小步试错，整体都在可控范围内。';
+  }
+
+  // 6. 模块四：分身份 × 动作诉求中性推演（不锁死单一事件）
+  const scenarioBlocks = buildScenarioBlocks(identity, actions, futureTensions, futureQuad, curDecCtx.decTier);
+
+  // 7. 模块五：精简防坑与止损红线（精准筛选 2–3 条，总字数约 150–190 字）
+  const redLines = buildRedLines(futureTensions, curDecCtx.decTier, actions);
+
+  // 8. 模块六：未来 4 个月行动节奏提醒
+  const next4Months = computeNext4FlowMonths(natal, now).map(m => {
+    const tpl = FLOW_MONTH_TEMPLATES[m.code];
+    return {
+      solarTitle: m.solarTitle,
+      label: tpl.label,
+      tone: tpl.tone,
+      tip: tpl.tips[identity] || tpl.tips.salaried
+    };
+  });
+
+  return {
+    generatedDate: `${curY}年${curM}月${curD}日`,
+    identityObj: IDENTITY_OPTIONS.find(x => x.id === identity),
+    actionObjs: ACTION_OPTIONS.filter(x => actions.includes(x.id)),
+    module1: {
+      careerEssence: SIXTY_CAREER_DB[natal.dayPillarKey],
+      earningText,
+      bearingText,
+      retentionText,
+      twoSided,
+      solitaryPreventNote
+    },
+    module2: {
+      industries: recommendedIndustries,
+      workStyle
+    },
+    module3: {
+      pastRecap: pastRecapMap[pastQuad] + (pastExtraDetail ? ' ' + pastExtraDetail : ''),
+      currentStageLabel,
+      currentStageNote,
+      futureFeel,
+      futureResult,
+      divergenceExplain,
+      futureOverview: futureOverviewMap[futureQuad] + ' ' + surfaceVsRootNote
+    },
+    module4: {
+      blocks: scenarioBlocks
+    },
+    module5: {
+      redLines
+    },
+    module6: {
+      months: next4Months
+    }
+  };
+}
+
+function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier) {
+  const blocks = [];
+  const hasFriction = tensions.includes('shang_jian_guan') || tensions.includes('he_ban_yong_shen');
+  const hasChange = tensions.includes('tian_ke_di_chong') || tensions.includes('core_pillar_clash') || tensions.includes('dayun_transition');
+  const hasMoneyLeak = tensions.includes('jie_duo_cai') || tensions.includes('cai_ku_open') || tensions.includes('cai_huai_yin');
+  const isSlow = tensions.includes('wet_earth_slow') || tensions.includes('dry_earth_block');
+  const isWeak = (decTier === '偏弱' || decTier === '中和偏弱');
+
+  // 主身份专属推演块
+  if (identity === 'salaried') {
+    const possibilities = [
+      hasChange
+        ? '岗位职责范围微调、汇报对象变化、跨部门协作增多，或自己对现有环境产生想换条路的想法。'
+        : '日常业务保持惯性推进，但考核标准或工作量可能出现阶段性起伏。',
+      hasFriction
+        ? '在向上汇报、绩效评定或跨团队分权时，容易出现观点不一致或沟通成本上升的情况。'
+        : '外部可能陆续出现新的岗位信息、猎头接触或内部转岗机会，需要你权衡稳定性与成长空间。',
+      isSlow
+        ? '晋升、调薪或项目审批的落地周期容易比预期拉长，表面努力与即时回报之间存在时间差。'
+        : '只要把核心交付抓稳，在熟悉领域依然有机会通过关键项目拿到更高的信任度。'
+    ];
+    let advice = '';
+    if (actions.includes('switch')) {
+      advice = '如果你正在考虑跳槽或转行，建议采取「先留守稳住现金流，再低调接触外部机会」的双轨策略：先把近两年的核心成果整理成清晰案例，优先在后面 4 个月里阻力较小的月份集中投递与面谈，不建议在情绪最疲惫时一时冲动裸辞。';
+    } else if (actions.includes('expand')) {
+      advice = '如果你考虑在上班之外尝试副业或准备创业，现阶段更适合从「低成本、不压货、靠手艺或信息差」的轻副业做起，先跑通前 10 个真实付费客户，再决定要不要投入更多时间和资金。';
+    } else {
+      advice = '现阶段的核心策略是「稳住核心岗位价值、守好沟通边界」：重要工作节点尽量留下书面确认，把精力优先放在能直接体现个人不可替代性的任务上，减少卷入无意义的人事内耗。';
+    }
+    blocks.push({ title: '职场上班族 · 未来一年走向与应对', possibilities, advice });
+  } else if (identity === 'business') {
+    const possibilities = [
+      hasMoneyLeak
+        ? '账面流水和实际落袋利润之间容易出现落差，或者面临一笔较大的资金周转、设备/场地调整与账期拉长。'
+        : '老客户基本盘相对可控，但获客成本与同行价格竞争仍会带来持续的利润压力。',
+      hasChange
+        ? '核心人手、关键供应商或门店/合作渠道可能出现变动，需要提前备好替代方案。'
+        : '业务形态存在微调空间，可能需要淘汰毛利低的老品类，试水更轻、复购更高的产品线。',
+      isSlow
+        ? '应收账款回笼、大单签约或新业务回本周期容易拉长，对现金流耐心提出更高要求。'
+        : '只要控制好固定成本，在细分老客群体里深耕依然能保持稳健产出。'
+    ];
+    let advice = '';
+    if (actions.includes('expand')) {
+      advice = isWeak || futureQuad === 'dual_pressure'
+        ? '如果你正盘算扩店、招人或铺新项目，未来一年更适合「小步试错、严控重资产投入」：先把现有业务的利润率和回款周期理顺，任何新扩张都先设好止损上限，宁可慢半拍也别把流动资金全押进去。'
+        : '如果你准备做业务扩张，可以优先围绕已有老客户做延伸产品或轻资产合作，扩张前确保账上留足至少 6 个月以上的固定开销安全垫。';
+    } else {
+      advice = '经营重心建议牢牢盯住两件事：一是「催回款、控库存、砍掉只赚吆喝不赚钱的耗人业务」，二是「把核心流程沉淀下来」，降低对单个员工或单一渠道的过度依赖。';
+    }
+    blocks.push({ title: '自己做生意 · 经营节奏与现金流应对', possibilities, advice });
+  } else if (identity === 'freelance') {
+    const possibilities = [
+      '接单和收入节奏容易呈现冷热不均的状态，旺季忙得脚不沾地，淡季则容易产生焦虑感。',
+      hasFriction
+        ? '个别客户容易出现需求反复修改、边界模糊或尾款结算拖延的情况。'
+        : '有机会接触到跨领域的新单子、老客转介绍，或者萌生把个人服务做成标准化产品的想法。',
+      isWeak
+        ? '如果同时接太多琐碎低价单，个人精力很容易被切碎，导致没时间开发高价值客户。'
+        : '只要守住稳定的内容输出或老客维护，个人口碑仍有稳步放大的空间。'
+    ];
+    let advice = '自由职业最怕「靠熬夜硬换单子」。建议未来一年做好三件小事：开工前白纸黑字定好服务范围与分期/定金比例；行情平淡期抓紧整理代表作与报价单，逐步淘汰耗神又低价的客户；同时留出一笔独立的应急生活金，心态稳了议价底气才会足。';
+    blocks.push({ title: '自由职业 / 个人单干 · 接单与节奏应对', possibilities, advice });
+  } else if (identity === 'job_seeking') {
+    const possibilities = [
+      isSlow
+        ? '投递与面试反馈周期可能拉长，或者聊得不错但定级、谈薪环节反复拉锯。'
+        : '陆续会出现不同方向的岗位邀约，包括与过往经验略有跨界的新机会，或先以项目制、外包过渡的形式切入。',
+      hasChange
+        ? '期间你可能会重新权衡目标城市、行业赛道，或者在“先稳住收入”和“再等等理想机会”之间做取舍。'
+        : '面试中对方会格外看重你解决具体问题的实在案例，而不只是泛泛的履历头衔。'
+    ];
+    let advice = '建议把求职目标分成「保底稳现金流」和「理想发力方向」两档，避免只死磕一类窄岗位把自己困住。投递节奏上，把最用心的定制简历和人脉内推集中在后面 4 个月里阻力较小的窗口，平时保持规律作息，状态松弛时面试通过率反而更高。';
+    blocks.push({ title: '待业 / 求职转型 · 破局思路与窗口应对', possibilities, advice });
+  }
+
+  // 若勾选了「评估合伙、入股或对外投资」，无论主身份是什么，均叠加专属风控推演块
+  if (actions.includes('partner')) {
+    const partnerPossibilities = [
+      hasMoneyLeak
+        ? '前期理念很合拍，但真正进账或需要继续垫钱时，容易在分工权重、利益分配或账目透明度上产生分歧。'
+        : '合作落地后的回本速度可能比计划慢一些，考验的是各方对资金周期的心理预期是否一致。',
+      hasFriction || hasChange
+        ? '合作方可能因自身主业或家庭精力分散，导致原本说好的投入和执行节奏打折扣，甚至出现中途调整股权或拆伙的可能。'
+        : '如果双方能力真正互补、且角色边界清晰，小规模试水合作仍有磨合出成绩的机会。'
+    ];
+    const partnerAdvice = (hasMoneyLeak || isWeak)
+      ? '结合你当下的节律状态，对外合伙或投资建议坚持「宁小勿大、先试后合」：尽量避免仅凭熟人情面就重仓投钱或替项目做担保；更适合先以单个项目分成、轻投入试跑 3–6 个月，并且无论关系多熟，出资比例、权责分工、财务共管与中途退出机制都必须提前落到纸面。'
+      : '评估合伙或对外投资时，核心不是看对方画的蓝图有多大，而是核实三点：对方最坏情况下的兜底能力、财务账目是否公开透明、以及如果合作不及预期怎么体面退出。建议先用不影响正常生活的闲钱小步验证。';
+    blocks.push({ title: '专项辅助 · 合伙、入股与对外投资评估', possibilities: partnerPossibilities, advice: partnerAdvice });
+  }
+
+  return blocks;
+}
+
+function buildRedLines(tensions, decTier, actions) {
+  const lines = [];
+  const isWeak = (decTier === '偏弱' || decTier === '中和偏弱');
+
+  if (tensions.includes('jie_duo_cai') || actions.includes('partner')) {
+    lines.push('尽量避免替亲友熟人做资金担保或大额借贷；熟人介绍的高回报项目，务必先核实底层盈利模式再表态。');
+  }
+  if (tensions.includes('cai_ku_open') || tensions.includes('cai_huai_yin') || isWeak) {
+    lines.push('避免一次性把大部分积蓄押注在重资产投入、长期压货或高负债项目上，始终给自己留好可随时动用的底仓。');
+  }
+  if (tensions.includes('xiao_duo_shi') || tensions.includes('shang_jian_guan') || tensions.includes('tian_ke_di_chong')) {
+    lines.push('在连续疲惫、睡眠不佳或觉得处处受阻的时候，建议先缓一到两周再做裸辞、散伙或解约等重大决定。');
+  }
+  if (tensions.includes('he_ban_yong_shen') || tensions.includes('branch_chuan')) {
+    lines.push('涉及合作分账、租约签约或外包交付时，少靠口头信任拍板，把时间节点、费用标准与退出条款写清楚最省心。');
+  }
+  if (tensions.includes('dayun_transition')) {
+    lines.push('正处大阶段切换适应期，对外界的新风口保持平常心，优先把手里熟悉的事稳住，少做跨度太大的盲目转行。');
+  }
+
+  // 兜底补足至 2–3 条，且严格不超过 3 条
+  const defaults = [
+    '大环境波动期优先保住稳定现金流，任何需要提前大额垫资或承诺过高回报的机会，都先多留一周冷静核实期。',
+    '遇到沟通卡壳或推进变慢时，先把精力收回到自己能控制的小事上，少为短期情绪起伏付出不必要的机会成本。'
+  ];
+  for (const d of defaults) {
+    if (lines.length >= 3) break;
+    if (!lines.includes(d)) lines.push(d);
+  }
+  return lines.slice(0, 3);
+}
+
+/* ============================================================================
+ * 七、主入口与前端渲染
+ * ============================================================================ */
+
+function runCareerAssessment() {
+  if (typeof Solar === 'undefined' || typeof Lunar === 'undefined') {
+    showFormError('历法校准组件尚未加载完成，请稍候片刻或刷新页面重试。');
+    return;
+  }
+
+  const yVal = document.getElementById('inputYear').value;
+  const mVal = document.getElementById('inputMonth').value;
+  const dVal = document.getElementById('inputDay').value;
+  const hVal = document.getElementById('inputHour').value;
+  const miVal = document.getElementById('inputMinute').value;
+  const cityVal = document.getElementById('inputCity').value;
+  const unknownTime = APP_STATE.unknownTime;
+
+  if (!yVal) { showFormError('请选择出生年份'); document.getElementById('inputYear').focus(); return; }
+  if (!mVal) { showFormError('请选择出生月份'); document.getElementById('inputMonth').focus(); return; }
+  if (!dVal) { showFormError('请选择出生日期'); document.getElementById('inputDay').focus(); return; }
+  if (!unknownTime && hVal === '') { showFormError('请选择出生小时，或勾选「记不清具体出生时间」'); document.getElementById('inputHour').focus(); return; }
+  if (!unknownTime && miVal === '') { showFormError('请选择出生分钟，或勾选「记不清具体出生时间」'); document.getElementById('inputMinute').focus(); return; }
+
+  if (!cityVal) {
+    const typed = document.getElementById('inputCitySearch').value.trim().toLowerCase().replace(/[\s·省市县区]/g, '');
+    const exactHit = typed ? ALL_CITIES.find(c => c.name.toLowerCase() === typed || c.display.toLowerCase().replace(/[\s·]/g, '') === typed) : null;
+    if (exactHit) {
+      selectCity(exactHit.id);
+    } else {
+      showFormError('请从下拉列表中选择出生地点，或点击「海外 / 手动输经度」填写坐标');
+      document.getElementById('inputCitySearch').focus();
+      return;
+    }
+  }
+
+  const finalCityVal = document.getElementById('inputCity').value;
+  let lng = 120.0, tz = 8, cityName = '';
+  if (finalCityVal === '__custom__') {
+    lng = parseFloat(document.getElementById('inputLongitude').value.trim());
+    tz = parseInt(document.getElementById('inputTimezone').value, 10);
+    if (isNaN(lng) || lng < -180 || lng > 180) {
+      showFormError('请输入有效的经度数值（-180° 至 180°，东经为正、西经为负）');
+      document.getElementById('inputLongitude').focus();
+      return;
+    }
+    const dir = lng >= 0 ? 'E' : 'W';
+    cityName = `自定义坐标 (${Math.abs(lng).toFixed(2)}°${dir}, UTC${tz >= 0 ? '+' : ''}${tz})`;
+  } else {
+    lng = CITY_MAP[finalCityVal].lng;
+    tz = CITY_MAP[finalCityVal].tz;
+    cityName = CITY_MAP[finalCityVal].display;
+  }
+
+  if (!APP_STATE.gender) { showFormError('请选择性别，以便准确推算个人大周期方向'); return; }
+  if (!APP_STATE.identity) { showFormError('请在第二步选择您当前的「核心身份」'); return; }
+  if (APP_STATE.actions.length === 0) { showFormError('请至少选择 1 项您当下最关注的方向或动作'); return; }
+
+  showFormError('');
+
+  try {
+    const y = parseInt(yVal, 10), m = parseInt(mVal, 10), d = parseInt(dVal, 10);
+    const h = unknownTime ? 12 : parseInt(hVal, 10);
+    const mi = unknownTime ? 0 : parseInt(miVal, 10);
+    const ziRule = document.querySelector('input[name="ziRule"]:checked').value;
+
+    let rawSolarParts = { y, m, d, h, mi, s: 0 };
+    if (APP_STATE.calendarType === 'lunar') {
+      const isLeap = document.getElementById('inputIsLeap').checked;
+      const leapM = LunarYear.fromYear(y).getLeapMonth();
+      if (isLeap && leapM !== m) {
+        showToast(`${y}年无闰${m}月，已自动按平月校准`);
+        document.getElementById('inputIsLeap').checked = false;
+      }
+      const lm = (isLeap && leapM === m) ? -m : m;
+      const sol = Lunar.fromYmd(y, lm, d).getSolar();
+      rawSolarParts = { y: sol.getYear(), m: sol.getMonth(), d: sol.getDay(), h, mi, s: 0 };
+    }
+
+    // 仅中国东八区应用 1986–1991 中国历史夏令时修正
+    const dstHit = (!unknownTime && tz === 8) ? checkChinaDST(rawSolarParts.y, rawSolarParts.m, rawSolarParts.d, rawSolarParts.h, rawSolarParts.mi) : null;
+    const applyDst = Boolean(dstHit && document.getElementById('inputApplyDst').checked);
+    let localStdMs = makeUtcMs(rawSolarParts.y, rawSolarParts.m, rawSolarParts.d, rawSolarParts.h, rawSolarParts.mi, 0);
+    if (applyDst) localStdMs -= 3600 * 1000;
+    const localStdParts = msToParts(localStdMs);
+
+    const tstInfo = calcTrueSolarTime(localStdParts, lng, tz);
+    const natal = computeNatalEngine(tstInfo.bjtParts, tstInfo.bjtMs, tstInfo.tstParts, ziRule, APP_STATE.gender, unknownTime);
+    const report = buildCareerReportData(natal, APP_STATE.identity, APP_STATE.actions);
+
+    APP_STATE.lastResult = { cityName, lng, tz, applyDst, unknownTime, tstInfo, natal, report };
+
+    document.getElementById('exportContainer').classList.remove('hidden');
+    document.getElementById('topActionBar').classList.remove('hidden');
+    document.getElementById('emptyGuideHint').classList.add('hidden');
+
+    renderReportView(APP_STATE.lastResult);
+
+    showToast('评估报告已生成');
+    setTimeout(() => {
+      document.getElementById('topActionBar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  } catch (err) {
+    console.error(err);
+    showFormError('输入的日期无效（如平年无 2 月 29 日或该农历月无 30 日），请核对后重试。');
+  }
+}
+
+function renderReportView(res) {
+  const { cityName, applyDst, unknownTime, tstInfo, natal, report } = res;
+
+  // 顶部铭牌
+  document.getElementById('reportDateBadge').textContent = `评估日期：${report.generatedDate}`;
+  document.getElementById('reportHeadline').textContent = `${report.identityObj.title} · 个人事业发展预测与决策辅助`;
+
+  const fmtOff = (n) => (n >= 0 ? `+${n.toFixed(1)}` : n.toFixed(1));
+  const timeCalibrationStr = unknownTime
+    ? `基础三柱校准（${cityName}）· 报告侧重做事底色、顺手行业与中长期节奏`
+    : `已按 ${cityName} 换算真太阳时 ${fmtParts(tstInfo.tstParts)}（校正 ${fmtOff(tstInfo.totalOffsetMin)} 分${applyDst ? '，已扣历史夏令时' : ''}）`;
+  document.getElementById('reportSubMeta').textContent = timeCalibrationStr;
+
+  const ctxTags = [
+    `当前身份：${report.identityObj.title}`,
+    ...report.actionObjs.map(a => `关注：${a.title}`)
+  ];
+  document.getElementById('reportContextTags').innerHTML = ctxTags.map(t =>
+    `<span class="px-2.5 py-1 rounded-full text-xs bg-white/15 text-stone-100 border border-white/15">${t}</span>`
+  ).join('');
+
+  const boundaryBox = document.getElementById('reportBoundaryNotice');
+  if (natal.jieQiWarning) {
+    boundaryBox.textContent = '节气临界温和提醒：' + natal.jieQiWarning;
+    boundaryBox.classList.remove('hidden');
+  } else {
+    boundaryBox.classList.add('hidden');
+  }
+
+  // 模块一
+  const m1 = report.module1;
+  document.getElementById('module1Body').innerHTML = `
+    <div class="p-4 rounded-2xl bg-sand/75 dark:bg-stone-800/55 border border-hairline/80 dark:border-hairline-dark">
+      <div class="text-xs font-semibold text-jade-700 dark:text-jade-200 mb-1">天生做事风格</div>
+      <p class="text-sm text-ink-900 dark:text-stone-100 leading-relaxed">${m1.careerEssence}</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="p-4 rounded-2xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark">
+        <div class="text-xs font-semibold text-jade-700 dark:text-jade-200 mb-1.5">顺手的挣钱路子</div>
+        <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">${m1.earningText}</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark">
+        <div class="text-xs font-semibold text-jade-700 dark:text-jade-200 mb-1.5">扛事耐力与留钱习惯</div>
+        <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">${m1.bearingText} ${m1.retentionText}</p>
+      </div>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-brass-50/65 dark:bg-brass-600/15 border border-brass-200/80 dark:border-brass-600/35">
+      <div class="text-xs font-semibold text-brass-600 dark:text-brass-200 mb-1.5">优势的两面性与值得提前优化的环节</div>
+      <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">
+        ${m1.twoSided.strength} ${m1.twoSided.optimize}${m1.solitaryPreventNote ? ' ' + m1.solitaryPreventNote : ''}
+      </p>
+    </div>
+  `;
+
+  // 模块二
+  const m2 = report.module2;
+  document.getElementById('module2Body').innerHTML = `
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      ${m2.industries.map((ind, idx) => `
+        <div class="p-4 rounded-2xl bg-sand/70 dark:bg-stone-800/55 border border-hairline/80 dark:border-hairline-dark">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-semibold text-jade-700 dark:text-jade-200">顺手方向 ${idx + 1}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-jade-50 dark:bg-jade-900/60 text-jade-700 dark:text-jade-200">${ind.title}</span>
+          </div>
+          <div class="text-sm font-medium text-ink-900 dark:text-stone-100 leading-snug mb-1.5">${ind.examples}</div>
+          <p class="text-xs text-ink-500 dark:text-stone-300 leading-relaxed">${ind.why}</p>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="p-4 rounded-2xl bg-jade-50/65 dark:bg-jade-900/30 border border-jade-200/75 dark:border-jade-700/60">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="text-xs font-semibold text-jade-700 dark:text-jade-200">更省力的做事方式与角色定位</span>
+        <span class="text-xs px-2.5 py-0.5 rounded-full bg-jade-600 text-white font-medium">${m2.workStyle.badge}</span>
+      </div>
+      <div class="space-y-1.5 text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">
+        <p><strong class="text-ink-900 dark:text-stone-100">平台与单干倾向：</strong>${m2.workStyle.platform}</p>
+        <p><strong class="text-ink-900 dark:text-stone-100">台前与幕后位置：</strong>${m2.workStyle.role}</p>
+      </div>
+    </div>
+  `;
+
+  // 模块三
+  const m3 = report.module3;
+  document.getElementById('currentStagePill').textContent = `当下处于：${m3.currentStageLabel}`;
+  const feelLabel = m3.futureFeel >= 62 ? '相对舒展' : (m3.futureFeel >= 50 ? '有张有弛' : '偏紧易耗');
+  const resultLabel = m3.futureResult >= 62 ? '推进较顺' : (m3.futureResult >= 50 ? '稳步磨合' : '节奏偏缓');
+
+  document.getElementById('module3Body').innerHTML = `
+    <div class="p-4 rounded-2xl bg-sand/75 dark:bg-stone-800/55 border border-hairline/80 dark:border-hairline-dark">
+      <div class="text-xs font-semibold text-ink-900 dark:text-stone-100 mb-1.5">过去一年概况回顾</div>
+      <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">${m3.pastRecap}</p>
+      <p class="text-xs text-jade-700 dark:text-brass-200 mt-2 pt-2 border-t border-hairline/70 dark:border-hairline-dark">
+        <strong>当下节奏定位：</strong>${m3.currentStageNote}
+      </p>
+    </div>
+
+    <!-- 体感 vs 现实结果双轨可视化对照 -->
+    <div class="p-4 rounded-2xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark">
+      <div class="text-xs font-semibold text-jade-700 dark:text-jade-200 mb-3">未来一年「心理感受 vs 现实推进」双轨对照</div>
+      <div class="space-y-3 mb-3">
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="text-ink-700 dark:text-stone-300 font-medium">心理松紧与精力回血感</span>
+            <span class="text-jade-700 dark:text-jade-200 font-semibold">${feelLabel}（${m3.futureFeel} / 100）</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-stone-200/80 dark:bg-stone-700 overflow-hidden">
+            <div class="h-full rounded-full bg-jade-600 transition-all duration-500" style="width:${m3.futureFeel}%;"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="text-ink-700 dark:text-stone-300 font-medium">现实推进与实际回报感</span>
+            <span class="text-brass-600 dark:text-brass-200 font-semibold">${resultLabel}（${m3.futureResult} / 100）</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-stone-200/80 dark:bg-stone-700 overflow-hidden">
+            <div class="h-full rounded-full bg-brass-500 transition-all duration-500" style="width:${m3.futureResult}%;"></div>
+          </div>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">${m3.divergenceExplain}</p>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-jade-50/55 dark:bg-jade-900/25 border border-jade-200/70 dark:border-jade-800/60">
+      <div class="text-xs font-semibold text-jade-700 dark:text-jade-200 mb-1.5">未来一年发展总基调</div>
+      <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">${m3.futureOverview}</p>
+    </div>
+  `;
+
+  // 模块四
+  document.getElementById('scenarioBadge').textContent = report.identityObj.title;
+  document.getElementById('module4Body').innerHTML = report.module4.blocks.map(blk => `
+    <div class="p-4 rounded-2xl bg-sand/65 dark:bg-stone-800/50 border border-hairline/85 dark:border-hairline-dark">
+      <div class="text-sm font-bold text-ink-900 dark:text-stone-100 mb-2.5">${blk.title}</div>
+      <div class="text-xs font-medium text-ink-500 dark:text-stone-400 mb-1.5">未来一年可能出现的几种常见情况（客观预案，并非必然发生）：</div>
+      <ul class="space-y-1.5 text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed list-disc pl-4 mb-3">
+        ${blk.possibilities.map(p => `<li>${p}</li>`).join('')}
+      </ul>
+      <div class="pt-2.5 border-t border-hairline/80 dark:border-hairline-dark text-xs sm:text-sm text-ink-800 dark:text-stone-100 leading-relaxed">
+        <strong class="text-jade-700 dark:text-brass-200">务实应对思路：</strong>${blk.advice}
+      </div>
+    </div>
+  `).join('');
+
+  // 模块五
+  document.getElementById('module5Body').innerHTML = report.module5.redLines.map((line, i) => `
+    <li class="flex items-start gap-2.5">
+      <span class="mt-0.5 w-5 h-5 rounded-full bg-brass-500 text-white text-[11px] font-bold inline-flex items-center justify-center shrink-0">${i + 1}</span>
+      <span>${line}</span>
+    </li>
+  `).join('');
+
+  // 模块六（未来 4 个月纯白话行动节奏）
+  const toneClsMap = {
+    emerald: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/55 dark:text-emerald-200',
+    jade: 'bg-jade-100 text-jade-800 dark:bg-jade-900/60 dark:text-jade-200',
+    amber: 'bg-amber-100 text-amber-800 dark:bg-amber-900/55 dark:text-amber-200',
+    orange: 'bg-orange-100 text-orange-800 dark:bg-orange-900/55 dark:text-orange-200',
+    slate: 'bg-stone-200 text-stone-700 dark:bg-stone-700 dark:text-stone-200',
+    rose: 'bg-rose-100 text-rose-800 dark:bg-rose-900/55 dark:text-rose-200'
+  };
+
+  document.getElementById('module6Grid').innerHTML = report.module6.months.map(m => `
+    <div class="p-4 rounded-2xl bg-sand/70 dark:bg-stone-800/55 border border-hairline/85 dark:border-hairline-dark flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+          <span class="text-xs font-bold text-ink-900 dark:text-stone-100">${m.solarTitle}</span>
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${toneClsMap[m.tone] || toneClsMap.slate}">${m.label}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">${m.tip}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================================
+ * 八、导出长图、复制文字简报与重置
+ * ============================================================================ */
+
+async function exportLongImage() {
+  const btn = document.getElementById('saveImgBtn');
+  const container = document.getElementById('exportContainer');
+  if (!container || container.classList.contains('hidden')) {
+    showToast('请先生成评估报告后再保存长图');
+    return;
+  }
+  if (typeof html2canvas === 'undefined') {
+    showToast('长图组件离线，已为您打开打印 / 另存 PDF 窗口');
+    window.print();
+    return;
+  }
+
+  const origText = btn ? btn.textContent : '一键保存完整长图';
+  if (btn) { btn.textContent = '正在生成高清长图，请稍候...'; btn.disabled = true; }
+  showToast('正在生成完整事业评估长图...');
+
+  const noPrintEls = container.querySelectorAll('.no-print');
+  try {
+    noPrintEls.forEach(el => el.style.display = 'none');
+    const isDark = document.documentElement.classList.contains('dark');
+    const canvas = await html2canvas(container, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: isDark ? '#111518' : '#F6F4EF',
+      windowWidth: Math.max(container.scrollWidth, 760)
+    });
+    noPrintEls.forEach(el => el.style.display = '');
+
+    const link = document.createElement('a');
+    link.download = `Vikivi_Manase_事业发展预测与决策辅助_${new Date().toISOString().slice(0, 10)}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('高清长图已开始下载');
+  } catch (err) {
+    console.error(err);
+    noPrintEls.forEach(el => el.style.display = '');
+    showToast('导出受限，已为您切换为打印 / 另存 PDF 模式');
+    window.print();
+  } finally {
+    if (btn) { btn.textContent = origText; btn.disabled = false; }
+  }
+}
+
+function copyBriefReport() {
+  if (!APP_STATE.lastResult) {
+    showToast('请先生成评估报告');
+    return;
+  }
+  const { cityName, report } = APP_STATE.lastResult;
+  const lines = [
+    `【Vikivi Manase · 事业发展预测与决策辅助简报】`,
+    `评估日期：${report.generatedDate} · 出生地校准：${cityName}`,
+    `当前身份：${report.identityObj.title} · 关注：${report.actionObjs.map(a => a.title).join('、')}`,
+    `────────────────`,
+    `一、做事底色与赚钱习惯`,
+    `• 做事风格：${report.module1.careerEssence}`,
+    `• 挣钱路子：${report.module1.earningText}`,
+    `• 优化提醒：${report.module1.twoSided.optimize}`,
+    `────────────────`,
+    `二、顺手行业与做事方式`,
+    ...report.module2.industries.map((ind, i) => `• 方向${i + 1}（${ind.title}）：${ind.examples}`),
+    `• 做事方式：${report.module2.workStyle.badge} — ${report.module2.workStyle.platform}`,
+    `────────────────`,
+    `三、近一年回顾与未来一年总基调`,
+    `• 过去一年：${report.module3.pastRecap}`,
+    `• 当下阶段：${report.module3.currentStageLabel} — ${report.module3.currentStageNote}`,
+    `• 未来一年：${report.module3.futureOverview}`,
+    `────────────────`,
+    `四、防坑与风控提醒`,
+    ...report.module5.redLines.map((r, i) => `${i + 1}. ${r}`),
+    `────────────────`,
+    `五、未来 4 个月行动节奏`,
+    ...report.module6.months.map(m => `• ${m.solarTitle}【${m.label}】：${m.tip}`),
+    `────────────────`,
+    `如需获取【全年 12 个月逐月职业与事业详细推算】及一对一深度分析，可联系 Vikivi Manase。`
+  ].join('\n');
+
+  const fallbackCopy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = lines;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(ok ? '事业评估简报已复制到剪贴板' : '复制未成功，可使用「一键保存完整长图」');
+    } catch (e) {
+      showToast('当前环境限制自动复制，可使用「一键保存完整长图」');
+    }
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(lines)
+      .then(() => showToast('事业评估简报已复制到剪贴板'))
+      .catch(() => fallbackCopy());
+  } else {
+    fallbackCopy();
+  }
+}
+
+function resetAll() {
+  document.getElementById('inputYear').value = '';
+  document.getElementById('inputMonth').value = '';
+  populateDayOptions('');
+  document.getElementById('inputHour').value = '';
+  document.getElementById('inputMinute').value = '';
+  document.getElementById('inputUnknownTime').checked = false;
+  onUnknownTimeToggle();
+  document.getElementById('inputIsLeap').checked = false;
+  document.getElementById('inputCity').value = '';
+  document.getElementById('inputCitySearch').value = '';
+  document.getElementById('clearCityBtn').classList.add('hidden');
+  document.getElementById('cityDropdown').classList.add('hidden');
+  document.getElementById('inputLongitude').value = '';
+  document.getElementById('inputTimezone').value = '8';
+  document.getElementById('customLngWrap').classList.add('hidden');
+  document.getElementById('selectedLngInfoWrap').classList.remove('hidden');
+  document.getElementById('selectedLngInfo').textContent = '搜索并点选城市，自动换算真太阳时';
+  document.getElementById('inputApplyDst').checked = true;
+  document.querySelector('input[name="ziRule"][value="next"]').checked = true;
+
+  APP_STATE.identity = null;
+  APP_STATE.actions = [];
+  APP_STATE.lastResult = null;
+  renderIdentityOptions();
+  renderActionOptions();
+  setCalendarType('solar');
+  setGender(null);
+  showFormError('');
+
+  document.getElementById('dstNoticeBox').classList.add('hidden');
+  document.getElementById('exportContainer').classList.add('hidden');
+  document.getElementById('topActionBar').classList.add('hidden');
+  document.getElementById('emptyGuideHint').classList.remove('hidden');
+
+  document.getElementById('inputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast('已清空重置，可重新输入信息评估');
+}
+
+window.addEventListener('DOMContentLoaded', initUI);
+</script>
+</body>
+</html>
