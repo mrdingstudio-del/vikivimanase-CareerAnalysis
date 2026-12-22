@@ -376,7 +376,7 @@
             </h3>
             <span class="inline-block text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full leading-none bg-jade-50 dark:bg-jade-900/50 text-jade-700 dark:text-jade-200 border border-jade-200/80 dark:border-jade-700">事业潜能</span>
           </div>
-          <p class="text-sm text-ink-500 dark:text-stone-400 leading-relaxed pl-0 sm:pl-12">结合你的个人特质与所处阶段，梳理相对契合的行业方向与更容易发挥事业潜力的位置。</p>
+          <p class="text-sm text-ink-500 dark:text-stone-400 leading-relaxed pl-0 sm:pl-12">结合你的个人特质与所处阶段，梳理相对契合的行业方向与事业潜力发力点。</p>
         </div>
         <div id="module2Body" class="space-y-4 sm:space-y-5"></div>
       </section>
@@ -406,7 +406,7 @@
             </h3>
             <span id="scenarioBadge" class="inline-block text-xs sm:text-sm px-3.5 py-1.5 rounded-full leading-none bg-jade-50 dark:bg-jade-900/50 text-jade-700 dark:text-jade-200 border border-jade-200/80 dark:border-jade-700 font-semibold"></span>
           </div>
-          <p class="text-sm text-ink-500 dark:text-stone-400 leading-relaxed pl-0 sm:pl-12">客观梳理未来一年在你当前处境下可能面临的几种常见走向，并提供对应的决策准则与参考思路，不做单一结果的武断猜测。</p>
+          <p class="text-sm text-ink-500 dark:text-stone-400 leading-relaxed pl-0 sm:pl-12">客观梳理未来一年可能面临的几种常见走向，并提供对应的决策准则，不做单一结果的武断猜测。</p>
         </div>
         <div id="module4Body" class="space-y-5"></div>
       </section>
@@ -492,7 +492,7 @@
     </div>
 
     <footer class="no-print text-center text-xs text-ink-400 dark:text-stone-500 py-5">
-      Vikivi Manase · 事业发展预测与决策辅助 · 纯本地实时演算
+      Vikivi Manase · 事业发展预测与决策辅助 · 纯本地实时演算 · v4.0
     </footer>
   </div>
 
@@ -2211,12 +2211,14 @@ function computeNext4FlowMonths(natal, nowDate) {
 
     const sP = startJie.parts;
     const endMinus1 = msToParts(endJie.ms - 86400000);
-    const solarTitle = k === 0
-      ? `本月（${sP.m}月${sP.d}日–${endMinus1.m}月${endMinus1.d}日）`
-      : `${midParts.y}年${midParts.m}月（${sP.m}月${sP.d}日–${endMinus1.m}月${endMinus1.d}日）`;
+    const monthHeading = k === 0 ? '本月' : `${midParts.y}年${midParts.m}月`;
+    const dateRange = `${sP.m}月${sP.d}日 – ${endMinus1.m}月${endMinus1.d}日`;
+    const solarTitle = `${monthHeading}（${sP.m}月${sP.d}日–${endMinus1.m}月${endMinus1.d}日）`;
 
     rawMonths.push({
       index: k,
+      monthHeading,
+      dateRange,
       solarTitle,
       mGanIdx,
       mZhiIdx,
@@ -2318,6 +2320,8 @@ function computeNext4FlowMonths(natal, nowDate) {
     variantCursor[m.code] = vIdx + 1;
     return {
       index: m.index,
+      monthHeading: m.monthHeading,
+      dateRange: m.dateRange,
       solarTitle: m.solarTitle,
       code: m.code,
       variantIdx: vIdx,
@@ -2444,21 +2448,23 @@ function buildCareerReportData(natal, identity, actions) {
   const recommendedIndustries = usefulPick.map(wx => INDUSTRY_MAP[wx]);
   const workStyle = WORKSTYLE_MAP[workStyleKey];
 
-  // 5. 模块三：近一年回顾、当下阶段（点到为止）、体感-结果背离与未来一年总基调
-  const classifyQuad = (f, r) => {
-    if (f >= 58 && r >= 58) return 'dual_high';
-    if (f >= 56 && r < 56) return 'feel_high_result_low';
-    if (f < 54 && r >= 56) return 'feel_low_result_high';
-    return 'dual_pressure';
+  // 5. 模块三：统一五档「体感-结果」双轨状态模型（彻底消除中间分段盲区与前后口径打架）
+  const classifyDualTrack = (f, r) => {
+    if (f >= 60 && r >= 60) return 'dual_high';
+    if ((f - r >= 7 && f >= 54) || (f >= 60 && r < 56)) return 'feel_high_result_low';
+    if ((r - f >= 7 && r >= 54) || (r >= 60 && f < 56)) return 'feel_low_result_high';
+    if ((f < 50 && r < 50) || (f + r) / 2 < 50) return 'dual_pressure';
+    return 'steady_balanced';
   };
 
-  const pastQuad = classifyQuad(pastFeel, pastResult);
-  const futureQuad = classifyQuad(futureFeel, futureResult);
+  const pastQuad = classifyDualTrack(pastFeel, pastResult);
+  const futureQuad = classifyDualTrack(futureFeel, futureResult);
 
   const pastRecapMap = {
     dual_high: '过去一年整体还算顺手，虽然也有忙碌和磨合，但付出的精力大多能看到实际回响，心里也比较有底。',
     feel_high_result_low: '过去一年你心里其实比以前稳了、想通了不少事，不太容易被外界带着慌；只是现实里的收入、升职或业务推进总觉得慢了半拍，有种“心里明白，但手头还没跟上”的落差感。',
     feel_low_result_high: '过去一年外人看着你挺忙、机会或业务也在往前走，甚至拿到了还不错的成绩；但只有你自己知道，这一年精力透支偏重，经常有种累得想彻底歇一阵的紧绷感。',
+    steady_balanced: '过去一年整体属于有起伏但大体可控的磨合期，没有特别极端的顺逆大反转，更多是在日常琐碎与现实权衡中一步步摸索节奏。',
     dual_pressure: '过去一年大概率经历过计划被打乱、做事阻力偏多，或者反复在“守着现状”和“要不要换条路”之间来回拉扯，辛苦忙活了不少，实际落袋却不太如预期。'
   };
 
@@ -2491,24 +2497,22 @@ function buildCareerReportData(natal, identity, actions) {
     currentStageNote = '你目前正处在心态渐稳、默默打基础的蓄力节点，重点在于攒本事和理关系，不急于求快。';
   }
 
-  // 心理感受 vs 现实结果对照解读（面向未来一年）
-  let divergenceExplain = '';
-  const diffFR = futureFeel - futureResult;
-  if (diffFR >= 10) {
-    divergenceExplain = '未来一年容易出现「心安但进账偏慢」的节奏差：你的心态会更稳、看问题也更清醒，但现实变现与晋升往往需要更长孵化期，切忌因为短期慢半拍就否定自己。';
-  } else if (diffFR <= -10) {
-    divergenceExplain = '未来一年容易出现「有成果但人偏累」的节奏差：外界机会、业务量或工作任务并不缺，但对体力和情绪的消耗偏高，重点在于学会借力、给日程做减法。';
-  } else if (futureFeel >= 58 && futureResult >= 58) {
-    divergenceExplain = '未来一年心理状态与现实推进相对同步，只要把精力聚焦在主线上，付出与回报的体感会比较匹配。';
-  } else {
-    divergenceExplain = '未来一年内外都带有一定的调整与磨合压力，与其四处出击碰运气，不如把力气收回来守好现金流与核心能力。';
-  }
+  // 心理感受 vs 现实结果对照解读（与五档状态严格同源，确保进度条、双轨解读与年度基调完全自洽）
+  const divergenceExplainMap = {
+    dual_high: '未来一年心理状态与现实推进同步走高，只要把精力聚焦在主线上，付出的力气更容易看到匹配的正向回响。',
+    feel_high_result_low: '未来一年呈现「心态更稳、推进偏慢」的节奏差：你的内心会更有定力、看问题也更清醒，但现实里的晋升、回款或业务转化往往需要更长孵化期，不必因短期慢半拍而否定自己。',
+    feel_low_result_high: '未来一年呈现「机会在动、精力偏耗」的节奏差：外部任务、业务或机会并不缺，实际也能推动出成果，但对体力与情绪的消耗偏高，重点在于学会借力、给日程做减法。',
+    steady_balanced: '未来一年心理松紧度与现实推进大体同步，没有特别剧烈的冷热落差，适合按部就班推进既定计划，把每一阶段的小目标扎实落袋。',
+    dual_pressure: '未来一年内外都带有一定的调整与承压感，与其四处出击碰运气，不如先把力气收回来，优先守好现金流、作息状态与核心竞争力。'
+  };
+  const divergenceExplain = divergenceExplainMap[futureQuad];
 
-  // 未来一年总体基调（融合表里分层的大白话表达）
+  // 未来一年总体基调（五档与双轨对照严格对应）
   const futureOverviewMap = {
     dual_high: '未来一年整体偏向「稳中有进、适合适度争取」的基调。顺手的机会比前一阶段更清晰，适合把打磨好的能力或产品往外推，同时在顺风期把老客户和应急资金沉淀下来。',
     feel_high_result_low: '未来一年整体偏向「打牢底子、厚积薄发」的基调。外部大环境的变现速度不算快，但非常利于你静下心升级专业技能、理顺流程和筛选靠谱人脉，把内功练厚比盲目冲量更有价值。',
     feel_low_result_high: '未来一年整体偏向「机会在前、重在节奏管控」的基调。事情多、机会也在动，真正拉开差距的不是拼谁更熬夜，而是谁能把高价值的事抓牢、把低效杂事交出去或果断推掉。',
+    steady_balanced: '未来一年整体偏向「稳扎稳打、循序渐进」的基调。大环境既不算爆发式顺风，也没有明显的断崖阻力，最适合深耕手头熟悉的主线、做小步快跑的优化升级，靠持续执行拉开差距。',
     dual_pressure: '未来一年整体偏向「收缩防守、清理内耗」的基调。不建议在这个阶段铺太大摊子或重仓赌单一风口，先把不赚钱的拖累项和消耗人的关系理干净，留足子弹反而能跑赢大多数人。'
   };
   let surfaceVsRootNote = '';
@@ -2534,6 +2538,8 @@ function buildCareerReportData(natal, identity, actions) {
       ? tipPool[m.variantIdx % tipPool.length]
       : tipPool;
     return {
+      monthHeading: m.monthHeading,
+      dateRange: m.dateRange,
       solarTitle: m.solarTitle,
       label: tpl.label,
       tone: tpl.tone,
@@ -2900,8 +2906,8 @@ function renderReportView(res) {
   // 模块三（近一年回顾 + 双轨对照 + 重点突出未来一年的发展基调预测）
   const m3 = report.module3;
   document.getElementById('currentStagePill').textContent = `当下处于：${m3.currentStageLabel}`;
-  const feelLabel = m3.futureFeel >= 62 ? '相对舒展' : (m3.futureFeel >= 50 ? '有张有弛' : '偏紧易耗');
-  const resultLabel = m3.futureResult >= 62 ? '推进较顺' : (m3.futureResult >= 50 ? '稳步磨合' : '节奏偏缓');
+  const feelLabel = m3.futureFeel >= 60 ? '相对舒展' : (m3.futureFeel >= 50 ? '有张有弛' : '偏紧易耗');
+  const resultLabel = m3.futureResult >= 60 ? '推进较顺' : (m3.futureResult >= 50 ? '稳步磨合' : '节奏偏缓');
 
   document.getElementById('module3Body').innerHTML = `
     <div class="p-5 rounded-2xl bg-sand/75 dark:bg-stone-800/55 border border-hairline/90 dark:border-hairline-dark">
@@ -2991,10 +2997,11 @@ function renderReportView(res) {
   document.getElementById('module6Grid').innerHTML = report.module6.months.map(m => `
     <div class="p-5 rounded-2xl bg-sand/75 dark:bg-stone-800/55 border border-hairline/90 dark:border-hairline-dark flex flex-col justify-between">
       <div>
-        <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-          <h4 class="text-[15px] font-bold text-ink-900 dark:text-stone-100">${m.solarTitle}</h4>
-          <span class="inline-block text-xs font-semibold px-3 py-1.5 rounded-full leading-none ${toneClsMap[m.tone] || toneClsMap.slate}">${m.label}</span>
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <h4 class="text-base sm:text-[17px] font-bold text-ink-900 dark:text-stone-100 leading-snug">${m.monthHeading}</h4>
+          <span class="inline-block text-xs font-semibold px-3 py-1.5 rounded-full leading-none shrink-0 ${toneClsMap[m.tone] || toneClsMap.slate}">${m.label}</span>
         </div>
+        <div class="text-xs text-ink-400 dark:text-stone-400 mb-3">${m.dateRange}</div>
         <p class="text-[15px] sm:text-base text-ink-700 dark:text-stone-200 leading-7">${m.tip}</p>
       </div>
     </div>
