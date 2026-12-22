@@ -88,28 +88,29 @@
 
   <div class="max-w-3xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10">
 
-    <!-- ==================== 顶部品牌与引导页眉 ==================== -->
-    <header class="relative text-center mb-7 sm:mb-9">
+    <!-- ==================== 顶部品牌与引导页眉（区域1、2、3优化） ==================== -->
+    <header class="relative text-center mb-8 sm:mb-10 pt-1">
       <button id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="切换浅色或深色主题"
         class="no-print absolute right-0 top-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark shadow-sm flex items-center justify-center text-jade-600 dark:text-brass-200 hover:scale-105 active:scale-95 transition">
         <span id="themeIcon" class="text-base leading-none">☾</span>
       </button>
 
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brass-50 dark:bg-jade-900/60 text-brass-600 dark:text-brass-200 border border-brass-200/80 dark:border-jade-700 text-[11px] sm:text-xs tracking-[0.14em] mb-3">
-        <span>VIKIVI MANASE</span>
-        <span>·</span>
-        <span>事业建议</span>
-        <span>·</span>
-        <span>发展预测</span>
-        <span>·</span>
-        <span>决策辅助</span>
+      <!-- 区域1两段式展示，取消原区域2主标题并由区域1丰满留白 -->
+      <div class="px-10 sm:px-12">
+        <h1 class="font-serif text-3xl sm:text-[38px] font-bold tracking-[0.2em] text-jade-800 dark:text-stone-50 leading-tight">
+          VIKIVI MANASE
+        </h1>
+        <div class="mt-3 inline-flex items-center gap-2.5 sm:gap-3 px-5 py-1.5 rounded-full bg-brass-50/95 dark:bg-jade-900/65 text-brass-600 dark:text-brass-200 border border-brass-200/90 dark:border-jade-700 text-sm sm:text-base font-medium tracking-[0.18em]">
+          <span>事业建议</span>
+          <span class="opacity-50">·</span>
+          <span>发展预测</span>
+          <span class="opacity-50">·</span>
+          <span>决策辅助</span>
+        </div>
       </div>
 
-      <h1 class="font-serif text-2xl sm:text-[30px] font-bold tracking-wide text-ink-900 dark:text-stone-50 leading-snug">
-        个人事业节律与决策辅助评估
-      </h1>
-      <p class="text-xs sm:text-sm text-ink-500 dark:text-stone-400 mt-2 max-w-xl mx-auto leading-relaxed">
-        结合出生时间节律与你当下的真实工作处境，客观梳理顺手的行业方向、近一年状态回顾、未来一年发展基调与近 4 个月行动节奏，不做武断猜测，只给务实参考。
+      <p class="text-sm sm:text-[15px] text-ink-500 dark:text-stone-400 mt-4 max-w-xl mx-auto leading-7">
+        结合出生时间节律与你当下的真实工作处境，客观梳理顺手的行业方向、近一年状态回顾、未来一年发展基调与近 4 个月行动节奏，为您的事业决策做辅助性参考！
       </p>
     </header>
 
@@ -125,11 +126,11 @@
       <div class="mb-7 pb-6 border-b border-hairline dark:border-hairline-dark">
         <div class="flex items-start justify-between gap-3 mb-4">
           <div>
-            <div class="flex items-center gap-2">
-              <span class="step-badge inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-jade-600 text-white text-[11px] font-semibold tracking-wider">STEP 01</span>
-              <h2 class="font-serif text-base sm:text-lg font-bold text-ink-900 dark:text-stone-50">填写出生信息，校准个人时间节律</h2>
+            <div class="flex items-center gap-2.5">
+              <span class="step-badge inline-flex items-center justify-center px-2.5 py-0.5 rounded-md bg-jade-600 text-white text-xs font-semibold tracking-wider">STEP 01</span>
+              <h2 class="font-serif text-lg sm:text-xl font-bold text-ink-900 dark:text-stone-50">填写出生信息</h2>
             </div>
-            <p class="text-xs text-ink-400 dark:text-stone-400 mt-1">系统会自动依据出生地经度与历史夏令时换算真实太阳时间，确保周期节点不偏移。</p>
+            <p class="text-xs text-ink-400 dark:text-stone-400 mt-1.5">您的信息只在本地运行，不会发送到云端。</p>
           </div>
         </div>
 
@@ -174,7 +175,7 @@
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-sand/60 dark:bg-stone-800/50 border border-hairline/80 dark:border-hairline-dark text-xs text-ink-700 dark:text-stone-300">
           <label class="inline-flex items-center gap-2 cursor-pointer select-none">
             <input type="checkbox" id="inputUnknownTime" onchange="onUnknownTimeToggle()" class="w-4 h-4 accent-jade-600 rounded" />
-            <span>记不清具体出生时间（启用基础三柱模式推演）</span>
+            <span>记不清具体的出生时辰（启用基础三柱模式推演）</span>
           </label>
           <span id="unknownTimeHint" class="text-[11px] text-ink-400 dark:text-stone-500">尽量填写具体时分，留钱习惯与细节节奏会更贴合</span>
         </div>
@@ -270,9 +271,9 @@
       <!-- 步骤 02：当下事业处境与决策诉求 -->
       <div class="mb-6">
         <div class="mb-4">
-          <div class="flex items-center gap-2">
-            <span class="step-badge inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-brass-500 text-white text-[11px] font-semibold tracking-wider">STEP 02</span>
-            <h2 class="font-serif text-base sm:text-lg font-bold text-ink-900 dark:text-stone-50">选择当下工作处境，定制决策参考</h2>
+          <div class="flex items-center gap-2.5">
+            <span class="step-badge inline-flex items-center justify-center px-2.5 py-0.5 rounded-md bg-brass-500 text-white text-xs font-semibold tracking-wider">STEP 02</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-ink-900 dark:text-stone-50">请选择最符合你当前状态的选项</h2>
           </div>
           <p class="text-xs text-ink-400 dark:text-stone-400 mt-1">同样的时间节律在不同职业身份下的落点不同，请如实勾选以获得贴合现实的建议。</p>
         </div>
@@ -333,101 +334,136 @@
     </div>
 
     <!-- ==================== 完整报告与长图导出包裹区（初始隐藏） ==================== -->
-    <div id="exportContainer" class="space-y-5 hidden">
+    <div id="exportContainer" class="space-y-8 sm:space-y-10 hidden">
 
       <!-- 报告顶部概览铭牌 -->
-      <section class="elev-card bg-gradient-to-br from-jade-800 via-jade-700 to-ink-900 text-white rounded-3xl p-5 sm:p-6 relative overflow-hidden">
-        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-brass-500/15 blur-2xl pointer-events-none"></div>
+      <section class="elev-card bg-gradient-to-br from-jade-800 via-jade-700 to-ink-900 text-white rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="no-capture absolute -right-10 -top-10 w-40 h-40 rounded-full bg-brass-500/15 blur-2xl pointer-events-none"></div>
         <div class="relative z-10">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="text-[11px] tracking-[0.18em] text-brass-200 uppercase font-medium">Vikivi Manase · 事业发展预测与决策辅助</span>
-            <span id="reportDateBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-stone-200 border border-white/15"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <span class="text-xs tracking-[0.2em] text-brass-200 uppercase font-semibold">VIKIVI MANASE · 事业建议 · 发展预测 · 决策辅助</span>
+            <span id="reportDateBadge" class="text-xs px-3 py-1 rounded-full bg-white/10 text-stone-100 border border-white/15"></span>
           </div>
-          <h2 id="reportHeadline" class="font-serif text-xl sm:text-2xl font-bold tracking-wide mb-2"></h2>
-          <p id="reportSubMeta" class="text-xs sm:text-sm text-stone-200/90 leading-relaxed"></p>
-          <div id="reportContextTags" class="flex flex-wrap gap-2 mt-3.5"></div>
-          <div id="reportBoundaryNotice" class="hidden mt-3.5 p-3 rounded-xl bg-amber-400/15 border border-amber-300/30 text-xs text-amber-100 leading-relaxed"></div>
+          <h2 id="reportHeadline" class="font-serif text-2xl sm:text-[28px] font-bold tracking-wide mb-2.5 leading-snug"></h2>
+          <p id="reportSubMeta" class="text-sm text-stone-200/90 leading-relaxed"></p>
+          <div id="reportContextTags" class="flex flex-wrap gap-2 mt-4"></div>
+          <div id="reportBoundaryNotice" class="hidden mt-4 p-3.5 rounded-xl bg-amber-400/15 border border-amber-300/30 text-xs sm:text-sm text-amber-100 leading-relaxed"></div>
         </div>
       </section>
 
-      <!-- 模块一：你的做事底色与赚钱习惯 -->
-      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-5 sm:p-6">
-        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
-          <h3 class="font-serif text-lg sm:text-xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-2">
-            <span class="text-jade-600 dark:text-jade-200 text-sm">01</span> 你的做事底色与赚钱习惯
-          </h3>
-          <span class="text-xs text-ink-400 dark:text-stone-400">个人工作说明书</span>
+      <!-- 模块一：在事业上你的性格与习惯 -->
+      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-6 sm:p-8">
+        <div class="pb-4 mb-5 border-b border-hairline dark:border-hairline-dark">
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-2">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-3 tracking-wide">
+              <span class="w-9 h-9 rounded-xl bg-jade-600 text-white font-serif font-bold text-base inline-flex items-center justify-center shrink-0 shadow-sm">01</span>
+              <span>在事业上你的性格与习惯</span>
+            </h3>
+            <span class="text-xs sm:text-sm font-medium px-3 py-1 rounded-full bg-sand dark:bg-stone-800 text-ink-700 dark:text-stone-300 border border-hairline dark:border-hairline-dark">个人性格说明</span>
+          </div>
+          <p class="text-sm text-ink-500 dark:text-stone-400 leading-relaxed pl-0 sm:pl-12">先看清自己天生的精力特点和拿结果的方式，做选择才不容易事倍功半。</p>
         </div>
-        <p class="text-xs text-ink-500 dark:text-stone-400 mb-4">先看清自己天生的精力特点和拿结果的方式，做选择才不容易事倍功半。</p>
-        <div id="module1Body" class="space-y-3.5"></div>
+        <div id="module1Body" class="space-y-4 sm:space-y-5"></div>
       </section>
 
-      <!-- 模块二：适合你的行业方向与做事方式 -->
-      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-5 sm:p-6">
-        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
-          <h3 class="font-serif text-lg sm:text-xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-2">
-            <span class="text-jade-600 dark:text-jade-200 text-sm">02</span> 适合你的行业方向与做事方式
-          </h3>
-          <span class="text-xs text-ink-400 dark:text-stone-400">顺势定位参考</span>
+      <!-- 模块二：命理上的推荐行业与事业潜力 -->
+      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-6 sm:p-8">
+        <div class="pb-4 mb-5 border-b border-hairline dark:border-hairline-dark">
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-2">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-3 tracking-wide">
+              <span class="w-9 h-9 rounded-xl bg-jade-600 text-white font-serif font-bold text-base inline-flex items-center justify-center shrink-0 shadow-sm">02</span>
+              <span>命理上的推荐行业与事业潜力</span>
+            </h3>
+            <span class="text-xs sm:text-sm font-medium px-3 py-1 rounded-full bg-jade-50 dark:bg-jade-900/50 text-jade-700 dark:text-jade-200 border border-jade-200/80 dark:border-jade-700">事业潜能</span>
+          </div>
+          <p class="text-sm text-ink-500 dark:text-stone-400 leading-relaxed pl-0 sm:pl-12">结合你的个人特质与所处阶段，梳理相对契合的行业方向与更容易发挥事业潜力的位置。</p>
         </div>
-        <p class="text-xs text-ink-500 dark:text-stone-400 mb-4">同在一个行业里，做业务、做交付、做管理的体感完全不同，重点在于把长处放在省力的位置上。</p>
-        <div id="module2Body" class="space-y-3.5"></div>
+        <div id="module2Body" class="space-y-4 sm:space-y-5"></div>
       </section>
 
       <!-- 模块三：近一年回顾与未来一年发展预测 -->
-      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-5 sm:p-6">
-        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
-          <h3 class="font-serif text-lg sm:text-xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-2">
-            <span class="text-jade-600 dark:text-jade-200 text-sm">03</span> 近一年回顾与未来一年发展预测
-          </h3>
-          <span id="currentStagePill" class="text-xs px-3 py-1 rounded-full bg-brass-50 dark:bg-brass-600/25 text-brass-600 dark:text-brass-200 border border-brass-200 dark:border-brass-500/40 font-medium"></span>
+      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-6 sm:p-8">
+        <div class="pb-4 mb-5 border-b border-hairline dark:border-hairline-dark">
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-2">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-3 tracking-wide">
+              <span class="w-9 h-9 rounded-xl bg-jade-600 text-white font-serif font-bold text-base inline-flex items-center justify-center shrink-0 shadow-sm">03</span>
+              <span>近一年回顾与未来一年发展预测</span>
+            </h3>
+            <span id="currentStagePill" class="text-xs sm:text-sm px-3.5 py-1 rounded-full bg-brass-50 dark:bg-brass-600/25 text-brass-600 dark:text-brass-200 border border-brass-200 dark:border-brass-500/40 font-semibold"></span>
+          </div>
+          <p class="text-sm text-ink-500 dark:text-stone-400 leading-relaxed pl-0 sm:pl-12">把“心里的紧绷感”与“现实里的实际推进”拆开来看，能帮你分清当下究竟是情绪焦虑，还是客观阻力。</p>
         </div>
-        <p class="text-xs text-ink-500 dark:text-stone-400 mb-4">把“心里的紧绷感”与“现实里的实际推进”拆开来看，能帮你分清当下究竟是情绪焦虑，还是客观阻力。</p>
-        <div id="module3Body" class="space-y-4"></div>
+        <div id="module3Body" class="space-y-5"></div>
       </section>
 
-      <!-- 模块四：结合你当下处境的决策辅助与建议 -->
-      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-5 sm:p-6">
-        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
-          <h3 class="font-serif text-lg sm:text-xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-2">
-            <span class="text-jade-600 dark:text-jade-200 text-sm">04</span> 结合你当下处境的决策辅助
-          </h3>
-          <span id="scenarioBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-jade-50 dark:bg-jade-900/50 text-jade-700 dark:text-jade-200 border border-jade-200/70 dark:border-jade-700 font-medium"></span>
+      <!-- 模块四：未来一年的事业决策准则建议 -->
+      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-6 sm:p-8">
+        <div class="pb-4 mb-5 border-b border-hairline dark:border-hairline-dark">
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-2">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-3 tracking-wide">
+              <span class="w-9 h-9 rounded-xl bg-jade-600 text-white font-serif font-bold text-base inline-flex items-center justify-center shrink-0 shadow-sm">04</span>
+              <span>未来一年的事业决策准则建议</span>
+            </h3>
+            <span id="scenarioBadge" class="text-xs sm:text-sm px-3.5 py-1 rounded-full bg-jade-50 dark:bg-jade-900/50 text-jade-700 dark:text-jade-200 border border-jade-200/80 dark:border-jade-700 font-semibold"></span>
+          </div>
+          <p class="text-sm text-ink-500 dark:text-stone-400 leading-relaxed pl-0 sm:pl-12">客观梳理未来一年在你当前处境下可能面临的几种常见走向，并提供对应的决策准则与参考思路，不做单一结果的武断猜测。</p>
         </div>
-        <p class="text-xs text-ink-500 dark:text-stone-400 mb-4">客观列出未来一年在你当前处境下可能遇到的几种常见走向与应对思路，不做单一结果的武断猜测。</p>
-        <div id="module4Body" class="space-y-4"></div>
+        <div id="module4Body" class="space-y-5"></div>
       </section>
 
-      <!-- 模块五：大环境下的防坑与止损提醒 -->
-      <section class="elev-card bg-brass-50/75 dark:bg-surface-dark rounded-3xl border border-brass-200/90 dark:border-brass-600/40 p-5 sm:p-6">
-        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
-          <h3 class="font-serif text-base sm:text-lg font-bold text-ink-900 dark:text-stone-50 flex items-center gap-2">
-            <span class="text-brass-600 dark:text-brass-200 text-sm">05</span> 值得提前留意的防坑与风控提醒
-          </h3>
-          <span class="text-xs text-brass-600 dark:text-brass-200">预防性底线参考</span>
+      <!-- 模块五：提前强化和风控提醒 -->
+      <section class="elev-card bg-brass-50/80 dark:bg-surface-dark rounded-3xl border-2 border-brass-200/95 dark:border-brass-600/45 p-6 sm:p-8">
+        <div class="pb-4 mb-5 border-b border-brass-200/80 dark:border-brass-600/35">
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-2">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-3 tracking-wide">
+              <span class="w-9 h-9 rounded-xl bg-brass-500 text-white font-serif font-bold text-base inline-flex items-center justify-center shrink-0 shadow-sm">05</span>
+              <span>提前强化和风控提醒</span>
+            </h3>
+            <span class="text-xs sm:text-sm font-medium px-3 py-1 rounded-full bg-surface/90 dark:bg-brass-600/20 text-brass-600 dark:text-brass-200 border border-brass-200 dark:border-brass-500/40">预防性底线参考</span>
+          </div>
+          <p class="text-sm text-ink-500 dark:text-stone-400 leading-relaxed pl-0 sm:pl-12">在大环境波动时，少踩一个大坑往往比多抓一个机会更重要。</p>
         </div>
-        <p class="text-xs text-ink-500 dark:text-stone-400 mb-3.5">在大环境波动时，少踩一个大坑往往比多抓一个机会更重要。</p>
-        <ul id="module5Body" class="space-y-2.5 text-sm text-ink-700 dark:text-stone-200 leading-relaxed"></ul>
+        <ul id="module5Body" class="space-y-3.5 text-[15px] sm:text-base text-ink-800 dark:text-stone-200 leading-7"></ul>
       </section>
 
-      <!-- 模块六：未来 4 个月行动节奏提醒 + 深度推算引导 -->
-      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-5 sm:p-6">
-        <div class="flex items-center justify-between flex-wrap gap-2 mb-1.5">
-          <h3 class="font-serif text-lg sm:text-xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-2">
-            <span class="text-jade-600 dark:text-jade-200 text-sm">06</span> 未来 4 个月行动节奏提醒
-          </h3>
-          <span class="text-xs text-ink-400 dark:text-stone-400">近期进退参考</span>
+      <!-- 模块六：预测未来4个月内的事业变动 + 全年深度服务重点展示 -->
+      <section class="elev-card bg-surface dark:bg-surface-dark rounded-3xl border border-hairline dark:border-hairline-dark p-6 sm:p-8">
+        <div class="pb-4 mb-5 border-b border-hairline dark:border-hairline-dark">
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-2">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink-900 dark:text-stone-50 flex items-center gap-3 tracking-wide">
+              <span class="w-9 h-9 rounded-xl bg-jade-600 text-white font-serif font-bold text-base inline-flex items-center justify-center shrink-0 shadow-sm">06</span>
+              <span>预测未来4个月内的事业变动</span>
+            </h3>
+            <span class="text-xs sm:text-sm font-medium px-3 py-1 rounded-full bg-jade-50 dark:bg-jade-900/50 text-jade-700 dark:text-jade-200 border border-jade-200/80 dark:border-jade-700">事业决策辅助</span>
+          </div>
+          <p class="text-sm text-ink-500 dark:text-stone-400 leading-relaxed pl-0 sm:pl-12">按自然节气划分的近 4 个月行动节奏简表，帮你把关键沟通、推进或复盘安排在更顺手的月份。</p>
         </div>
-        <p class="text-xs text-ink-500 dark:text-stone-400 mb-4">按自然节气划分的近 4 个月行动节奏简表，帮你把关键沟通、推进或复盘安排在更顺手的月份。</p>
 
-        <div id="module6Grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+        <div id="module6Grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7"></div>
 
-        <!-- 固定深度分析引导卡 -->
-        <div class="p-4 sm:p-5 rounded-2xl bg-jade-50/85 dark:bg-jade-900/35 border border-jade-200/80 dark:border-jade-700/70">
-          <div class="text-xs font-semibold tracking-wider text-jade-700 dark:text-jade-200 mb-1.5">进一步深度决策支持</div>
-          <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">
-            以上为你近 4 个月的简明行动节奏提示。如果你正面临转行、创业、合伙或大额投入等关键抉择，或希望提前摸清全年的进退窗口与细节安排，可联系 <strong class="text-jade-700 dark:text-brass-200">Vikivi Manase</strong> 获取<strong>【全年 12 个月逐月职业与事业详细推算】</strong>及结合你个人现实处境的一对一深度分析。
-          </p>
+        <!-- 重点突显：全年12个月的深度事业分析和决策辅助服务卡片 -->
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-jade-800 via-jade-700 to-ink-900 text-white border-2 border-brass-500/80 p-6 sm:p-7 shadow-lg">
+          <div class="no-capture absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-brass-500/20 blur-2xl pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brass-500 text-white text-xs font-semibold tracking-wider">
+                <span>✦</span>
+                <span>VIKIVI MANASE · 深度定制服务</span>
+              </span>
+              <span class="text-xs text-brass-200/90 tracking-wider">一对一专属分析</span>
+            </div>
+            <h4 class="font-serif text-xl sm:text-[22px] font-bold text-brass-100 tracking-wide mb-3 leading-snug">
+              全年12个月的深度事业分析和决策辅助
+            </h4>
+            <p class="text-[15px] sm:text-base text-stone-100/95 leading-7 mb-4">
+              以上为你近 4 个月的简明行动节奏提示。如果你正面临转行、创业、合伙或大额投入等关键抉择，或希望提前摸清全年的进退窗口与细节安排，可联系我们获取一对一的全年逐月就业与事业推算、事业机会点与风险点决策辅助等深度分析服务。
+            </p>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-white/15">
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/15 text-brass-100 border border-brass-200/30">全年12个月逐月推算</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/15 text-brass-100 border border-brass-200/30">机会点与风险点拆解</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/15 text-brass-100 border border-brass-200/30">结合个人处境一对一辅助</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -458,6 +494,35 @@
     <footer class="no-print text-center text-xs text-ink-400 dark:text-stone-500 py-5">
       Vikivi Manase · 事业发展预测与决策辅助 · 纯本地实时演算
     </footer>
+  </div>
+
+
+  <!-- ==================== 长图预览与移动端保存弹窗（兼容 iPadOS / iOS / Android / 微信） ==================== -->
+  <div id="imagePreviewModal" class="no-print hidden fixed inset-0 z-50 bg-ink-900/85 backdrop-blur-sm flex flex-col">
+    <div class="shrink-0 bg-surface dark:bg-surface-dark border-b border-hairline dark:border-hairline-dark px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-sm">
+      <div class="min-w-0">
+        <div class="text-sm font-bold text-ink-900 dark:text-stone-100">完整报告长图已生成</div>
+        <div id="previewHintText" class="text-xs text-jade-700 dark:text-brass-200 mt-0.5">长按下方图片即可选择「存储到照片」，或点击右侧按钮保存</div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="modalShareBtn" onclick="shareGeneratedImage()"
+          class="hidden px-3.5 py-2 rounded-xl bg-jade-600 hover:bg-jade-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          存相册 / 分享
+        </button>
+        <a id="modalDownloadLink" href="#" download="Vikivi_Manase_事业评估报告.png"
+          class="px-3.5 py-2 rounded-xl bg-brass-500 hover:bg-brass-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center">
+          下载图片
+        </a>
+        <button type="button" onclick="closeImagePreviewModal()"
+          class="px-3 py-2 rounded-xl bg-sand dark:bg-stone-800 border border-hairline dark:border-hairline-dark text-ink-700 dark:text-stone-200 text-xs sm:text-sm font-medium transition">
+          关闭
+        </button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto p-3 sm:p-6 flex justify-center items-start" onclick="if(event.target===this) closeImagePreviewModal()">
+      <img id="previewLongImg" alt="Vikivi Manase 事业评估长图"
+        class="max-w-full sm:max-w-2xl w-auto h-auto rounded-2xl shadow-2xl border border-white/20 select-auto" />
+    </div>
   </div>
 
 <script>
@@ -2346,7 +2411,7 @@ function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier) {
     } else {
       advice = '现阶段的核心策略是「稳住核心岗位价值、守好沟通边界」：重要工作节点尽量留下书面确认，把精力优先放在能直接体现个人不可替代性的任务上，减少卷入无意义的人事内耗。';
     }
-    blocks.push({ title: '职场上班族 · 未来一年走向与应对', possibilities, advice });
+    blocks.push({ title: '职场上班族 · 未来一年走向与决策准则', possibilities, advice });
   } else if (identity === 'business') {
     const possibilities = [
       hasMoneyLeak
@@ -2367,7 +2432,7 @@ function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier) {
     } else {
       advice = '经营重心建议牢牢盯住两件事：一是「催回款、控库存、砍掉只赚吆喝不赚钱的耗人业务」，二是「把核心流程沉淀下来」，降低对单个员工或单一渠道的过度依赖。';
     }
-    blocks.push({ title: '自己做生意 · 经营节奏与现金流应对', possibilities, advice });
+    blocks.push({ title: '自己做生意 · 经营节奏与决策准则', possibilities, advice });
   } else if (identity === 'freelance') {
     const possibilities = [
       '接单和收入节奏容易呈现冷热不均的状态，旺季忙得脚不沾地，淡季则容易产生焦虑感。',
@@ -2379,7 +2444,7 @@ function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier) {
         : '只要守住稳定的内容输出或老客维护，个人口碑仍有稳步放大的空间。'
     ];
     let advice = '自由职业最怕「靠熬夜硬换单子」。建议未来一年做好三件小事：开工前白纸黑字定好服务范围与分期/定金比例；行情平淡期抓紧整理代表作与报价单，逐步淘汰耗神又低价的客户；同时留出一笔独立的应急生活金，心态稳了议价底气才会足。';
-    blocks.push({ title: '自由职业 / 个人单干 · 接单与节奏应对', possibilities, advice });
+    blocks.push({ title: '自由职业 / 个人单干 · 接单节奏与决策准则', possibilities, advice });
   } else if (identity === 'job_seeking') {
     const possibilities = [
       isSlow
@@ -2390,7 +2455,7 @@ function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier) {
         : '面试中对方会格外看重你解决具体问题的实在案例，而不只是泛泛的履历头衔。'
     ];
     let advice = '建议把求职目标分成「保底稳现金流」和「理想发力方向」两档，避免只死磕一类窄岗位把自己困住。投递节奏上，把最用心的定制简历和人脉内推集中在后面 4 个月里阻力较小的窗口，平时保持规律作息，状态松弛时面试通过率反而更高。';
-    blocks.push({ title: '待业 / 求职转型 · 破局思路与窗口应对', possibilities, advice });
+    blocks.push({ title: '待业 / 求职转型 · 破局思路与决策准则', possibilities, advice });
   }
 
   // 若勾选了「评估合伙、入股或对外投资」，无论主身份是什么，均叠加专属风控推演块
@@ -2406,7 +2471,7 @@ function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier) {
     const partnerAdvice = (hasMoneyLeak || isWeak)
       ? '结合你当下的节律状态，对外合伙或投资建议坚持「宁小勿大、先试后合」：尽量避免仅凭熟人情面就重仓投钱或替项目做担保；更适合先以单个项目分成、轻投入试跑 3–6 个月，并且无论关系多熟，出资比例、权责分工、财务共管与中途退出机制都必须提前落到纸面。'
       : '评估合伙或对外投资时，核心不是看对方画的蓝图有多大，而是核实三点：对方最坏情况下的兜底能力、财务账目是否公开透明、以及如果合作不及预期怎么体面退出。建议先用不影响正常生活的闲钱小步验证。';
-    blocks.push({ title: '专项辅助 · 合伙、入股与对外投资评估', possibilities: partnerPossibilities, advice: partnerAdvice });
+    blocks.push({ title: '专项决策准则 · 合伙、入股与对外投资', possibilities: partnerPossibilities, advice: partnerAdvice });
   }
 
   return blocks;
@@ -2465,8 +2530,8 @@ function runCareerAssessment() {
   if (!yVal) { showFormError('请选择出生年份'); document.getElementById('inputYear').focus(); return; }
   if (!mVal) { showFormError('请选择出生月份'); document.getElementById('inputMonth').focus(); return; }
   if (!dVal) { showFormError('请选择出生日期'); document.getElementById('inputDay').focus(); return; }
-  if (!unknownTime && hVal === '') { showFormError('请选择出生小时，或勾选「记不清具体出生时间」'); document.getElementById('inputHour').focus(); return; }
-  if (!unknownTime && miVal === '') { showFormError('请选择出生分钟，或勾选「记不清具体出生时间」'); document.getElementById('inputMinute').focus(); return; }
+  if (!unknownTime && hVal === '') { showFormError('请选择出生小时，或勾选「记不清具体的出生时辰」'); document.getElementById('inputHour').focus(); return; }
+  if (!unknownTime && miVal === '') { showFormError('请选择出生分钟，或勾选「记不清具体的出生时辰」'); document.getElementById('inputMinute').focus(); return; }
 
   if (!cityVal) {
     const typed = document.getElementById('inputCitySearch').value.trim().toLowerCase().replace(/[\s·省市县区]/g, '');
@@ -2581,132 +2646,139 @@ function renderReportView(res) {
     boundaryBox.classList.add('hidden');
   }
 
-  // 模块一
+  // 模块一（清晰三级字号：主标题 > 次标题 16-17px > 正文 15-16px）
   const m1 = report.module1;
   document.getElementById('module1Body').innerHTML = `
-    <div class="p-4 rounded-2xl bg-sand/75 dark:bg-stone-800/55 border border-hairline/80 dark:border-hairline-dark">
-      <div class="text-xs font-semibold text-jade-700 dark:text-jade-200 mb-1">天生做事风格</div>
-      <p class="text-sm text-ink-900 dark:text-stone-100 leading-relaxed">${m1.careerEssence}</p>
+    <div class="p-5 rounded-2xl bg-sand/80 dark:bg-stone-800/55 border border-hairline/90 dark:border-hairline-dark">
+      <h4 class="text-base sm:text-[17px] font-bold text-jade-700 dark:text-jade-200 mb-2">天生做事风格</h4>
+      <p class="text-[15px] sm:text-base text-ink-900 dark:text-stone-100 leading-7">${m1.careerEssence}</p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <div class="p-4 rounded-2xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark">
-        <div class="text-xs font-semibold text-jade-700 dark:text-jade-200 mb-1.5">顺手的挣钱路子</div>
-        <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">${m1.earningText}</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="p-5 rounded-2xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark">
+        <h4 class="text-base sm:text-[17px] font-bold text-jade-700 dark:text-jade-200 mb-2.5">命理中的挣钱优势</h4>
+        <p class="text-[15px] sm:text-base text-ink-700 dark:text-stone-200 leading-7">${m1.earningText}</p>
       </div>
-      <div class="p-4 rounded-2xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark">
-        <div class="text-xs font-semibold text-jade-700 dark:text-jade-200 mb-1.5">扛事耐力与留钱习惯</div>
-        <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">${m1.bearingText} ${m1.retentionText}</p>
+      <div class="p-5 rounded-2xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark">
+        <h4 class="text-base sm:text-[17px] font-bold text-jade-700 dark:text-jade-200 mb-2.5">扛事耐力与留钱习惯</h4>
+        <p class="text-[15px] sm:text-base text-ink-700 dark:text-stone-200 leading-7">${m1.bearingText} ${m1.retentionText}</p>
       </div>
     </div>
 
-    <div class="p-4 rounded-2xl bg-brass-50/65 dark:bg-brass-600/15 border border-brass-200/80 dark:border-brass-600/35">
-      <div class="text-xs font-semibold text-brass-600 dark:text-brass-200 mb-1.5">优势的两面性与值得提前优化的环节</div>
-      <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">
+    <div class="p-5 rounded-2xl bg-brass-50/75 dark:bg-brass-600/15 border border-brass-200/90 dark:border-brass-600/35">
+      <h4 class="text-base sm:text-[17px] font-bold text-brass-600 dark:text-brass-200 mb-2.5">命理上的优势和值得注意的地方</h4>
+      <p class="text-[15px] sm:text-base text-ink-800 dark:text-stone-200 leading-7">
         ${m1.twoSided.strength} ${m1.twoSided.optimize}${m1.solitaryPreventNote ? ' ' + m1.solitaryPreventNote : ''}
       </p>
     </div>
   `;
 
-  // 模块二
+  // 模块二（命理上的推荐行业与事业潜力）
   const m2 = report.module2;
   document.getElementById('module2Body').innerHTML = `
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       ${m2.industries.map((ind, idx) => `
-        <div class="p-4 rounded-2xl bg-sand/70 dark:bg-stone-800/55 border border-hairline/80 dark:border-hairline-dark">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-xs font-semibold text-jade-700 dark:text-jade-200">顺手方向 ${idx + 1}</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-jade-50 dark:bg-jade-900/60 text-jade-700 dark:text-jade-200">${ind.title}</span>
+        <div class="p-5 rounded-2xl bg-sand/75 dark:bg-stone-800/55 border border-hairline/90 dark:border-hairline-dark">
+          <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+            <h4 class="text-base sm:text-[17px] font-bold text-jade-700 dark:text-jade-200">推荐行业方向 ${idx + 1}</h4>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-jade-50 dark:bg-jade-900/60 text-jade-700 dark:text-jade-200 border border-jade-200/60 dark:border-jade-700/60">${ind.title}</span>
           </div>
-          <div class="text-sm font-medium text-ink-900 dark:text-stone-100 leading-snug mb-1.5">${ind.examples}</div>
-          <p class="text-xs text-ink-500 dark:text-stone-300 leading-relaxed">${ind.why}</p>
+          <div class="text-[15px] sm:text-base font-semibold text-ink-900 dark:text-stone-100 leading-7 mb-2">${ind.examples}</div>
+          <p class="text-sm sm:text-[15px] text-ink-500 dark:text-stone-300 leading-7">${ind.why}</p>
         </div>
       `).join('')}
     </div>
 
-    <div class="p-4 rounded-2xl bg-jade-50/65 dark:bg-jade-900/30 border border-jade-200/75 dark:border-jade-700/60">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="text-xs font-semibold text-jade-700 dark:text-jade-200">更省力的做事方式与角色定位</span>
-        <span class="text-xs px-2.5 py-0.5 rounded-full bg-jade-600 text-white font-medium">${m2.workStyle.badge}</span>
+    <div class="p-5 rounded-2xl bg-jade-50/70 dark:bg-jade-900/30 border border-jade-200/80 dark:border-jade-700/60">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h4 class="text-base sm:text-[17px] font-bold text-jade-700 dark:text-jade-200">事业潜力与适配位置</h4>
+        <span class="text-xs sm:text-sm px-3 py-1 rounded-full bg-jade-600 text-white font-medium">${m2.workStyle.badge}</span>
       </div>
-      <div class="space-y-1.5 text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">
-        <p><strong class="text-ink-900 dark:text-stone-100">平台与单干倾向：</strong>${m2.workStyle.platform}</p>
-        <p><strong class="text-ink-900 dark:text-stone-100">台前与幕后位置：</strong>${m2.workStyle.role}</p>
+      <div class="space-y-2.5 text-[15px] sm:text-base text-ink-700 dark:text-stone-200 leading-7">
+        <p><strong class="text-ink-900 dark:text-stone-100">事业发展模式倾向：</strong>${m2.workStyle.platform}</p>
+        <p><strong class="text-ink-900 dark:text-stone-100">事业潜力发挥位置：</strong>${m2.workStyle.role}</p>
       </div>
     </div>
   `;
 
-  // 模块三
+  // 模块三（近一年回顾 + 双轨对照 + 重点突出未来一年的发展基调预测）
   const m3 = report.module3;
   document.getElementById('currentStagePill').textContent = `当下处于：${m3.currentStageLabel}`;
   const feelLabel = m3.futureFeel >= 62 ? '相对舒展' : (m3.futureFeel >= 50 ? '有张有弛' : '偏紧易耗');
   const resultLabel = m3.futureResult >= 62 ? '推进较顺' : (m3.futureResult >= 50 ? '稳步磨合' : '节奏偏缓');
 
   document.getElementById('module3Body').innerHTML = `
-    <div class="p-4 rounded-2xl bg-sand/75 dark:bg-stone-800/55 border border-hairline/80 dark:border-hairline-dark">
-      <div class="text-xs font-semibold text-ink-900 dark:text-stone-100 mb-1.5">过去一年概况回顾</div>
-      <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">${m3.pastRecap}</p>
-      <p class="text-xs text-jade-700 dark:text-brass-200 mt-2 pt-2 border-t border-hairline/70 dark:border-hairline-dark">
+    <div class="p-5 rounded-2xl bg-sand/75 dark:bg-stone-800/55 border border-hairline/90 dark:border-hairline-dark">
+      <h4 class="text-base sm:text-[17px] font-bold text-ink-900 dark:text-stone-100 mb-2">过去一年概况回顾</h4>
+      <p class="text-[15px] sm:text-base text-ink-700 dark:text-stone-200 leading-7">${m3.pastRecap}</p>
+      <p class="text-sm sm:text-[15px] text-jade-700 dark:text-brass-200 mt-3 pt-3 border-t border-hairline/80 dark:border-hairline-dark leading-relaxed">
         <strong>当下节奏定位：</strong>${m3.currentStageNote}
       </p>
     </div>
 
     <!-- 体感 vs 现实结果双轨可视化对照 -->
-    <div class="p-4 rounded-2xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark">
-      <div class="text-xs font-semibold text-jade-700 dark:text-jade-200 mb-3">未来一年「心理感受 vs 现实推进」双轨对照</div>
-      <div class="space-y-3 mb-3">
+    <div class="p-5 rounded-2xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark">
+      <h4 class="text-base sm:text-[17px] font-bold text-jade-700 dark:text-jade-200 mb-3.5">未来一年「心理感受 vs 现实推进」双轨对照</h4>
+      <div class="space-y-3.5 mb-4">
         <div>
-          <div class="flex items-center justify-between text-xs mb-1">
+          <div class="flex items-center justify-between text-sm mb-1.5">
             <span class="text-ink-700 dark:text-stone-300 font-medium">心理松紧与精力回血感</span>
             <span class="text-jade-700 dark:text-jade-200 font-semibold">${feelLabel}（${m3.futureFeel} / 100）</span>
           </div>
-          <div class="h-2.5 rounded-full bg-stone-200/80 dark:bg-stone-700 overflow-hidden">
+          <div class="h-3 rounded-full bg-stone-200/80 dark:bg-stone-700 overflow-hidden">
             <div class="h-full rounded-full bg-jade-600 transition-all duration-500" style="width:${m3.futureFeel}%;"></div>
           </div>
         </div>
         <div>
-          <div class="flex items-center justify-between text-xs mb-1">
+          <div class="flex items-center justify-between text-sm mb-1.5">
             <span class="text-ink-700 dark:text-stone-300 font-medium">现实推进与实际回报感</span>
             <span class="text-brass-600 dark:text-brass-200 font-semibold">${resultLabel}（${m3.futureResult} / 100）</span>
           </div>
-          <div class="h-2.5 rounded-full bg-stone-200/80 dark:bg-stone-700 overflow-hidden">
+          <div class="h-3 rounded-full bg-stone-200/80 dark:bg-stone-700 overflow-hidden">
             <div class="h-full rounded-full bg-brass-500 transition-all duration-500" style="width:${m3.futureResult}%;"></div>
           </div>
         </div>
       </div>
-      <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">${m3.divergenceExplain}</p>
+      <p class="text-[15px] sm:text-base text-ink-700 dark:text-stone-200 leading-7">${m3.divergenceExplain}</p>
     </div>
 
-    <div class="p-4 rounded-2xl bg-jade-50/55 dark:bg-jade-900/25 border border-jade-200/70 dark:border-jade-800/60">
-      <div class="text-xs font-semibold text-jade-700 dark:text-jade-200 mb-1.5">未来一年发展总基调</div>
-      <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">${m3.futureOverview}</p>
+    <!-- 区域12重点突出：未来一年的发展基调预测 -->
+    <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-jade-50 via-surface to-brass-50/80 dark:from-jade-900/55 dark:via-surface-dark dark:to-brass-600/15 border-2 border-jade-600/75 dark:border-jade-400/70 shadow-md">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h4 class="font-serif text-lg sm:text-[19px] font-bold text-jade-800 dark:text-jade-100 flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-jade-600 dark:bg-brass-500 inline-block"></span>
+          <span>未来一年的发展基调预测</span>
+        </h4>
+        <span class="px-3 py-0.5 rounded-full bg-jade-600 text-white text-xs font-semibold tracking-wider">年度核心预测</span>
+      </div>
+      <p class="text-[15px] sm:text-base text-ink-900 dark:text-stone-100 leading-7 font-medium">${m3.futureOverview}</p>
     </div>
   `;
 
-  // 模块四
+  // 模块四（未来一年的事业决策准则建议）
   document.getElementById('scenarioBadge').textContent = report.identityObj.title;
   document.getElementById('module4Body').innerHTML = report.module4.blocks.map(blk => `
-    <div class="p-4 rounded-2xl bg-sand/65 dark:bg-stone-800/50 border border-hairline/85 dark:border-hairline-dark">
-      <div class="text-sm font-bold text-ink-900 dark:text-stone-100 mb-2.5">${blk.title}</div>
-      <div class="text-xs font-medium text-ink-500 dark:text-stone-400 mb-1.5">未来一年可能出现的几种常见情况（客观预案，并非必然发生）：</div>
-      <ul class="space-y-1.5 text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed list-disc pl-4 mb-3">
+    <div class="p-5 rounded-2xl bg-sand/70 dark:bg-stone-800/50 border border-hairline/90 dark:border-hairline-dark">
+      <h4 class="text-base sm:text-[17px] font-bold text-ink-900 dark:text-stone-100 mb-3">${blk.title}</h4>
+      <div class="text-sm font-medium text-ink-500 dark:text-stone-400 mb-2">未来一年可能面临的几种常见情况（客观参考，并非必然发生）：</div>
+      <ul class="space-y-2 text-[15px] sm:text-base text-ink-700 dark:text-stone-200 leading-7 list-disc pl-5 mb-4">
         ${blk.possibilities.map(p => `<li>${p}</li>`).join('')}
       </ul>
-      <div class="pt-2.5 border-t border-hairline/80 dark:border-hairline-dark text-xs sm:text-sm text-ink-800 dark:text-stone-100 leading-relaxed">
-        <strong class="text-jade-700 dark:text-brass-200">务实应对思路：</strong>${blk.advice}
+      <div class="pt-3.5 border-t border-hairline/85 dark:border-hairline-dark text-[15px] sm:text-base text-ink-900 dark:text-stone-100 leading-7">
+        <strong class="text-jade-700 dark:text-brass-200">核心决策准则建议：</strong>${blk.advice}
       </div>
     </div>
   `).join('');
 
-  // 模块五
+  // 模块五（提前强化和风控提醒）
   document.getElementById('module5Body').innerHTML = report.module5.redLines.map((line, i) => `
-    <li class="flex items-start gap-2.5">
-      <span class="mt-0.5 w-5 h-5 rounded-full bg-brass-500 text-white text-[11px] font-bold inline-flex items-center justify-center shrink-0">${i + 1}</span>
+    <li class="flex items-start gap-3">
+      <span class="mt-1 w-6 h-6 rounded-full bg-brass-500 text-white text-xs font-bold inline-flex items-center justify-center shrink-0">${i + 1}</span>
       <span>${line}</span>
     </li>
   `).join('');
 
-  // 模块六（未来 4 个月纯白话行动节奏）
+  // 模块六（预测未来4个月内的事业变动）
   const toneClsMap = {
     emerald: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/55 dark:text-emerald-200',
     jade: 'bg-jade-100 text-jade-800 dark:bg-jade-900/60 dark:text-jade-200',
@@ -2717,13 +2789,13 @@ function renderReportView(res) {
   };
 
   document.getElementById('module6Grid').innerHTML = report.module6.months.map(m => `
-    <div class="p-4 rounded-2xl bg-sand/70 dark:bg-stone-800/55 border border-hairline/85 dark:border-hairline-dark flex flex-col justify-between">
+    <div class="p-5 rounded-2xl bg-sand/75 dark:bg-stone-800/55 border border-hairline/90 dark:border-hairline-dark flex flex-col justify-between">
       <div>
-        <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
-          <span class="text-xs font-bold text-ink-900 dark:text-stone-100">${m.solarTitle}</span>
-          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${toneClsMap[m.tone] || toneClsMap.slate}">${m.label}</span>
+        <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+          <h4 class="text-[15px] font-bold text-ink-900 dark:text-stone-100">${m.solarTitle}</h4>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${toneClsMap[m.tone] || toneClsMap.slate}">${m.label}</span>
         </div>
-        <p class="text-xs sm:text-sm text-ink-700 dark:text-stone-200 leading-relaxed">${m.tip}</p>
+        <p class="text-[15px] sm:text-base text-ink-700 dark:text-stone-200 leading-7">${m.tip}</p>
       </div>
     </div>
   `).join('');
@@ -2733,6 +2805,80 @@ function renderReportView(res) {
  * 八、导出长图、复制文字简报与重置
  * ============================================================================ */
 
+let _lastExportBlob = null;
+let _lastExportUrl = null;
+let _lastExportFilename = 'Vikivi_Manase_事业评估报告.png';
+
+function isAppleTouchOrMobile() {
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isMobile = isIOS || /Android|Mobile|MicroMessenger|QQBrowser/i.test(ua);
+  const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
+  return { isIOS, isMobile, isSafari };
+}
+
+function openImagePreviewModal(imgUrl, filename, blob) {
+  const modal = document.getElementById('imagePreviewModal');
+  const imgEl = document.getElementById('previewLongImg');
+  const dlLink = document.getElementById('modalDownloadLink');
+  const shareBtn = document.getElementById('modalShareBtn');
+  const hintEl = document.getElementById('previewHintText');
+  const { isIOS, isMobile } = isAppleTouchOrMobile();
+
+  imgEl.src = imgUrl;
+  dlLink.href = imgUrl;
+  dlLink.download = filename;
+
+  let canNativeShareFile = false;
+  if (blob && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+    try {
+      const testFile = new File([blob], filename, { type: 'image/png' });
+      canNativeShareFile = navigator.canShare({ files: [testFile] });
+    } catch (e) {
+      canNativeShareFile = false;
+    }
+  }
+  shareBtn.classList.toggle('hidden', !canNativeShareFile);
+
+  if (isIOS) {
+    hintEl.textContent = canNativeShareFile
+      ? '点击「存相册 / 分享」可直接存到照片，或长按下方图片存储'
+      : '长按下方图片即可选择「存储到照片」，或点击「下载图片」保存到文件';
+  } else if (isMobile) {
+    hintEl.textContent = '长按下方图片即可保存到相册，或点击「下载图片」';
+  } else {
+    hintEl.textContent = '如浏览器未自动开始下载，可点击「下载图片」或右键另存下方长图';
+  }
+
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeImagePreviewModal() {
+  const modal = document.getElementById('imagePreviewModal');
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+async function shareGeneratedImage() {
+  if (!_lastExportBlob) {
+    showToast('请重新生成长图后再试');
+    return;
+  }
+  try {
+    const file = new File([_lastExportBlob], _lastExportFilename, { type: 'image/png' });
+    await navigator.share({
+      files: [file],
+      title: 'Vikivi Manase · 事业发展预测与决策辅助报告'
+    });
+    showToast('已调用系统保存 / 分享面板');
+  } catch (err) {
+    if (err && err.name !== 'AbortError') {
+      showToast('请长按预览图片选择「存储到照片」');
+    }
+  }
+}
+
 async function exportLongImage() {
   const btn = document.getElementById('saveImgBtn');
   const container = document.getElementById('exportContainer');
@@ -2741,7 +2887,7 @@ async function exportLongImage() {
     return;
   }
   if (typeof html2canvas === 'undefined') {
-    showToast('长图组件离线，已为您打开打印 / 另存 PDF 窗口');
+    showToast('长图组件暂未就绪，已切换为打印 / 另存 PDF 窗口');
     window.print();
     return;
   }
@@ -2750,27 +2896,91 @@ async function exportLongImage() {
   if (btn) { btn.textContent = '正在生成高清长图，请稍候...'; btn.disabled = true; }
   showToast('正在生成完整事业评估长图...');
 
-  const noPrintEls = container.querySelectorAll('.no-print');
   try {
-    noPrintEls.forEach(el => el.style.display = 'none');
     const isDark = document.documentElement.classList.contains('dark');
-    const canvas = await html2canvas(container, {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: isDark ? '#111518' : '#F6F4EF',
-      windowWidth: Math.max(container.scrollWidth, 760)
-    });
-    noPrintEls.forEach(el => el.style.display = '');
+    const bgHex = isDark ? '#111518' : '#F6F4EF';
 
-    const link = document.createElement('a');
-    link.download = `Vikivi_Manase_事业发展预测与决策辅助_${new Date().toISOString().slice(0, 10)}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-    showToast('高清长图已开始下载');
+    // 精准控制画布总像素与最大边长，彻底规避 iPadOS / iOS WebKit 超大 Canvas 静默失败问题
+    const rectW = Math.max(Math.round(container.offsetWidth), 360);
+    const rectH = Math.max(Math.round(container.scrollHeight), 600);
+    const maxSafeArea = 11500000; // 留足余量，低于 WebKit 1677万像素限制
+    const maxSafeHeight = 7600;
+    let safeScale = 2;
+    if (rectW * safeScale * rectH * safeScale > maxSafeArea) {
+      safeScale = Math.sqrt(maxSafeArea / (rectW * rectH));
+    }
+    if (rectH * safeScale > maxSafeHeight) {
+      safeScale = Math.min(safeScale, maxSafeHeight / rectH);
+    }
+    safeScale = Math.max(1, Math.min(2, Number(safeScale.toFixed(2))));
+
+    const canvas = await html2canvas(container, {
+      scale: safeScale,
+      useCORS: true,
+      allowTaint: false,
+      logging: false,
+      backgroundColor: bgHex,
+      scrollX: 0,
+      scrollY: -window.scrollY,
+      windowWidth: Math.max(document.documentElement.clientWidth, rectW),
+      onclone: (clonedDoc) => {
+        const clonedBox = clonedDoc.getElementById('exportContainer');
+        if (clonedBox) {
+          clonedBox.style.padding = '20px';
+          clonedBox.style.backgroundColor = bgHex;
+          clonedBox.querySelectorAll('.no-print, .no-capture').forEach(el => {
+            el.style.display = 'none';
+          });
+        }
+      }
+    });
+
+    const filename = `Vikivi_Manase_事业发展预测与决策辅助_${new Date().toISOString().slice(0, 10)}.png`;
+    const blob = await new Promise((resolve) => {
+      if (canvas.toBlob) {
+        canvas.toBlob((b) => resolve(b), 'image/png');
+      } else {
+        resolve(null);
+      }
+    });
+
+    if (_lastExportUrl && _lastExportUrl.startsWith('blob:')) {
+      try { URL.revokeObjectURL(_lastExportUrl); } catch (e) {}
+    }
+
+    let imgUrl = '';
+    if (blob) {
+      _lastExportBlob = blob;
+      imgUrl = URL.createObjectURL(blob);
+    } else {
+      _lastExportBlob = null;
+      imgUrl = canvas.toDataURL('image/png');
+    }
+    _lastExportUrl = imgUrl;
+    _lastExportFilename = filename;
+
+    const { isMobile, isSafari } = isAppleTouchOrMobile();
+
+    if (isMobile || isSafari) {
+      // iPadOS / iOS / 手机端 / Safari：直接弹出全屏长图预览弹窗，规避异步 download 被拦截问题
+      openImagePreviewModal(imgUrl, filename, blob);
+      showToast('长图已生成，请保存或长按存入相册');
+    } else {
+      // 桌面 Chrome / Edge / Firefox：将 <a> 挂载至 DOM 触发可靠下载，并保留预览兜底
+      const link = document.createElement('a');
+      link.href = imgUrl;
+      link.download = filename;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => {
+        if (link.parentNode) link.parentNode.removeChild(link);
+      }, 200);
+      showToast('高清长图已开始下载');
+    }
   } catch (err) {
-    console.error(err);
-    noPrintEls.forEach(el => el.style.display = '');
-    showToast('导出受限，已为您切换为打印 / 另存 PDF 模式');
+    console.error('exportLongImage error:', err);
+    showToast('当前浏览器限制自动导出，已为您打开打印 / 另存 PDF 窗口');
     window.print();
   } finally {
     if (btn) { btn.textContent = origText; btn.disabled = false; }
@@ -2784,31 +2994,31 @@ function copyBriefReport() {
   }
   const { cityName, report } = APP_STATE.lastResult;
   const lines = [
-    `【Vikivi Manase · 事业发展预测与决策辅助简报】`,
+    `【VIKIVI MANASE · 事业建议 · 发展预测 · 决策辅助】`,
     `评估日期：${report.generatedDate} · 出生地校准：${cityName}`,
     `当前身份：${report.identityObj.title} · 关注：${report.actionObjs.map(a => a.title).join('、')}`,
     `────────────────`,
-    `一、做事底色与赚钱习惯`,
-    `• 做事风格：${report.module1.careerEssence}`,
-    `• 挣钱路子：${report.module1.earningText}`,
-    `• 优化提醒：${report.module1.twoSided.optimize}`,
+    `一、在事业上你的性格与习惯`,
+    `• 天生做事风格：${report.module1.careerEssence}`,
+    `• 命理中的挣钱优势：${report.module1.earningText}`,
+    `• 命理上的优势和值得注意的地方：${report.module1.twoSided.strength} ${report.module1.twoSided.optimize}`,
     `────────────────`,
-    `二、顺手行业与做事方式`,
-    ...report.module2.industries.map((ind, i) => `• 方向${i + 1}（${ind.title}）：${ind.examples}`),
-    `• 做事方式：${report.module2.workStyle.badge} — ${report.module2.workStyle.platform}`,
+    `二、命理上的推荐行业与事业潜力`,
+    ...report.module2.industries.map((ind, i) => `• 推荐行业方向${i + 1}（${ind.title}）：${ind.examples}`),
+    `• 事业潜力与适配位置：${report.module2.workStyle.badge} — ${report.module2.workStyle.platform}`,
     `────────────────`,
-    `三、近一年回顾与未来一年总基调`,
+    `三、近一年回顾与未来一年发展预测`,
     `• 过去一年：${report.module3.pastRecap}`,
     `• 当下阶段：${report.module3.currentStageLabel} — ${report.module3.currentStageNote}`,
-    `• 未来一年：${report.module3.futureOverview}`,
+    `• 未来一年的发展基调预测：${report.module3.futureOverview}`,
     `────────────────`,
-    `四、防坑与风控提醒`,
+    `四、提前强化和风控提醒`,
     ...report.module5.redLines.map((r, i) => `${i + 1}. ${r}`),
     `────────────────`,
-    `五、未来 4 个月行动节奏`,
+    `五、预测未来4个月内的事业变动`,
     ...report.module6.months.map(m => `• ${m.solarTitle}【${m.label}】：${m.tip}`),
     `────────────────`,
-    `如需获取【全年 12 个月逐月职业与事业详细推算】及一对一深度分析，可联系 Vikivi Manase。`
+    `全年12个月的深度事业分析和决策辅助：可联系我们获取一对一的全年逐月就业与事业推算、事业机会点与风险点决策辅助等深度分析服务。`
   ].join('\n');
 
   const fallbackCopy = () => {
