@@ -23,6 +23,8 @@
               50: '#EEF5F3',
               100: '#D9EAE5',
               200: '#B5D5CC',
+              300: '#7AB5A6',
+              400: '#4F9082',
               500: '#2E6F63',
               600: '#1F564D',
               700: '#17433C',
@@ -84,7 +86,7 @@
 
   <!-- 全局轻提示 Toast -->
   <div id="toast" role="status" aria-live="polite"
-    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-jade-700 dark:bg-jade-500 text-white text-sm shadow-lg opacity-0 pointer-events-none transition-all duration-300 max-w-[92vw] text-center"></div>
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] px-5 py-2.5 rounded-full bg-jade-700 dark:bg-jade-500 text-white text-sm shadow-xl opacity-0 pointer-events-none transition-all duration-300 max-w-[92vw] text-center"></div>
 
   <div class="max-w-3xl mx-auto px-3.5 sm:px-6 py-6 sm:py-10">
 
@@ -512,24 +514,28 @@
     </div>
 
     <footer class="no-print text-center text-xs text-ink-400 dark:text-stone-500 py-5">
-      Vikivi Manase · 事业发展预测与决策辅助 · 纯本地实时演算 · v6.0
+      Vikivi Manase · 事业发展预测与决策辅助 · 四层联立引擎 · v6.1
     </footer>
   </div>
 
 
   <!-- ==================== 长图预览与移动端保存弹窗（兼容 iPadOS / iOS / Android / 微信） ==================== -->
-  <div id="imagePreviewModal" class="no-print hidden fixed inset-0 z-50 bg-ink-900/85 backdrop-blur-sm flex flex-col">
+  <div id="imagePreviewModal" class="no-print hidden fixed inset-0 z-[60] bg-ink-900/85 backdrop-blur-sm flex flex-col">
     <div class="shrink-0 bg-surface dark:bg-surface-dark border-b border-hairline dark:border-hairline-dark px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-sm">
       <div class="min-w-0">
         <div class="text-sm font-bold text-ink-900 dark:text-stone-100">完整报告长图已生成</div>
-        <div id="previewHintText" class="text-xs text-jade-700 dark:text-brass-200 mt-0.5">长按下方图片即可选择「存储到照片」，或点击右侧按钮保存</div>
+        <div id="previewHintText" class="text-xs text-jade-700 dark:text-brass-200 mt-0.5">可直接长按下方大图「存储到照片」，或使用右侧按钮复制 / 分享 / 下载</div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 flex-wrap shrink-0">
+        <button type="button" id="modalCopyImgBtn" onclick="copyGeneratedImage()"
+          class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          复制图片
+        </button>
         <button type="button" id="modalShareBtn" onclick="shareGeneratedImage()"
           class="hidden px-3.5 py-2 rounded-xl bg-jade-600 hover:bg-jade-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
-          存相册 / 分享
+          系统分享
         </button>
-        <a id="modalDownloadLink" href="#" download="Vikivi_Manase_事业评估报告.png"
+        <a id="modalDownloadLink" href="#" download="Vikivi_Manase_Career_Report.jpg"
           class="px-3.5 py-2 rounded-xl bg-brass-500 hover:bg-brass-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center">
           下载图片
         </a>
@@ -541,7 +547,8 @@
     </div>
     <div class="flex-1 overflow-y-auto p-3 sm:p-6 flex justify-center items-start" onclick="if(event.target===this) closeImagePreviewModal()">
       <img id="previewLongImg" alt="Vikivi Manase 事业评估长图"
-        class="max-w-full sm:max-w-2xl w-auto h-auto rounded-2xl shadow-2xl border border-white/20 select-auto" />
+        style="-webkit-touch-callout: default; -webkit-user-select: none; user-select: none;"
+        class="max-w-full sm:max-w-2xl w-auto h-auto rounded-2xl shadow-2xl border border-white/20" />
     </div>
   </div>
 
@@ -1148,6 +1155,32 @@ const FLOW_MONTH_TEMPLATES = {
         '如果前面投递回响平平，这个月很适合停下来微调岗位方向、城市范围或薪资梯度，换个打法再试。',
         '反馈节奏偏慢时不必自我否定，把近几次面试卡壳的问题逐条复盘改写，下一轮转化率会高很多。',
         '适合重新梳理「保底岗位」和「理想岗位」的筛选标准，收拢投递焦点，避免海投消耗信心。'
+      ]
+    }
+  },
+  'mixed_opportunity': {
+    label: '机会与磨合并行',
+    tone: 'brass',
+    tips: {
+      salaried: [
+        '这个月外部机会与推进助力都在，但同时伴随着规则摩擦或隐性消耗；适合把核心业绩稳步推上去，同时重要条款和汇报务必留书面确认。',
+        '属于“外顺内紧”的双面窗口，能拿到实际进展或好资源，但沟通细节和人际边界不能松懈，切忌因一时顺手就口头大包大揽。',
+        '这个月既有推进空间也有额外折腾，建议把精力集中在最出彩的主线任务上，复杂协作提前对齐预期，拿结果同时防内耗。'
+      ],
+      business: [
+        '这个月有明显的签约、合作或回款机会，但同步易出现账期条款、分润或团队配合摩擦；签大单务必把权责和验收标准落到纸面。',
+        '属于“机遇与风控并重”的活跃窗口，前端业务推得动，但后端成本、合规与交付衔接不能大意，赚得到的钱要靠严谨流程留住。',
+        '市场端能看到实际起色，同时内部或合作方易有小反复；建议顺势拿下优质订单，但暂缓没有书面保障的口头让利或垫资。'
+      ],
+      freelance: [
+        '这个月询盘或高价值合作机会变多，但需求变动、沟通成本或精力消耗也同步走高；接单前先锁死定金与改稿边界，就能稳稳落袋。',
+        '属于“有单可拿但不能硬扛”的双面窗口，适合挑出单价高、匹配度好的项目集中发力，同时把边界模糊的消耗单果断挡在门外。',
+        '外部口碑与接单阻力有所松动，但执行过程容易多出小插曲；提前留出缓冲排期并做好书面确认，整体收获依然可观。'
+      ],
+      job_seeking: [
+        '这个月会有不错的面试或跨界邀约冒头，但流程反复、薪资拉锯或信息差也并存；大胆去谈，同时把岗位真实权责与薪酬结构核实清楚。',
+        '属于“机会出现但筛选要细”的窗口，适合主动推进重点面试与内推，收到口头意向先不急着停止其他备选，拿到正式书面录用最稳。',
+        '外部反馈比之前更活跃，但容易夹杂预期落差或临时变数；保持心态平稳、用扎实案例争取主动权，同时守住自身底线。'
       ]
     }
   },
@@ -1897,21 +1930,31 @@ function resolveBalanceElements(dmWx, wxPct, strengthTier, isSummer, isWinter) {
   let bufferUseful = [];
   let avoidElements = [];
 
+  const isOutHeavy = (wxPct[outWx] || 0) >= 32;
+  const isWeaHeavy = (wxPct[weaWx] || 0) >= 32;
+  const isOffHeavy = (wxPct[offWx] || 0) >= 24;
+
   if (needsSummerCool) {
     if (dmWx === '火') {
       if (isStrong || strengthTier === '中和') {
         primaryUseful = ['水', '金'];
         if (wxPct['土'] <= 24) bufferUseful = ['土'];
         avoidElements = ['火', '木'];
+      } else if (isOutHeavy) {
+        // v6.1：夏火逢重土（食伤≥32%泄身）：首取木印疏土生身、水润夏燥，重土必入忌神
+        primaryUseful = ['木', '水'];
+        avoidElements = ['土', ...((wxPct['火'] || 0) >= 24 ? ['火'] : [])];
       } else {
         primaryUseful = ['水', '木'];
         avoidElements = ['火'];
       }
     } else if (isWeak) {
-      const cands = ['水', ...[resWx, dmWx].filter(x => x !== '火' && x !== '水')];
+      const cands = isOutHeavy
+        ? [resWx, '水', dmWx].filter((v, i, a) => v !== '火' && a.indexOf(v) === i)
+        : ['水', ...[resWx, dmWx].filter(x => x !== '火' && x !== '水')];
       primaryUseful = cands.slice(0, 2);
       bufferUseful = cands.slice(2);
-      avoidElements = offWx === '火' ? ['火'] : ['火', offWx];
+      avoidElements = [...new Set(['火', ...(isOutHeavy ? [outWx] : []), ...(isWeaHeavy ? [weaWx] : []), ...(isOffHeavy || !isOutHeavy ? [offWx] : [])])];
     } else if (isStrong) {
       const cands = ['水', ...[weaWx, outWx, offWx].filter(x => x !== '火' && x !== '水')];
       primaryUseful = cands.slice(0, 2);
@@ -1972,12 +2015,16 @@ function resolveBalanceElements(dmWx, wxPct, strengthTier, isSummer, isWinter) {
         avoidElements = [dmWx, resWx];
       }
     } else if (isWeak) {
-      if (wxPct[offWx] >= 22) {
+      if (isOutHeavy) {
+        // 食伤过重泄身：首取印星制食伤生身，重食伤必入忌神
+        primaryUseful = [resWx, dmWx];
+        avoidElements = [outWx, ...(isWeaHeavy ? [weaWx] : []), ...(isOffHeavy ? [offWx] : [])];
+      } else if (isWeaHeavy || wxPct[weaWx] >= 24) {
+        primaryUseful = [dmWx, resWx];
+        avoidElements = [weaWx, ...(isOffHeavy ? [offWx] : [outWx])];
+      } else if (wxPct[offWx] >= 22) {
         primaryUseful = [resWx, dmWx];
         avoidElements = [offWx, weaWx];
-      } else if (wxPct[weaWx] >= 24) {
-        primaryUseful = [dmWx, resWx];
-        avoidElements = [weaWx, outWx];
       } else {
         primaryUseful = [resWx, dmWx];
         avoidElements = [offWx, outWx];
@@ -2444,12 +2491,14 @@ function recalcDecadeBalance(natal, dy) {
   const natalWeak = (natal.strengthTier === '偏弱' || natal.strengthTier === '中和偏弱');
   const dynBal = resolveBalanceElements(dmWx, dyWxPct, decTier, natal.isSummer, natal.isWinter);
 
+  // 当大运造成食伤/财星严重超载（≥32%）时，必须优先采用动态病药喜忌，不可被静态护栏强制回退
+  const dyHasHeavyDrain = (dyWxPct[natal.outWx] >= 32) || (dyWxPct[natal.weaWx] >= 32);
   let decUseful, decBuffer, decAvoid;
-  if (natalStrong && score >= 40 && (decTier === '中和' || decTier === '中和偏弱')) {
+  if (!dyHasHeavyDrain && natalStrong && score >= 40 && (decTier === '中和' || decTier === '中和偏弱')) {
     decUseful = [...natal.primaryUseful];
     decBuffer = [...natal.bufferUseful];
     decAvoid = [...natal.avoidElements];
-  } else if (natalWeak && score < 56 && (decTier === '中和' || decTier === '中和偏强')) {
+  } else if (!dyHasHeavyDrain && natalWeak && score < 56 && (decTier === '中和' || decTier === '中和偏强')) {
     decUseful = [...natal.primaryUseful];
     decBuffer = [...natal.bufferUseful];
     decAvoid = [...natal.avoidElements];
@@ -2474,255 +2523,338 @@ function recalcDecadeBalance(natal, dy) {
   };
 }
 
-// 评估任意时间切片【原局 + 大运 + 流年 (+ 可选流月)】的十神高张力、表里分层与体感/结果双轨分
+// 四层联立评估任意时间切片【原局 + 大运 + 流年 (+ 可选流月)】的十神高张力、表里分层与双轨阻力/助力
 function evaluateSlice(natal, dyInfo, yearGanIdx, yearZhiIdx, monthGanIdx = null, monthZhiIdx = null) {
   const dy = dyInfo.dy;
   const decCtx = recalcDecadeBalance(natal, dy);
   const { dmGanIdx, dmWx, resWx, outWx, weaWx, offWx } = natal;
   const isWeak = (decCtx.decTier === '偏弱' || decCtx.decTier === '中和偏弱');
   const isStrong = (decCtx.decTier === '偏强' || decCtx.decTier === '中和偏强');
+  const isMonthSlice = (monthGanIdx !== null && monthZhiIdx !== null);
 
   // 合并天干池与地支池
+  const natalExposedStems = natal.pillars.filter(p => !p.isDay).map(p => ({ idx: p.ganIdx, wx: p.ganWx, tg: p.tenGod, src: 'natal' }));
   const activeStems = [
-    ...natal.pillars.filter(p => !p.isDay).map(p => ({ idx: p.ganIdx, wx: p.ganWx, tg: p.tenGod, src: 'natal' })),
+    ...natalExposedStems,
     { idx: dy.ganIdx, wx: dy.ganWx, tg: dy.tenGod, src: 'dayun' },
     { idx: yearGanIdx, wx: STEM_WX[yearGanIdx], tg: getTenGod(dmGanIdx, yearGanIdx), src: 'year' }
   ];
+  const baseBranchesPreFocus = isMonthSlice
+    ? [...natal.pillars.map(p => p.zhiIdx), dy.zhiIdx, yearZhiIdx]
+    : [...natal.pillars.map(p => p.zhiIdx), dy.zhiIdx];
+
   const activeBranches = [
     ...natal.pillars.map(p => ({ idx: p.zhiIdx, wx: p.zhiWx, zhi: p.zhi, src: 'natal', label: p.label })),
     { idx: dy.zhiIdx, wx: dy.zhiWx, zhi: dy.zhi, src: 'dayun', label: '大运' },
     { idx: yearZhiIdx, wx: BRANCH_WX[yearZhiIdx], zhi: BRANCHES[yearZhiIdx], src: 'year', label: '流年' }
   ];
 
-  if (monthGanIdx !== null && monthZhiIdx !== null) {
+  if (isMonthSlice) {
     activeStems.push({ idx: monthGanIdx, wx: STEM_WX[monthGanIdx], tg: getTenGod(dmGanIdx, monthGanIdx), src: 'month' });
     activeBranches.push({ idx: monthZhiIdx, wx: BRANCH_WX[monthZhiIdx], zhi: BRANCHES[monthZhiIdx], src: 'month', label: '流月' });
   }
 
-  const yrGanWx = STEM_WX[yearGanIdx];
-  const yrZhiWx = BRANCH_WX[yearZhiIdx];
-  const yrGanTG = getTenGod(dmGanIdx, yearGanIdx);
-  const focusGanIdx = monthGanIdx !== null ? monthGanIdx : yearGanIdx;
-  const focusZhiIdx = monthZhiIdx !== null ? monthZhiIdx : yearZhiIdx;
+  const focusGanIdx = isMonthSlice ? monthGanIdx : yearGanIdx;
+  const focusZhiIdx = isMonthSlice ? monthZhiIdx : yearZhiIdx;
   const focusGanWx = STEM_WX[focusGanIdx];
   const focusZhiWx = BRANCH_WX[focusZhiIdx];
   const focusGanTG = getTenGod(dmGanIdx, focusGanIdx);
+  const fireHotAvoid = (decCtx.needsSummerCool || decCtx.isWinterWarmOrHot || decCtx.decAvoid.includes('火'));
 
-  // 扫描事业高张力结构池
+  // 扫描事业高张力结构池 + 双轨阻力/助力分
   const tensions = new Set();
   let surfaceTension = 0; // 天干表层张力（外在沟通/合作/显性变动）
   let rootTension = 0;    // 地支里层张力（内在心态/资金底盘/精力消耗）
+  let hazardPts = 0;      // 显性阻力与风险分
+  let benefitPts = 0;     // 显性机遇与助力分
   let feelScore = 58;     // 主观身心体感线 (0-100)
   let resultScore = 56;   // 客观世俗结果线 (0-100)
 
   const countStemTG = (names) => activeStems.filter(s => names.includes(s.tg)).length;
   const hasNatalTG = (names) => natal.pillars.some(p => (!p.isDay && names.includes(p.tenGod)) || p.hidden.some(h => names.includes(h.tenGod)));
+  const hasNatalExposedTG = (names) => natalExposedStems.some(s => names.includes(s.tg));
 
-  // 1. 喜用与调候基线作用（分别映射至体感与结果）
-  if (decCtx.decUseful.includes(focusZhiWx)) { feelScore += 9; resultScore += 10; }
-  if (decCtx.decUseful.includes(focusGanWx)) { feelScore += 5; resultScore += 7; }
-  if (decCtx.decBuffer.includes(focusZhiWx)) { feelScore += 4; resultScore += 4; }
-  if (decCtx.decAvoid.includes(focusZhiWx)) { feelScore -= 9; resultScore -= 9; rootTension += 1.2; }
-  if (decCtx.decAvoid.includes(focusGanWx)) { feelScore -= 4; resultScore -= 6; surfaceTension += 1.0; }
+  // 1. 喜用与调候基线作用（同时写入双轨阻力/助力）
+  if (decCtx.decUseful.includes(focusZhiWx)) {
+    feelScore += 9; resultScore += 10;
+    benefitPts += (focusZhiWx === decCtx.decUseful[0] ? 15 : 12);
+  }
+  if (decCtx.decUseful.includes(focusGanWx)) {
+    feelScore += 5; resultScore += 7;
+    benefitPts += (focusGanWx === decCtx.decUseful[0] ? 8 : 6);
+  }
+  if (decCtx.decBuffer.includes(focusZhiWx)) {
+    feelScore += 4; resultScore += 4;
+    benefitPts += 6;
+  }
+  if (decCtx.decAvoid.includes(focusZhiWx)) {
+    feelScore -= 9; resultScore -= 9; rootTension += 1.2; hazardPts += 14;
+  }
+  if (decCtx.decAvoid.includes(focusGanWx)) {
+    feelScore -= 4; resultScore -= 6; surfaceTension += 1.0; hazardPts += 7;
+  }
 
   // 大运本身对流年的宏观托底或压制
   if (natal.primaryUseful.includes(dy.zhiWx)) { feelScore += 5; resultScore += 6; }
   if (natal.avoidElements.includes(dy.zhiWx)) { feelScore -= 5; resultScore -= 5; }
 
-  // 2. 体感 vs 结果「背离机制」核心识别
+  // 2. 四层地支联立：新补齐的三会局 / 三合局（含通关泄重忌神判定）
+  const allZhiIdx = activeBranches.map(b => b.idx);
+  const baseHuiNames = new Set(detectSanHui(baseBranchesPreFocus).map(h => h.name));
+  const baseTriNames = new Set(detectTriads(baseBranchesPreFocus).map(t => t.name));
+  const newSanHui = detectSanHui(allZhiIdx, focusZhiIdx).filter(h => !baseHuiNames.has(h.name));
+  const newTriads = detectTriads(allZhiIdx, focusZhiIdx).filter(t => !baseTriNames.has(t.name));
+
+  newSanHui.forEach(h => {
+    if (decCtx.decAvoid.includes(h.wx) || (h.wx === '火' && fireHotAvoid)) {
+      tensions.add('combo_avoid');
+      hazardPts += 16; rootTension += 1.5; feelScore -= 9; resultScore -= 7;
+    } else if (decCtx.decUseful.includes(h.wx)) {
+      benefitPts += 14; feelScore += 6; resultScore += 9;
+    }
+  });
+
+  newTriads.forEach(t => {
+    if (decCtx.decAvoid.includes(t.wx) || (t.wx === '火' && fireHotAvoid)) {
+      tensions.add('combo_avoid');
+      hazardPts += 12; rootTension += 1.1; feelScore -= 6; resultScore -= 6;
+    } else if (decCtx.decUseful.includes(t.wx)) {
+      benefitPts += 11; feelScore += 5; resultScore += 7;
+    } else {
+      // 通关泄掉过重忌神（如重土逢巳酉丑三合金局通关变现）
+      const prevWx = WX_ORDER[(WX_IDX[t.wx] + 4) % 5];
+      if (decCtx.decAvoid.includes(prevWx)) {
+        benefitPts += 12; resultScore += 8;
+      }
+    }
+  });
+
+  // 3. 体感 vs 结果「背离机制」核心识别
   const focusSupportsDM = (focusZhiWx === dmWx || focusZhiWx === resWx || focusGanWx === resWx);
   const focusDrainsForOutcome = (focusZhiWx === weaWx || focusZhiWx === outWx || focusZhiWx === offWx);
 
   if (isWeak && focusSupportsDM && !decCtx.decAvoid.includes(focusZhiWx)) {
-    // 印比帮身（且非忌神）：主观心态稳、底气足；但若同时压食伤或比劫分财，世俗变现放缓
     feelScore += 12;
     if (focusZhiWx === resWx || focusGanWx === resWx) {
       if (countStemTG(['食神', '伤官']) > 0 || hasNatalTG(['食神'])) resultScore -= 6;
     }
-    if (focusGanTG === '劫财' || focusGanTG === '比肩') {
-      resultScore -= 7;
-    }
+    if (focusGanTG === '劫财' || focusGanTG === '比肩') resultScore -= 7;
   }
   if (isWeak && focusDrainsForOutcome) {
-    // 身弱逢旺财官食伤：外部机会流水在动，但主观消耗大、易疲惫焦虑
     feelScore -= decCtx.decUseful.includes(focusZhiWx) ? 7 : 11;
     resultScore += 9;
     rootTension += 1.0;
   }
   if (isStrong && (focusZhiWx === weaWx || focusZhiWx === outWx)) {
-    // 身强逢食伤财星：体感顺畅且变现效率高
-    feelScore += 6;
-    resultScore += 13;
+    feelScore += 6; resultScore += 13;
   }
   if (isStrong && focusSupportsDM) {
-    // 身强再逢印比：竞争加大、思路易固执，结果偏慢
-    feelScore -= 4;
-    resultScore -= 9;
-    surfaceTension += 0.9;
+    feelScore -= 4; resultScore -= 9; surfaceTension += 0.9;
   }
 
-  // 3. 经典事业高张力十神结构扫描（仅当目标流年/流月切实引动时触发，保证月度/年度区分度）
+  // 4. 经典事业高张力十神结构 + 天干五合解围扫描
   const focusZhiMainTG = getTenGod(dmGanIdx, STEMS.indexOf(HIDDEN_STEMS[BRANCHES[focusZhiIdx]][0]));
+  const dyIsShangGuan = (dy.tenGod === '伤官' && hasNatalExposedTG(['正官']) && !hasNatalExposedTG(['正印', '偏印']));
+  const yrIsJieCai = (getTenGod(dmGanIdx, yearGanIdx) === '劫财' && hasNatalExposedTG(['正财', '偏财']));
+
+  // (0) 天干五合解围（如甲己合解伤官见官、壬合丁锁流年劫财）
+  const stemHeDy = getStemHeDetail(focusGanIdx, dy.ganIdx);
+  if (stemHeDy) {
+    if (dyIsShangGuan || decCtx.decAvoid.includes(dy.ganWx)) {
+      tensions.add('stem_he_relief');
+      benefitPts += 9; resultScore += 7; feelScore += 3;
+    } else if (decCtx.decUseful.includes(dy.ganWx) && !decCtx.decUseful.includes(stemHeDy.wx)) {
+      tensions.add('he_ban_yong_shen');
+      surfaceTension += 1.0; hazardPts += 7; resultScore -= 6;
+    }
+  }
+  if (isMonthSlice) {
+    const stemHeYr = getStemHeDetail(focusGanIdx, yearGanIdx);
+    if (stemHeYr && (yrIsJieCai || decCtx.decAvoid.includes(STEM_WX[yearGanIdx]))) {
+      tensions.add('stem_he_relief');
+      benefitPts += 8; resultScore += 6;
+    }
+  }
+
   // (a) 枭神夺食
   if ((focusGanTG === '偏印' || focusZhiMainTG === '偏印') && (countStemTG(['食神']) > 0 || hasNatalTG(['食神'])) && countStemTG(['偏财']) === 0) {
     tensions.add('xiao_duo_shi');
-    feelScore -= 10;
-    resultScore -= 8;
-    surfaceTension += 1.4;
-    rootTension += 1.2;
+    feelScore -= 10; resultScore -= 8; surfaceTension += 1.4; rootTension += 1.2; hazardPts += 9;
   }
   // (b) 劫财夺财 / 争合财星
   if ((focusGanTG === '劫财' || focusZhiMainTG === '劫财' || (focusGanTG === '比肩' && countStemTG(['比肩', '劫财']) >= 2)) &&
       (countStemTG(['正财', '偏财']) > 0 || hasNatalTG(['正财', '偏财']))) {
     tensions.add('jie_duo_cai');
-    resultScore -= 11;
-    surfaceTension += 1.5;
+    resultScore -= 11; surfaceTension += 1.5; hazardPts += 10;
   }
-  // (c) 伤官见官
+  // (c) 伤官见官（包含流年/流月叠加大运伤官见官，如双己克癸）
   if (((focusGanTG === '伤官' || focusZhiMainTG === '伤官') && (countStemTG(['正官']) > 0 || hasNatalTG(['正官']))) ||
-      ((focusGanTG === '正官' || focusZhiMainTG === '正官') && (countStemTG(['伤官']) > 0 || hasNatalTG(['伤官'])))) {
+      ((focusGanTG === '正官' || focusZhiMainTG === '正官') && (countStemTG(['伤官']) > 0 || hasNatalTG(['伤官']))) ||
+      (dyIsShangGuan && !tensions.has('stem_he_relief') && focusGanTG === '伤官')) {
     if (countStemTG(['正印', '偏印']) === 0) {
       tensions.add('shang_jian_guan');
-      feelScore -= 7;
-      resultScore -= 8;
-      surfaceTension += 1.8;
+      const dupDy = (focusGanIdx === dy.ganIdx && dyIsShangGuan);
+      feelScore -= dupDy ? 9 : 7;
+      resultScore -= dupDy ? 10 : 8;
+      surfaceTension += dupDy ? 2.1 : 1.8;
+      hazardPts += dupDy ? 13 : 9;
     }
   }
   // (d) 财坏印
   if ((focusGanTG === '正财' || focusGanTG === '偏财' || focusZhiWx === weaWx) && isWeak &&
       (hasNatalTG(['正印', '偏印']) || dy.ganWx === resWx || dy.zhiWx === resWx)) {
     tensions.add('cai_huai_yin');
-    feelScore -= 9;
-    resultScore -= 6;
-    rootTension += 1.4;
+    feelScore -= 9; resultScore -= 6; rootTension += 1.4; hazardPts += 8;
   }
 
   // (e) 财库开合（财星墓库逢冲或逢刑）
   const wealthTreasury = getTreasuryBranch(weaWx);
-  const allZhiIdx = activeBranches.map(b => b.idx);
   if (allZhiIdx.includes(wealthTreasury) && (isChong(focusZhiIdx, wealthTreasury) || isXing(focusZhiIdx, wealthTreasury))) {
     tensions.add('cai_ku_open');
     rootTension += 1.3;
     if (isStrong) {
-      resultScore += 8; // 身强开库多偏资金回笼或大单落袋
+      resultScore += 8; benefitPts += 8;
     } else {
-      resultScore -= 6; // 身弱冲库易见大额周转支出或留存压力
-      feelScore -= 6;
+      resultScore -= 6; feelScore -= 6; hazardPts += 9;
     }
   }
 
-  // 4. 地支冲、刑、穿、三刑、天克地冲、二冲一
+  // 5. 地支冲、二冲一、刑、穿、三刑加倍、伏吟大运、天克地冲
   let chongCount = 0;
   natal.pillars.forEach(p => {
     if (isStemChong(focusGanIdx, p.ganIdx) && isChong(focusZhiIdx, p.zhiIdx)) {
       tensions.add('tian_ke_di_chong');
-      surfaceTension += 1.8;
-      rootTension += 2.0;
-      feelScore -= 11;
-      resultScore -= 7;
+      surfaceTension += 1.8; rootTension += 2.0; feelScore -= 11; resultScore -= 7; hazardPts += 18;
     } else if (isChong(focusZhiIdx, p.zhiIdx)) {
       chongCount++;
-      rootTension += 1.2;
-      feelScore -= 6;
+      const dupAttacker = natal.pillars.some(op => op.label !== p.label && op.zhiIdx === focusZhiIdx);
+      rootTension += dupAttacker ? 1.6 : 1.2;
+      feelScore -= dupAttacker ? 8 : 6;
+      hazardPts += dupAttacker ? 15 : 11;
+      if (dupAttacker) tensions.add('er_chong_yi');
       if (p.label === '月柱' || p.isDay) tensions.add('core_pillar_clash');
     } else if (isXing(focusZhiIdx, p.zhiIdx)) {
-      rootTension += 0.9;
-      feelScore -= 5;
+      rootTension += 0.9; feelScore -= 5; hazardPts += 6;
       tensions.add('branch_xing');
     } else if (isChuanHai(focusZhiIdx, p.zhiIdx)) {
-      rootTension += 1.0;
-      feelScore -= 6;
+      rootTension += 1.0; feelScore -= 6; hazardPts += 7;
       tensions.add('branch_chuan');
+    } else if (getLiuHeDetail(focusZhiIdx, p.zhiIdx) && p.isDay && decCtx.decUseful.includes(focusZhiWx)) {
+      benefitPts += 6; feelScore += 4;
     }
   });
 
-  if (isChong(focusZhiIdx, dy.zhiIdx)) {
-    rootTension += 1.2;
-    feelScore -= 6;
+  if (isStemChong(focusGanIdx, dy.ganIdx) && isChong(focusZhiIdx, dy.zhiIdx)) {
+    tensions.add('tian_ke_di_chong');
+    rootTension += 1.6; feelScore -= 9; hazardPts += 14;
+  } else if (isChong(focusZhiIdx, dy.zhiIdx)) {
+    rootTension += 1.2; feelScore -= 6; hazardPts += 10;
     if (chongCount > 0) tensions.add('er_chong_yi');
-  }
-  if (isChuanHai(focusZhiIdx, dy.zhiIdx)) {
-    rootTension += 1.0;
-    feelScore -= 5;
+  } else if (focusZhiIdx === dy.zhiIdx) {
+    // 流年/流月伏吟大运（如癸丑伏吟己丑大运）
+    const heavyFuyin = decCtx.decAvoid.includes(focusZhiWx) || (focusGanIdx === dy.ganIdx);
+    tensions.add('fuyin_dy');
+    rootTension += heavyFuyin ? 1.2 : 0.7;
+    feelScore -= heavyFuyin ? 6 : 3;
+    hazardPts += heavyFuyin ? 11 : 6;
+  } else if (isChuanHai(focusZhiIdx, dy.zhiIdx)) {
+    rootTension += 1.0; feelScore -= 5; hazardPts += 8;
     tensions.add('branch_chuan');
   }
 
-  const branchSet = new Set(allZhiIdx);
-  if (([1, 7, 10].every(b => branchSet.has(b))) || ([2, 5, 8].every(b => branchSet.has(b)))) {
-    tensions.add('san_xing');
-    rootTension += 1.6;
-    feelScore -= 8;
-    resultScore -= 5;
+  // 流月与流年本身直接冲/伏吟
+  if (isMonthSlice) {
+    if (isChong(focusZhiIdx, yearZhiIdx)) {
+      rootTension += 1.1; feelScore -= 5; hazardPts += 12;
+      tensions.add('year_month_clash');
+    } else if (focusZhiIdx === yearZhiIdx && (decCtx.decAvoid.includes(focusZhiWx) || fireHotAvoid)) {
+      rootTension += 1.1; feelScore -= 6; hazardPts += 12;
+      tensions.add('year_month_fuyin');
+    }
   }
 
-  // 5. 合绊用神 / 六合增燥湿 / 空亡填实
-  const stemHeDy = getStemHeDetail(focusGanIdx, dy.ganIdx);
-  if (stemHeDy && decCtx.decUseful.includes(dy.ganWx) && !decCtx.decUseful.includes(stemHeDy.wx)) {
-    tensions.add('he_ban_yong_shen');
-    surfaceTension += 1.0;
-    resultScore -= 6;
-  }
+  const branchSet = new Set(allZhiIdx);
+  [[1, 7, 10], [2, 5, 8]].forEach(tri => {
+    if (tri.every(b => branchSet.has(b))) {
+      const preAllIn = tri.every(b => baseBranchesPreFocus.includes(b));
+      const touchedByFocus = tri.includes(focusZhiIdx) || tri.some(b => isChong(focusZhiIdx, b));
+      if (touchedByFocus) {
+        tensions.add(preAllIn ? 'san_xing_amplify' : 'san_xing');
+        tensions.add('san_xing');
+        rootTension += preAllIn ? 1.8 : 1.5;
+        feelScore -= preAllIn ? 9 : 8;
+        resultScore -= 5;
+        hazardPts += preAllIn ? 16 : 13;
+      }
+    }
+  });
+
+  // 6. 六合缓刑/增燥 + 空亡填实
   const branchHeDy = getLiuHeDetail(focusZhiIdx, dy.zhiIdx);
-  if (branchHeDy && branchHeDy.climate === 'tense') {
-    tensions.add('he_ban_yong_shen');
-    rootTension += 0.8;
+  if (branchHeDy) {
+    if (branchHeDy.climate === 'tense') {
+      tensions.add('he_ban_yong_shen');
+      rootTension += 0.8; hazardPts += 6;
+    } else if (branchHeDy.name === '子丑合湿土' && branchSet.has(1) && branchSet.has(7) && branchSet.has(10)) {
+      benefitPts += 6; resultScore += 4;
+    } else if (branchHeDy.climate === 'dry' && fireHotAvoid) {
+      rootTension += 0.8; hazardPts += 8; feelScore -= 4;
+    }
   }
   if (natal.xunKongIdx.includes(focusZhiIdx)) {
     tensions.add('kong_wang_fill');
-    resultScore += 3;
-    feelScore -= 2;
+    resultScore += 3; feelScore -= 2;
   }
 
-  // 6. 燥湿土事业显化（湿土晦火拖慢推进 / 燥土阻水流通滞涩）
+  // 7. 燥湿土事业显化
   const isWetEarthDy = (dy.zhi === '丑' || dy.zhi === '辰');
   const isDryEarthDy = (dy.zhi === '未' || dy.zhi === '戌');
   if (isWetEarthDy && !isChong(focusZhiIdx, dy.zhiIdx) && (focusGanWx === '火' || focusZhiWx === '火')) {
     tensions.add('wet_earth_slow');
-    resultScore -= 6;
-    feelScore -= 3;
+    resultScore -= 6; feelScore -= 3;
   }
   if (isDryEarthDy && !isChong(focusZhiIdx, dy.zhiIdx) && (focusGanWx === '水' || focusZhiWx === '水')) {
     tensions.add('dry_earth_block');
-    resultScore -= 5;
-    surfaceTension += 0.7;
+    resultScore -= 5; surfaceTension += 0.7;
   }
 
-  // 7. 孤弱关键星复核补丁
+  // 8. 孤弱关键星复核补丁（自动跳过本运忌神）
   const triadsNow = [...detectSanHui(allZhiIdx), ...detectTriads(allZhiIdx)];
   natal.solitaryKeyStars.forEach(sk => {
+    if (decCtx.decAvoid.includes(sk.wx) && sk.role !== 'sole_climate') return;
     const attackedBySlice = (focusGanWx === sk.attackerWx && focusZhiWx === sk.attackerWx) ||
       triadsNow.some(t => t.wx === sk.attackerWx) ||
       (dy.zhiWx === sk.attackerWx && focusZhiWx === sk.attackerWx);
     if (attackedBySlice) {
       tensions.add('solitary_star_hit');
-      feelScore -= 7;
-      resultScore -= 8;
-      rootTension += 1.2;
+      feelScore -= 7; resultScore -= 8; rootTension += 1.2; hazardPts += 9;
     }
   });
 
-  // 8. 交脱大运换轨期加权
+  // 9. 交脱大运换轨期加权
   if (dyInfo.isTransitionWindow) {
     tensions.add('dayun_transition');
-    feelScore -= 6;
-    surfaceTension += 0.6;
-    rootTension += 0.8;
+    feelScore -= 6; surfaceTension += 0.6; rootTension += 0.8; hazardPts += 6;
   }
 
   feelScore = Math.max(24, Math.min(92, Math.round(feelScore)));
   resultScore = Math.max(24, Math.min(92, Math.round(resultScore)));
+  const isDoubleEdged = (hazardPts >= 26 && benefitPts >= 12);
 
   return {
     decCtx,
     feelScore,
     resultScore,
+    hazardPts: Math.round(hazardPts),
+    benefitPts: Math.round(benefitPts),
+    isDoubleEdged,
     surfaceTension,
     rootTension,
     tensions: Array.from(tensions)
   };
 }
 
-// 精确排布当月及未来 3 个节气月（共 4 个月），严格遵循立春换年、五虎遁与月度差异化分层
+// 精确排布当月及未来 3 个节气月（共 4 个月），严格遵循立春换年、五虎遁、四层联立双轨模型与月度差异化分层
 function computeNext4FlowMonths(natal, nowDate) {
   const nowY = nowDate.getFullYear();
   const nowM = nowDate.getMonth() + 1;
@@ -2760,9 +2892,9 @@ function computeNext4FlowMonths(natal, nowDate) {
     const dyInfo = getActiveDayunAtMs(natal, midMs);
     const evalRes = evaluateSlice(natal, dyInfo, yrGanIdx, yrZhiIdx, mGanIdx, mZhiIdx);
 
-    // 额外提取“当月干支自身”的显性作用，避免宏观大运基线掩盖各月之间的真实起伏
     const mGanWx = STEM_WX[mGanIdx];
     const mZhiWx = BRANCH_WX[mZhiIdx];
+    const mGZ = STEMS[mGanIdx] + BRANCHES[mZhiIdx];
     const mGanTG = getTenGod(natal.dmGanIdx, mGanIdx);
     const mHitsUseful = evalRes.decCtx.decUseful.includes(mZhiWx) || evalRes.decCtx.decUseful.includes(mGanWx);
     const mHitsAvoid = evalRes.decCtx.decAvoid.includes(mZhiWx) || evalRes.decCtx.decAvoid.includes(mGanWx);
@@ -2774,15 +2906,17 @@ function computeNext4FlowMonths(natal, nowDate) {
 
     const sP = startJie.parts;
     const endMinus1 = msToParts(endJie.ms - 86400000);
+    const endPrefix = endMinus1.y > sP.y ? '次年' : '';
     const monthHeading = k === 0 ? '本月' : `${midParts.y}年${midParts.m}月`;
-    const dateRange = `${sP.m}月${sP.d}日 – ${endMinus1.m}月${endMinus1.d}日`;
-    const solarTitle = `${monthHeading}（${sP.m}月${sP.d}日–${endMinus1.m}月${endMinus1.d}日）`;
+    const dateRange = `${sP.m}月${sP.d}日 – ${endPrefix}${endMinus1.m}月${endMinus1.d}日`;
+    const solarTitle = `${monthHeading}（${sP.m}月${sP.d}日–${endPrefix}${endMinus1.m}月${endMinus1.d}日）`;
 
     rawMonths.push({
       index: k,
       monthHeading,
       dateRange,
       solarTitle,
+      mGZ,
       mGanIdx,
       mZhiIdx,
       mGanWx,
@@ -2796,6 +2930,9 @@ function computeNext4FlowMonths(natal, nowDate) {
       evalRes,
       feelScore: evalRes.feelScore,
       resultScore: evalRes.resultScore,
+      hazardPts: evalRes.hazardPts,
+      benefitPts: evalRes.benefitPts,
+      isDoubleEdged: evalRes.isDoubleEdged,
       totalScore: evalRes.feelScore + evalRes.resultScore,
       surfaceTension: evalRes.surfaceTension,
       rootTension: evalRes.rootTension,
@@ -2805,7 +2942,6 @@ function computeNext4FlowMonths(natal, nowDate) {
 
   if (rawMonths.length === 0) return [];
 
-  // 计算 4 个月窗口内的相对均值，既尊重宏观大运底色，又能准确拉开月度起伏层次
   const avgFeel = rawMonths.reduce((s, m) => s + m.feelScore, 0) / rawMonths.length;
   const avgResult = rawMonths.reduce((s, m) => s + m.resultScore, 0) / rawMonths.length;
 
@@ -2813,12 +2949,15 @@ function computeNext4FlowMonths(natal, nowDate) {
     m.relFeel = m.feelScore - avgFeel;
     m.relResult = m.resultScore - avgResult;
     const ts = m.tensions;
+    const netRisk = 45 + m.hazardPts - m.benefitPts;
 
-    // 综合绝对高危结构 + 当月自身特征 + 相对强弱，确定首选与备选节奏代码
     const candidates = [];
 
-    if (ts.includes('tian_ke_di_chong') || ts.includes('er_chong_yi') || ts.includes('san_xing') || (m.mDirectClash && m.feelScore < 50)) {
-      candidates.push({ code: 'stay_calm_observe', weight: 95 + m.rootTension * 4 });
+    if (ts.includes('tian_ke_di_chong') || ts.includes('er_chong_yi') || ts.includes('san_xing_amplify') || ts.includes('combo_avoid') || netRisk >= 84 || (m.mDirectClash && m.feelScore < 48)) {
+      candidates.push({ code: 'stay_calm_observe', weight: 96 + m.rootTension * 4 });
+    }
+    if (m.isDoubleEdged && netRisk < 86) {
+      candidates.push({ code: 'mixed_opportunity', weight: 90 + m.benefitPts * 0.4 });
     }
     if (m.mDirectSurface || m.surfaceTension >= 1.8 || (m.mGanTG === '伤官' || m.mGanTG === '七杀')) {
       candidates.push({ code: 'caution_communication', weight: 78 + m.surfaceTension * 8 });
@@ -2826,8 +2965,8 @@ function computeNext4FlowMonths(natal, nowDate) {
     if (m.mDirectDrain || (m.mHitsAvoid && m.rootTension >= 1.6) || (m.feelScore < 48 && m.relFeel < -1.5)) {
       candidates.push({ code: 'watch_cash_and_energy', weight: 76 + m.rootTension * 7 + Math.max(0, 52 - m.feelScore) * 0.6 });
     }
-    if ((m.resultScore >= 62 && m.feelScore >= 54) || (m.mHitsUseful && m.relResult >= 2.5 && !m.mDirectClash)) {
-      candidates.push({ code: 'push_forward', weight: 74 + m.resultScore * 0.4 + Math.max(0, m.relResult) * 2 });
+    if ((m.resultScore >= 62 && m.feelScore >= 54 && m.hazardPts <= 22) || (m.mHitsUseful && m.relResult >= 2.5 && !m.mDirectClash && m.hazardPts <= 20)) {
+      candidates.push({ code: 'push_forward', weight: 82 + m.resultScore * 0.4 + Math.max(0, m.relResult) * 2 });
     }
     if (ts.includes('wet_earth_slow') || ts.includes('dry_earth_block') || (m.relResult <= -2 && m.feelScore >= 46) || m.mGanTG === '正印' || m.mGanTG === '偏印') {
       candidates.push({ code: 'review_and_adjust', weight: 70 + Math.max(0, 56 - m.resultScore) * 0.7 });
@@ -2836,7 +2975,6 @@ function computeNext4FlowMonths(natal, nowDate) {
       candidates.push({ code: 'steady_accumulate', weight: 68 + m.feelScore * 0.35 + Math.max(0, m.relFeel) * 1.8 });
     }
 
-    // 保底候选池（按当月表里倾向排序）
     const fallbackOrder = m.surfaceTension > m.rootTension
       ? ['caution_communication', 'review_and_adjust', 'steady_accumulate', 'watch_cash_and_energy']
       : (m.resultScore >= m.feelScore
@@ -2855,13 +2993,12 @@ function computeNext4FlowMonths(natal, nowDate) {
     m.primaryWeight = candidates[0].weight;
   });
 
-  // 差异化校准：同一 4 个月窗口内，同一种节奏标签最多出现 2 次，较弱的重复月自动下探至最贴合的次优节奏
+  // 差异化校准：同一 4 个月窗口内，同一种节奏标签最多出现 2 次
   const countByCode = {};
   rawMonths.forEach(m => { countByCode[m.code] = (countByCode[m.code] || 0) + 1; });
 
   Object.keys(countByCode).forEach(dupCode => {
     if (countByCode[dupCode] > 2) {
-      // 保留该标签得分最典型的 1–2 个月，其余切换至最匹配的次优候选
       const group = rawMonths.filter(m => m.code === dupCode).sort((a, b) => b.primaryWeight - a.primaryWeight);
       const keepLimit = countByCode[dupCode] === 4 ? 1 : 2;
       for (let i = keepLimit; i < group.length; i++) {
@@ -2876,7 +3013,6 @@ function computeNext4FlowMonths(natal, nowDate) {
     }
   });
 
-  // 为每个月分配唯一文案变体索引（确保即使有 2 个月标签相同，正文内容也完全不同）
   const variantCursor = {};
   return rawMonths.map(m => {
     const vIdx = variantCursor[m.code] || 0;
@@ -2886,10 +3022,14 @@ function computeNext4FlowMonths(natal, nowDate) {
       monthHeading: m.monthHeading,
       dateRange: m.dateRange,
       solarTitle: m.solarTitle,
+      mGZ: m.mGZ,
       code: m.code,
       variantIdx: vIdx,
       feelScore: m.feelScore,
-      resultScore: m.resultScore
+      resultScore: m.resultScore,
+      hazardPts: m.hazardPts,
+      benefitPts: m.benefitPts,
+      isDoubleEdged: m.isDoubleEdged
     };
   });
 }
@@ -3115,7 +3255,7 @@ function buildCareerReportData(natal, identity, actions) {
 
   // 6. 先算未来 4 个月流月节奏，供模块 04 交叉校验是否存在正向/平稳窗口
   const rawNext4 = computeNext4FlowMonths(natal, now);
-  const hasSmoothWindow = rawNext4.some(m => m.code === 'push_forward' || m.code === 'steady_accumulate');
+  const hasSmoothWindow = rawNext4.some(m => m.code === 'push_forward' || m.code === 'steady_accumulate' || m.code === 'mixed_opportunity');
   const next4Months = rawNext4.map(m => {
     const tpl = FLOW_MONTH_TEMPLATES[m.code];
     const tipPool = tpl.tips[identity] || tpl.tips.salaried;
@@ -3455,7 +3595,7 @@ function runCareerAssessment() {
     const natal = computeNatalEngine(tstInfo.bjtParts, tstInfo.bjtMs, tstInfo.tstParts, ziRule, APP_STATE.gender, unknownTime);
     const report = buildCareerReportData(natal, APP_STATE.identity, APP_STATE.actions);
 
-    APP_STATE.lastResult = { cityName, lng, tz, applyDst, unknownTime, tstInfo, natal, report };
+    APP_STATE.lastResult = { cityName, lng, tz, applyDst, inDstPeriod: Boolean(dstHit), unknownTime, tstInfo, natal, report };
 
     document.getElementById('exportContainer').classList.remove('hidden');
     document.getElementById('topActionBar').classList.remove('hidden');
@@ -3474,7 +3614,7 @@ function runCareerAssessment() {
 }
 
 function renderReportView(res) {
-  const { cityName, applyDst, unknownTime, tstInfo, natal, report } = res;
+  const { cityName, applyDst, inDstPeriod, unknownTime, tstInfo, natal, report } = res;
 
   // 顶部铭牌（含匿名随机编号）
   document.getElementById('reportCodeBadge').textContent = `编号：${report.reportCode}`;
@@ -3509,14 +3649,14 @@ function renderReportView(res) {
       <div><span class="text-stone-400">原局旺衰喜忌：</span><strong>${natal.strengthTier}(${natal.supportScore.toFixed(1)})</strong> · 喜 ${natal.primaryUseful.join('')} ${natal.bufferUseful.length ? '(辅' + natal.bufferUseful.join('') + ')' : ''} · 忌 ${natal.avoidElements.join('')}</div>
       <div><span class="text-stone-400">当前大运(${dbg.curDy.pillar})：</span><strong>${dbg.curDecCtx.decTier}(${dbg.curDecCtx.decSupportScore})</strong> · 喜 ${dbg.curDecCtx.decUseful.join('')} ${dbg.curDecCtx.decBuffer.length ? '(辅' + dbg.curDecCtx.decBuffer.join('') + ')' : ''} · 忌 ${dbg.curDecCtx.decAvoid.join('')} ｜ 大运合会：${dyFormTxt}</div>
       <div><span class="text-stone-400">调候与推荐：</span>${climateFlagTxt} ｜ 模块02行业：<strong>${dbg.usefulPick.join('、')}</strong></div>
-      <div class="sm:col-span-2"><span class="text-stone-400">双轨与流月：</span>过去(${dbg.pastFeel}/${dbg.pastResult} ${dbg.pastQuad}) · 当下(${dbg.curFeel}/${dbg.curResult} ${dbg.curQuad}) · 未来(${dbg.futureFeel}/${dbg.futureResult} ${dbg.futureQuad}) ｜ 近4月：${dbg.rawNext4.map(m => `${m.monthHeading}:${m.code}`).join(' / ')}</div>
+      <div class="sm:col-span-2"><span class="text-stone-400">双轨与流月：</span>过去(${dbg.pastFeel}/${dbg.pastResult} ${dbg.pastQuad}) · 当下(${dbg.curFeel}/${dbg.curResult} ${dbg.curQuad}) · 未来(${dbg.futureFeel}/${dbg.futureResult} ${dbg.futureQuad}) ｜ 近4月：${dbg.rawNext4.map(m => `${m.monthHeading}(${m.mGZ}·阻${m.hazardPts}/助${m.benefitPts}${m.isDoubleEdged ? '·双刃剑' : ''}):${m.code}`).join(' / ')}</div>
     </div>
   `;
 
   const fmtOff = (n) => (n >= 0 ? `+${n.toFixed(1)}` : n.toFixed(1));
   const timeCalibrationStr = unknownTime
     ? `基础三柱校准（${cityName}）· 报告侧重做事底色、顺手行业与中长期节奏`
-    : `已按 ${cityName} 换算真太阳时 ${fmtParts(tstInfo.tstParts)}（校正 ${fmtOff(tstInfo.totalOffsetMin)} 分${applyDst ? '，已扣历史夏令时' : ''}）`;
+    : `已按 ${cityName} 换算真太阳时 ${fmtParts(tstInfo.tstParts)}（校正 ${fmtOff(tstInfo.totalOffsetMin)} 分${applyDst ? '，已扣历史夏令时' : (inDstPeriod ? '，夏令时期间·按标准时核验' : '')}）`;
   document.getElementById('reportSubMeta').textContent = timeCalibrationStr;
 
   const ctxTags = [
@@ -3596,8 +3736,41 @@ function renderReportView(res) {
   // 模块三（近一年回顾 + 双轨对照 + 重点突出未来一年的发展基调预测）
   const m3 = report.module3;
   document.getElementById('currentStagePill').textContent = `当下处于：${m3.currentStageLabel}`;
-  const feelLabel = m3.futureFeel >= 60 ? '相对舒展' : (m3.futureFeel >= 50 ? '有张有弛' : '偏紧易耗');
-  const resultLabel = m3.futureResult >= 60 ? '推进较顺' : (m3.futureResult >= 50 ? '稳步磨合' : '节奏偏缓');
+  const toFiveTier = (val, kind) => {
+    const names = kind === 'feel'
+      ? ['偏紧', '承压', '磨合', '舒展', '从容']
+      : ['偏缓', '蓄力', '磨合', '较顺', '畅旺'];
+    const level = val >= 68 ? 5 : (val >= 60 ? 4 : (val >= 50 ? 3 : (val >= 42 ? 2 : 1)));
+    const fullNames = kind === 'feel'
+      ? ['一级 · 偏紧易耗', '二级 · 略显承压', '三级 · 有张有弛', '四级 · 相对舒展', '五级 · 从容充沛']
+      : ['一级 · 节奏偏缓', '二级 · 蓄力待发', '三级 · 稳步磨合', '四级 · 推进较顺', '五级 · 顺势畅旺'];
+    return { level, label: fullNames[level - 1], segNames: names };
+  };
+  const renderFiveSegBar = (tierObj) => {
+    const colors = ['#E11D48', '#EA580C', '#D97706', '#65A30D', '#10B981'];
+    const txtCls = ['text-rose-700 dark:text-rose-300', 'text-orange-700 dark:text-orange-300', 'text-amber-700 dark:text-amber-300', 'text-lime-700 dark:text-lime-300', 'text-emerald-700 dark:text-emerald-300'];
+    return `
+      <div class="grid grid-cols-5 gap-1.5">
+        ${tierObj.segNames.map((nm, idx) => {
+          const n = idx + 1;
+          const active = n <= tierObj.level;
+          const isCur = n === tierObj.level;
+          const barStyle = active
+            ? `background-color:${colors[idx]};`
+            : 'background-color:rgba(120,113,108,0.18);';
+          const lblCls = isCur ? `${txtCls[idx]} font-bold` : (active ? 'text-ink-500 dark:text-stone-300' : 'text-ink-400/60 dark:text-stone-500');
+          return `
+            <div class="flex flex-col items-center">
+              <div class="w-full h-2.5 rounded-md" style="${barStyle}"></div>
+              <span class="text-[10px] mt-1 leading-none ${lblCls}">${nm}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  };
+  const feelTier = toFiveTier(m3.futureFeel, 'feel');
+  const resultTier = toFiveTier(m3.futureResult, 'result');
 
   document.getElementById('module3Body').innerHTML = `
     <div class="p-5 rounded-2xl bg-sand/75 dark:bg-stone-800/55 border border-hairline/90 dark:border-hairline-dark">
@@ -3608,27 +3781,26 @@ function renderReportView(res) {
       </p>
     </div>
 
-    <!-- 体感 vs 现实结果双轨可视化对照 -->
+    <!-- 体感 vs 现实结果双轨五阶彩色可视化对照 -->
     <div class="p-5 rounded-2xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark">
-      <h4 class="text-base sm:text-[17px] font-bold text-jade-700 dark:text-jade-200 mb-3.5">未来一年「心理感受 vs 现实推进」双轨对照</h4>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <h4 class="text-base sm:text-[17px] font-bold text-jade-700 dark:text-jade-200">未来一年「心理感受 vs 现实推进」双轨对照</h4>
+        <span class="text-[11px] text-ink-400 dark:text-stone-400">五阶节律定级 · 仅作趋势参考</span>
+      </div>
       <div class="space-y-4 mb-4">
         <div>
           <div class="flex items-center justify-between gap-2 text-sm mb-2 leading-snug">
             <span class="text-ink-700 dark:text-stone-300 font-medium">心理松紧与回血感</span>
-            <span class="text-jade-700 dark:text-jade-200 font-semibold whitespace-nowrap shrink-0">${feelLabel} ${m3.futureFeel}/100</span>
+            <span class="text-jade-700 dark:text-jade-200 font-semibold whitespace-nowrap shrink-0">${feelTier.label}</span>
           </div>
-          <div class="h-3 rounded-full bg-stone-200/80 dark:bg-stone-700 overflow-hidden">
-            <div class="h-full rounded-full bg-jade-600 transition-all duration-500" style="width:${m3.futureFeel}%;"></div>
-          </div>
+          ${renderFiveSegBar(feelTier)}
         </div>
         <div>
           <div class="flex items-center justify-between gap-2 text-sm mb-2 leading-snug">
             <span class="text-ink-700 dark:text-stone-300 font-medium">现实推进与回报感</span>
-            <span class="text-brass-600 dark:text-brass-200 font-semibold whitespace-nowrap shrink-0">${resultLabel} ${m3.futureResult}/100</span>
+            <span class="text-brass-600 dark:text-brass-200 font-semibold whitespace-nowrap shrink-0">${resultTier.label}</span>
           </div>
-          <div class="h-3 rounded-full bg-stone-200/80 dark:bg-stone-700 overflow-hidden">
-            <div class="h-full rounded-full bg-brass-500 transition-all duration-500" style="width:${m3.futureResult}%;"></div>
-          </div>
+          ${renderFiveSegBar(resultTier)}
         </div>
       </div>
       <p class="text-[15px] sm:text-base text-ink-700 dark:text-stone-200 leading-7">${m3.divergenceExplain}</p>
@@ -3678,6 +3850,7 @@ function renderReportView(res) {
   const toneClsMap = {
     emerald: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/55 dark:text-emerald-200',
     jade: 'bg-jade-100 text-jade-800 dark:bg-jade-900/60 dark:text-jade-200',
+    brass: 'bg-brass-100 text-brass-600 dark:bg-brass-600/30 dark:text-brass-200',
     amber: 'bg-amber-100 text-amber-800 dark:bg-amber-900/55 dark:text-amber-200',
     orange: 'bg-orange-100 text-orange-800 dark:bg-orange-900/55 dark:text-orange-200',
     slate: 'bg-stone-200 text-stone-700 dark:bg-stone-700 dark:text-stone-200',
@@ -3702,9 +3875,11 @@ function renderReportView(res) {
  * 八、导出长图、复制文字简报与重置
  * ============================================================================ */
 
-let _lastExportBlob = null;
+let _lastExportJpgBlob = null;
+let _lastExportPngBlob = null;
+let _lastExportShareFile = null;
 let _lastExportUrl = null;
-let _lastExportFilename = 'Vikivi_Manase_事业评估报告.png';
+let _lastExportFilename = 'Vikivi_Manase_Career_Report.jpg';
 
 function isAppleTouchOrMobile() {
   const ua = navigator.userAgent || '';
@@ -3714,37 +3889,49 @@ function isAppleTouchOrMobile() {
   return { isIOS, isMobile, isSafari };
 }
 
-function openImagePreviewModal(imgUrl, filename, blob) {
+function openImagePreviewModal(previewDataUrl, downloadUrl, filename, shareFile, pngBlob) {
   const modal = document.getElementById('imagePreviewModal');
   const imgEl = document.getElementById('previewLongImg');
   const dlLink = document.getElementById('modalDownloadLink');
   const shareBtn = document.getElementById('modalShareBtn');
+  const copyImgBtn = document.getElementById('modalCopyImgBtn');
   const hintEl = document.getElementById('previewHintText');
   const { isIOS, isMobile } = isAppleTouchOrMobile();
 
-  imgEl.src = imgUrl;
-  dlLink.href = imgUrl;
+  // 使用 DataURL 渲染预览大图，确保 iPadOS / iOS Safari 长按 100% 弹出原生「存储到照片」
+  imgEl.src = previewDataUrl;
+  dlLink.href = downloadUrl || previewDataUrl;
   dlLink.download = filename;
 
   let canNativeShareFile = false;
-  if (blob && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+  if (shareFile && navigator.share && navigator.canShare) {
     try {
-      const testFile = new File([blob], filename, { type: 'image/png' });
-      canNativeShareFile = navigator.canShare({ files: [testFile] });
+      canNativeShareFile = navigator.canShare({ files: [shareFile] });
     } catch (e) {
       canNativeShareFile = false;
     }
   }
   shareBtn.classList.toggle('hidden', !canNativeShareFile);
 
+  const canCopyImg = Boolean(
+    pngBlob &&
+    window.isSecureContext &&
+    navigator.clipboard &&
+    typeof navigator.clipboard.write === 'function' &&
+    typeof ClipboardItem !== 'undefined'
+  );
+  if (copyImgBtn) {
+    copyImgBtn.classList.toggle('hidden', !canCopyImg);
+  }
+
   if (isIOS) {
-    hintEl.textContent = canNativeShareFile
-      ? '点击「存相册 / 分享」可直接存到照片，或长按下方图片存储'
-      : '长按下方图片即可选择「存储到照片」，或点击「下载图片」保存到文件';
+    hintEl.textContent = canCopyImg
+      ? '长按大图可直接「存储到照片」，或点「复制图片」直接粘贴发微信 / 闲鱼'
+      : '长按下方大图即可「存储到照片」，或点「系统分享」/「下载图片」保存';
   } else if (isMobile) {
-    hintEl.textContent = '长按下方图片即可保存到相册，或点击「下载图片」';
+    hintEl.textContent = '长按下方图片即可保存到相册，或点右侧按钮分享 / 下载';
   } else {
-    hintEl.textContent = '如浏览器未自动开始下载，可点击「下载图片」或右键另存下方长图';
+    hintEl.textContent = '如浏览器未自动下载，可点「下载图片」「复制图片」或右键另存下方长图';
   }
 
   modal.classList.remove('hidden');
@@ -3757,23 +3944,79 @@ function closeImagePreviewModal() {
   document.body.style.overflow = '';
 }
 
-async function shareGeneratedImage() {
-  if (!_lastExportBlob) {
-    showToast('请重新生成长图后再试');
+function copyGeneratedImage() {
+  const hintEl = document.getElementById('previewHintText');
+  if (!_lastExportPngBlob || !navigator.clipboard || typeof ClipboardItem === 'undefined') {
+    showToast('当前浏览器不支持复制图片，请长按大图「存储到照片」');
     return;
   }
   try {
-    const file = new File([_lastExportBlob], _lastExportFilename, { type: 'image/png' });
-    await navigator.share({
-      files: [file],
-      title: 'Vikivi Manase · 事业发展预测与决策辅助报告'
+    const item = new ClipboardItem({ 'image/png': _lastExportPngBlob });
+    navigator.clipboard.write([item]).then(() => {
+      const okMsg = '图片已复制！切到微信或闲鱼输入框直接「粘贴」即可发送';
+      if (hintEl) hintEl.textContent = okMsg;
+      showToast(okMsg);
+    }).catch((err) => {
+      console.warn('copyGeneratedImage error:', err);
+      const fbMsg = '复制图片受限，请直接长按下方大图选「存储到照片」';
+      if (hintEl) hintEl.textContent = fbMsg;
+      showToast(fbMsg);
     });
-    showToast('已调用系统保存 / 分享面板');
   } catch (err) {
-    if (err && err.name !== 'AbortError') {
-      showToast('请长按预览图片选择「存储到照片」');
-    }
+    console.warn('copyGeneratedImage sync error:', err);
+    showToast('请直接长按下方大图选「存储到照片」');
   }
+}
+
+function shareGeneratedImage() {
+  const hintEl = document.getElementById('previewHintText');
+  if (!_lastExportShareFile) {
+    showToast('图片数据已失效，请关闭弹窗重新生成');
+    return;
+  }
+  if (!navigator.share) {
+    const msg = '当前浏览器不支持系统分享，请长按大图「存储到照片」或点「复制图片」';
+    if (hintEl) hintEl.textContent = msg;
+    showToast(msg);
+    return;
+  }
+
+  // iPadOS 上严禁在 navigator.share 前禁用/改写触发按钮，否则会破坏 Popover 锚点导致 Promise 永久挂起
+  let settled = false;
+  let sharePromise = null;
+  try {
+    sharePromise = navigator.share({ files: [_lastExportShareFile] });
+  } catch (syncErr) {
+    console.warn('shareGeneratedImage sync error:', syncErr);
+    const fb = '无法拉起系统分享，请长按下方大图选「存储到照片」或点「复制图片」';
+    if (hintEl) hintEl.textContent = fb;
+    showToast(fb);
+    return;
+  }
+
+  const watchdog = setTimeout(() => {
+    if (!settled && document.visibilityState === 'visible') {
+      const tip = '若系统分享未弹出，请直接长按下方大图选「存储到照片」，或点「复制图片」/「下载图片」';
+      if (hintEl) hintEl.textContent = tip;
+      showToast(tip);
+    }
+  }, 2500);
+
+  sharePromise.then(() => {
+    settled = true;
+    clearTimeout(watchdog);
+    if (hintEl) hintEl.textContent = '已完成系统分享 / 保存';
+    showToast('已完成系统分享 / 保存');
+  }).catch((err) => {
+    settled = true;
+    clearTimeout(watchdog);
+    if (err && err.name === 'AbortError') return;
+    console.warn('shareGeneratedImage reject:', err);
+    const code = (err && err.name) ? `(${err.name})` : '';
+    const fb = `系统分享受限${code}，请直接长按下方大图选「存储到照片」或点「复制图片」`;
+    if (hintEl) hintEl.textContent = fb;
+    showToast(fb);
+  });
 }
 
 async function exportLongImage() {
@@ -3793,9 +4036,6 @@ async function exportLongImage() {
   if (btn) { btn.textContent = '正在生成高清长图，请稍候...'; btn.disabled = true; }
   showToast('正在生成完整事业评估长图...');
 
-  // 核心修复：Tailwind CSS Preflight 的全局 `img { display: block }` 会破坏 html2canvas 1.4.1
-  // 内部 FontMetrics 通过行内探针 <img> 计算字体基线的机制，导致全图中文和数字整体下沉 4-6px。
-  // 导出期间在主文档与克隆文档同步注入临时样式覆盖，结束后立即移除。
   let baselineFixStyle = null;
   try {
     if (document.fonts && document.fonts.ready) {
@@ -3810,10 +4050,9 @@ async function exportLongImage() {
     const isDark = document.documentElement.classList.contains('dark');
     const bgHex = isDark ? '#111518' : '#F6F4EF';
 
-    // 精准控制画布总像素与最大边长，彻底规避 iPadOS / iOS WebKit 超大 Canvas 静默失败问题
     const rectW = Math.max(Math.round(container.offsetWidth), 360);
     const rectH = Math.max(Math.round(container.scrollHeight), 600);
-    const maxSafeArea = 11500000; // 留足余量，低于 WebKit 1677万像素限制
+    const maxSafeArea = 11500000;
     const maxSafeHeight = 7600;
     let safeScale = 2;
     if (rectW * safeScale * rectH * safeScale > maxSafeArea) {
@@ -3849,41 +4088,46 @@ async function exportLongImage() {
       }
     });
 
-    const filename = `Vikivi_Manase_事业发展预测与决策辅助_${new Date().toISOString().slice(0, 10)}.png`;
-    const blob = await new Promise((resolve) => {
-      if (canvas.toBlob) {
-        canvas.toBlob((b) => resolve(b), 'image/png');
-      } else {
-        resolve(null);
-      }
-    });
+    const cleanCode = (APP_STATE.lastResult && APP_STATE.lastResult.report && APP_STATE.lastResult.report.reportCode)
+      ? APP_STATE.lastResult.report.reportCode.replace(/[^A-Z0-9-]/g, '')
+      : new Date().toISOString().slice(0, 10);
+    const modeSuffix = APP_STATE.hideWechat ? '_XY' : '';
+    const jpgFilename = `Vikivi_Manase_Career_${cleanCode}${modeSuffix}.jpg`;
+
+    const jpgDataUrl = canvas.toDataURL('image/jpeg', 0.94);
+    const [jpgBlob, pngBlob] = await Promise.all([
+      new Promise((resolve) => canvas.toBlob ? canvas.toBlob((b) => resolve(b), 'image/jpeg', 0.94) : resolve(null)),
+      new Promise((resolve) => canvas.toBlob ? canvas.toBlob((b) => resolve(b), 'image/png') : resolve(null))
+    ]);
 
     if (_lastExportUrl && _lastExportUrl.startsWith('blob:')) {
       try { URL.revokeObjectURL(_lastExportUrl); } catch (e) {}
     }
 
-    let imgUrl = '';
-    if (blob) {
-      _lastExportBlob = blob;
-      imgUrl = URL.createObjectURL(blob);
-    } else {
-      _lastExportBlob = null;
-      imgUrl = canvas.toDataURL('image/png');
+    _lastExportJpgBlob = jpgBlob;
+    _lastExportPngBlob = pngBlob;
+    _lastExportFilename = jpgFilename;
+
+    _lastExportShareFile = null;
+    if (jpgBlob && typeof File !== 'undefined') {
+      try {
+        _lastExportShareFile = new File([jpgBlob], jpgFilename, { type: 'image/jpeg' });
+      } catch (e) {
+        _lastExportShareFile = null;
+      }
     }
-    _lastExportUrl = imgUrl;
-    _lastExportFilename = filename;
+
+    const downloadUrl = jpgBlob ? URL.createObjectURL(jpgBlob) : jpgDataUrl;
+    _lastExportUrl = downloadUrl;
 
     const { isMobile, isSafari } = isAppleTouchOrMobile();
-
     if (isMobile || isSafari) {
-      // iPadOS / iOS / 手机端 / Safari：直接弹出全屏长图预览弹窗，规避异步 download 被拦截问题
-      openImagePreviewModal(imgUrl, filename, blob);
-      showToast('长图已生成，请保存或长按存入相册');
+      openImagePreviewModal(jpgDataUrl, downloadUrl, jpgFilename, _lastExportShareFile, pngBlob);
+      showToast('长图已生成：可长按存相册，或点「复制图片」直接粘贴发送');
     } else {
-      // 桌面 Chrome / Edge / Firefox：将 <a> 挂载至 DOM 触发可靠下载，并保留预览兜底
       const link = document.createElement('a');
-      link.href = imgUrl;
-      link.download = filename;
+      link.href = downloadUrl;
+      link.download = jpgFilename;
       link.style.display = 'none';
       document.body.appendChild(link);
       link.click();
