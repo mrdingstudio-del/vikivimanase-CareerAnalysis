@@ -314,23 +314,36 @@
       </p>
     </section>
 
-    <!-- ==================== 顶部快捷操作栏（生成报告后显示） ==================== -->
-    <div id="topActionBar" class="no-print hidden flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
-      <div class="text-xs text-ink-500 dark:text-stone-400">评估报告已生成，支持保存长图或复制文字简报</div>
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="exportLongImage()"
-          class="px-3.5 py-1.5 rounded-xl bg-jade-600 hover:bg-jade-700 text-white text-xs font-medium shadow-sm transition">
-          一键保存长图
-        </button>
-        <button type="button" onclick="copyBriefReport()"
-          class="px-3.5 py-1.5 rounded-xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark text-jade-700 dark:text-jade-200 hover:bg-jade-50 dark:hover:bg-jade-900/30 text-xs font-medium transition">
-          复制文字简报
-        </button>
-        <button type="button" onclick="resetAll()"
-          class="px-3 py-1.5 rounded-xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark text-ink-500 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs transition">
-          重新评估
-        </button>
+    <!-- ==================== 顶部快捷操作栏（生成报告后显示，不进入长图） ==================== -->
+    <div id="topActionBar" class="no-print hidden space-y-2.5 mb-4 px-1">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs text-ink-500 dark:text-stone-400">评估报告已生成，支持保存长图或复制文字简报</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportLongImage()"
+            class="px-3.5 py-1.5 rounded-xl bg-jade-600 hover:bg-jade-700 text-white text-xs font-medium shadow-sm transition">
+            一键保存长图
+          </button>
+          <button type="button" onclick="copyBriefReport()"
+            class="px-3.5 py-1.5 rounded-xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark text-jade-700 dark:text-jade-200 hover:bg-jade-50 dark:hover:bg-jade-900/30 text-xs font-medium transition">
+            复制文字简报
+          </button>
+          <button type="button" id="toggleWechatBtn" onclick="toggleWechatVisibility()"
+            class="px-3 py-1.5 rounded-xl bg-brass-50 dark:bg-brass-600/20 border border-brass-200 dark:border-brass-500/40 text-brass-600 dark:text-brass-200 hover:bg-brass-100 dark:hover:bg-brass-600/30 text-xs font-medium transition">
+            闲鱼防拦截：隐藏微信号
+          </button>
+          <button type="button" id="toggleConsultantBtn" onclick="toggleConsultantBar()"
+            class="px-3 py-1.5 rounded-xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark text-ink-700 dark:text-stone-200 hover:bg-sand dark:hover:bg-stone-800 text-xs font-medium transition">
+            顾问后台速查 ▾
+          </button>
+          <button type="button" onclick="resetAll()"
+            class="px-3 py-1.5 rounded-xl bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark text-ink-500 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs transition">
+            重新评估
+          </button>
+        </div>
       </div>
+
+      <!-- 仅顾问可见的后台算理速查条（严格 .no-print，绝不进入长图与打印） -->
+      <div id="consultantDebugBar" class="hidden p-3.5 rounded-2xl bg-ink-900 text-stone-100 border border-jade-600/50 text-xs leading-relaxed space-y-1.5 shadow-md"></div>
     </div>
 
     <!-- ==================== 完整报告与长图导出包裹区（初始隐藏） ==================== -->
@@ -342,7 +355,10 @@
         <div class="relative z-10">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
             <span class="text-[11px] sm:text-xs tracking-[0.08em] sm:tracking-[0.18em] text-brass-200 uppercase font-semibold">VIKIVI MANASE · 事业建议 · 发展预测 · 决策辅助</span>
-            <span id="reportDateBadge" class="inline-block text-xs px-3 py-1.5 rounded-full bg-white/10 text-stone-100 border border-white/15 leading-none"></span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="reportCodeBadge" class="inline-block text-xs px-3 py-1.5 rounded-full bg-brass-500/25 text-brass-100 border border-brass-200/35 font-mono font-semibold leading-none"></span>
+              <span id="reportDateBadge" class="inline-block text-xs px-3 py-1.5 rounded-full bg-white/10 text-stone-100 border border-white/15 leading-none"></span>
+            </div>
           </div>
           <h2 id="reportHeadline" class="font-serif text-2xl sm:text-[28px] font-bold tracking-wide mb-2.5 leading-snug"></h2>
           <p id="reportSubMeta" class="text-sm text-stone-200/90 leading-relaxed"></p>
@@ -463,6 +479,10 @@
               <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/15 text-brass-100 border border-brass-200/30 leading-none">机会点与风险点拆解</span>
               <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/15 text-brass-100 border border-brass-200/30 leading-none">结合个人处境一对一辅助</span>
             </div>
+            <div id="wechatContactRow" class="mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-brass-100">
+              <span>一对一深度分析咨询微信：<strong class="text-white tracking-wider font-semibold">AlanLeeFans</strong></span>
+              <span class="text-xs text-stone-200/80">添加请备注「事业决策」</span>
+            </div>
           </div>
         </div>
       </section>
@@ -492,7 +512,7 @@
     </div>
 
     <footer class="no-print text-center text-xs text-ink-400 dark:text-stone-500 py-5">
-      Vikivi Manase · 事业发展预测与决策辅助 · 纯本地实时演算 · v5.1
+      Vikivi Manase · 事业发展预测与决策辅助 · 纯本地实时演算 · v6.0
     </footer>
   </div>
 
@@ -715,6 +735,30 @@ const SIXTY_CAREER_DB = {
   '壬戌': '沉稳有全局观，既懂变通也守规矩，面对风浪不易慌，擅长把波动的局面一点点拉回可控轨道。',
   '癸亥': '通透敏锐、领悟力强，看问题不受条条框框束缚，对合作氛围较敏感，选对同频搭档尤为重要。'
 };
+
+
+// 偏弱 / 中和偏弱盘下对含绝对体能/抗压字眼的日柱词条做平滑衔接，避免与「扛事耐力」模块前后打架
+const SIXTY_CAREER_WEAK_PATCH = {
+  '乙丑': '表面随和不争风头，骨子里其实很有定力和执行韧性，只要节奏不拉得太满，越到中后段越能默默攒下真本事与回头客。',
+  '庚辰': '爽朗大气、有担当意识，不爱在鸡毛蒜皮的小事上纠缠，看重实在成果，偏好直接高效的合作方式。',
+  '丙戌': '直爽重信誉，认准方向愿意踏实投入，心里有股想把事做成的干劲，碰到反复折腾的环境更容易觉得心累焦躁。',
+  '己丑': '可靠实在、做事有耐心，习惯一步一个脚印攒家底和口碑，面对外界诱惑定力不差，只是有时略显慢热。',
+  '庚寅': '果敢利落、对商业机会反应快，不满足于原地踏步，看到有价值的目标会很快想办法推动落地。',
+  '戊戌': '原则性强、重承诺守信用，内心定力和责任感很扎实，在需要长期坚守的事务上不容易轻易动摇。',
+  '乙巳': '聪明鲜活、表达流畅，总能把专业内容讲得生动易懂，但精力外放偏快，更需要留出固定的复盘与休整时间。',
+  '丙午': '有魄力、认准目标就想全力往前冲，自带热情与感染力，只要量力分配精力并给冲动多留几分钟缓冲会更稳妥。',
+  '丁未': '外在谦和有礼、实则耐心和专注度都不错，按自己节奏把细节磨好，更看重经得起时间检验的踏实回报。',
+  '癸丑': '沉静有城府、遇事沉得住气，习惯把筹码攒稳再慢慢布局，很少因一时起伏乱了方寸。',
+  '戊午': '厚重有担当、骨子里带股不服输的劲头，习惯把重任往自己肩上扛，学会适度分担、别硬撑会走得更远。'
+};
+
+function getAdaptiveCareerEssence(dayPillarKey, decTier) {
+  const isWeak = (decTier === '偏弱' || decTier === '中和偏弱');
+  if (isWeak && SIXTY_CAREER_WEAK_PATCH[dayPillarKey]) {
+    return SIXTY_CAREER_WEAK_PATCH[dayPillarKey];
+  }
+  return SIXTY_CAREER_DB[dayPillarKey] || '';
+}
 
 // 喜用五行 × 当前身份 × 做事方式（三维「行业 + 岗位 / 职业 / 经营切入点」词库，纯白话零术语）
 const INDUSTRY_MATRIX = {
@@ -1142,6 +1186,8 @@ const APP_STATE = {
   unknownTime: false,
   identity: null,
   actions: [],
+  hideWechat: false,
+  showConsultantBar: false,
   lastResult: null
 };
 
@@ -1177,6 +1223,37 @@ function toggleTheme() {
   const isDark = document.documentElement.classList.toggle('dark');
   document.getElementById('themeIcon').textContent = isDark ? '☀' : '☾';
   try { localStorage.setItem('vm_career_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+}
+
+function toggleWechatVisibility() {
+  APP_STATE.hideWechat = !APP_STATE.hideWechat;
+  const row = document.getElementById('wechatContactRow');
+  const btn = document.getElementById('toggleWechatBtn');
+  if (row) row.classList.toggle('hidden', APP_STATE.hideWechat);
+  if (btn) {
+    btn.textContent = APP_STATE.hideWechat ? '已隐藏微信号（点击恢复）' : '闲鱼防拦截：隐藏微信号';
+    btn.classList.toggle('bg-rose-50', APP_STATE.hideWechat);
+    btn.classList.toggle('text-rose-700', APP_STATE.hideWechat);
+    btn.classList.toggle('border-rose-300', APP_STATE.hideWechat);
+  }
+  showToast(APP_STATE.hideWechat ? '已隐藏底部微信号（长图与简报同步生效）' : '已恢复显示底部微信号');
+}
+
+function toggleConsultantBar() {
+  APP_STATE.showConsultantBar = !APP_STATE.showConsultantBar;
+  const bar = document.getElementById('consultantDebugBar');
+  const btn = document.getElementById('toggleConsultantBtn');
+  if (bar) bar.classList.toggle('hidden', !APP_STATE.showConsultantBar);
+  if (btn) btn.textContent = APP_STATE.showConsultantBar ? '收起顾问速查 ▴' : '顾问后台速查 ▾';
+}
+
+function generateAnonymousReportCode() {
+  const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  let code = 'VM-';
+  for (let i = 0; i < 4; i++) {
+    code += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return code;
 }
 
 function initUI() {
@@ -1700,40 +1777,45 @@ function getStemHeDetail(a, b) {
   return map[pair] || null;
 }
 
-// 识别三会局、三合局与含中神的紧贴半合局（避免同五行重复叠加）
-function detectBranchFormations(zhiList, adjacentOnly = true, requireMember = null) {
-  const set = new Set(zhiList);
-  const res = [];
-  const coveredWx = new Set();
-
-  const sanhuiRules = [
-    { req: [2, 3, 4], name: '寅卯辰三会木', wx: '木', bonus: 13 },
-    { req: [5, 6, 7], name: '巳午未三会火', wx: '火', bonus: 13 },
-    { req: [8, 9, 10], name: '申酉戌三会金', wx: '金', bonus: 13 },
-    { req: [11, 0, 1], name: '亥子丑三会水', wx: '水', bonus: 13 }
+// 1. 三会局检测（+12）
+function detectSanHui(zhiArr, requireMember = null) {
+  const set = new Set(zhiArr);
+  const rules = [
+    { req: [2, 3, 4], name: '寅卯辰三会木', wx: '木', bonus: 12 },
+    { req: [5, 6, 7], name: '巳午未三会火', wx: '火', bonus: 12 },
+    { req: [8, 9, 10], name: '申酉戌三会金', wx: '金', bonus: 12 },
+    { req: [11, 0, 1], name: '亥子丑三会水', wx: '水', bonus: 12 }
   ];
-  sanhuiRules.forEach(r => {
+  const res = [];
+  rules.forEach(r => {
     if (r.req.every(x => set.has(x)) && (requireMember === null || r.req.includes(requireMember))) {
       res.push({ type: 'sanhui', name: r.name, wx: r.wx, bonus: r.bonus });
-      coveredWx.add(r.wx);
     }
   });
+  return res;
+}
 
-  const sanheRules = [
+// 2. 三合局检测（+10）
+function detectTriads(zhiArr, requireMember = null) {
+  const set = new Set(zhiArr);
+  const rules = [
     { req: [2, 6, 10], name: '寅午戌三合火', wx: '火', bonus: 10 },
     { req: [8, 0, 4], name: '申子辰三合水', wx: '水', bonus: 10 },
     { req: [5, 9, 1], name: '巳酉丑三合金', wx: '金', bonus: 10 },
     { req: [11, 3, 7], name: '亥卯未三合木', wx: '木', bonus: 10 }
   ];
-  sanheRules.forEach(r => {
-    if (r.req.every(x => set.has(x)) && !coveredWx.has(r.wx) && (requireMember === null || r.req.includes(requireMember))) {
+  const res = [];
+  rules.forEach(r => {
+    if (r.req.every(x => set.has(x)) && (requireMember === null || r.req.includes(requireMember))) {
       res.push({ type: 'sanhe', name: r.name, wx: r.wx, bonus: r.bonus });
-      coveredWx.add(r.wx);
     }
   });
+  return res;
+}
 
-  // 含中神（子0/午6/卯3/酉9）半合局：原局仅计紧贴相邻，岁运合入时可与原局任意支成局
-  const banheRules = [
+// 3. 含中神（子0/午6/卯3/酉9）半合局检测：原局必须两支紧贴，透干引化 +8、未透 +6，与同五行三合/三会不重复叠加
+function detectHalfTriads(zhiList, stemWxArr, existingWxSet = new Set(), adjacentOnly = true, requireMember = null) {
+  const rules = [
     { a: 2, b: 6, name: '寅午半合火', wx: '火' },
     { a: 6, b: 10, name: '午戌半合火', wx: '火' },
     { a: 8, b: 0, name: '申子半合水', wx: '水' },
@@ -1743,30 +1825,45 @@ function detectBranchFormations(zhiList, adjacentOnly = true, requireMember = nu
     { a: 11, b: 3, name: '亥卯半合木', wx: '木' },
     { a: 3, b: 7, name: '卯未半合木', wx: '木' }
   ];
+  const res = [];
+  const covered = new Set(existingWxSet);
   if (adjacentOnly) {
     const adjPairs = [];
     for (let i = 0; i < zhiList.length - 1; i++) {
       adjPairs.push([zhiList[i], zhiList[i + 1]]);
     }
-    banheRules.forEach(r => {
-      if (!coveredWx.has(r.wx) && adjPairs.some(p => (p[0] === r.a && p[1] === r.b) || (p[0] === r.b && p[1] === r.a))) {
-        res.push({ type: 'banhe', name: r.name, wx: r.wx, bonus: 6 });
-        coveredWx.add(r.wx);
+    rules.forEach(r => {
+      if (covered.has(r.wx)) return;
+      if (adjPairs.some(p => (p[0] === r.a && p[1] === r.b) || (p[0] === r.b && p[1] === r.a))) {
+        const guided = stemWxArr.includes(r.wx);
+        res.push({
+          type: 'banhe',
+          name: r.name + (guided ? '(透干引化)' : ''),
+          wx: r.wx,
+          bonus: guided ? 8 : 6,
+          guided
+        });
+        covered.add(r.wx);
       }
     });
   } else {
-    banheRules.forEach(r => {
-      if (!coveredWx.has(r.wx) && set.has(r.a) && set.has(r.b) && (requireMember === null || requireMember === r.a || requireMember === r.b)) {
-        res.push({ type: 'banhe', name: r.name, wx: r.wx, bonus: 4.5 });
-        coveredWx.add(r.wx);
+    const set = new Set(zhiList);
+    rules.forEach(r => {
+      if (covered.has(r.wx)) return;
+      if (set.has(r.a) && set.has(r.b) && (requireMember === null || requireMember === r.a || requireMember === r.b)) {
+        const guided = stemWxArr.includes(r.wx);
+        res.push({
+          type: 'banhe',
+          name: r.name + (guided ? '(透干引化)' : ''),
+          wx: r.wx,
+          bonus: guided ? 6 : 4.5,
+          guided
+        });
+        covered.add(r.wx);
       }
     });
   }
   return res;
-}
-
-function detectTriads(zhiArr) {
-  return detectBranchFormations(zhiArr, false).filter(f => f.type === 'sanhui' || f.type === 'sanhe');
 }
 
 function getStrengthTier(score) {
@@ -1777,7 +1874,7 @@ function getStrengthTier(score) {
   return '偏强';
 }
 
-// 统一喜忌与动态调候/扶抑/病药通关解析器（取消夏冬一刀切强制调候，原局与大运共用）
+// 统一喜忌与动态调候/扶抑/病药通关解析器（含 isWinterWarmOrHot / isSummerCoolOrWet 反推校验，取消夏冬一刀切）
 function resolveBalanceElements(dmWx, wxPct, strengthTier, isSummer, isWinter) {
   const resWx = WX_ORDER[(WX_IDX[dmWx] + 4) % 5]; // 印星
   const outWx = WX_ORDER[(WX_IDX[dmWx] + 1) % 5]; // 食伤
@@ -1789,20 +1886,18 @@ function resolveBalanceElements(dmWx, wxPct, strengthTier, isSummer, isWinter) {
   const isStrong = (strengthTier === '偏强' || strengthTier === '中和偏强');
   const isWeak = (strengthTier === '偏弱' || strengthTier === '中和偏弱');
 
-  // 仅当冬月真寒湿（未出现木火成势）或夏月真炎燥（未出现金水成片）时才优先调候，否则回归扶抑与病药通关
-  const needWinterWarm = isWinter
-    && !(wxPct['火'] >= 25 || fireWoodPct >= 46 || ((dmWx === '火' || dmWx === '木') && isStrong))
-    && (waterMetalPct >= 32 || wxPct['火'] <= 15);
+  // 冬月木火成势反推 & 夏月金水成片反推
+  const isWinterWarmOrHot = isWinter && (wxPct['火'] >= 24 || fireWoodPct >= 46 || ((dmWx === '火' || dmWx === '木') && isStrong));
+  const isSummerCoolOrWet = isSummer && (wxPct['水'] >= 24 || waterMetalPct >= 46 || ((dmWx === '水' || dmWx === '金') && isStrong && wxPct['火'] < 22));
 
-  const needSummerCool = isSummer
-    && !(wxPct['水'] >= 25 || waterMetalPct >= 46 || ((dmWx === '水' || dmWx === '金') && isStrong && wxPct['火'] < 22))
-    && (fireWoodPct >= 32 || wxPct['水'] <= 18);
+  const needsWinterWarm = isWinter && !isWinterWarmOrHot && (waterMetalPct >= 30 || wxPct['火'] <= 15);
+  const needsSummerCool = isSummer && !isSummerCoolOrWet && (fireWoodPct >= 30 || wxPct['水'] <= 18);
 
   let primaryUseful = [];
   let bufferUseful = [];
   let avoidElements = [];
 
-  if (needSummerCool) {
+  if (needsSummerCool) {
     if (dmWx === '火') {
       if (isStrong || strengthTier === '中和') {
         primaryUseful = ['水', '金'];
@@ -1826,7 +1921,7 @@ function resolveBalanceElements(dmWx, wxPct, strengthTier, isSummer, isWinter) {
       primaryUseful = ['水', outWx === '火' ? '金' : outWx];
       avoidElements = ['火'];
     }
-  } else if (needWinterWarm) {
+  } else if (needsWinterWarm) {
     if (dmWx === '水') {
       if (isStrong || strengthTier === '中和') {
         primaryUseful = wxPct['木'] >= 20 ? ['火', '土'] : ['火', '木'];
@@ -1853,14 +1948,14 @@ function resolveBalanceElements(dmWx, wxPct, strengthTier, isSummer, isWinter) {
   } else {
     // 回归真实扶抑与病药通关（含春秋正常局、冬月木火旺局、夏月金水成片局）
     if (isStrong) {
-      if (dmWx === '火' && fireWoodPct >= 44) {
-        // 木火偏旺：金生水润局兼制印，水制旺火，土泄旺火生金为辅
+      if (dmWx === '火' && (isWinterWarmOrHot || fireWoodPct >= 44)) {
+        // 冬火成势 / 木火偏旺身强：金水通关制火润局，辅土，忌火木
         primaryUseful = wxPct['金'] <= wxPct['水'] ? ['金', '水'] : ['水', '金'];
         bufferUseful = ['土'];
         avoidElements = ['火', '木'];
-      } else if (dmWx === '水' && waterMetalPct >= 44) {
-        // 金水偏旺：木泄水生火或土制水，火暖局
-        primaryUseful = wxPct['火'] <= 15 ? ['木', '火'] : ['土', '火'];
+      } else if (dmWx === '水' && (isSummerCoolOrWet || waterMetalPct >= 44)) {
+        // 夏水成片 / 金水偏旺身强：木火疏泄暖局，辅土，忌水金
+        primaryUseful = wxPct['木'] >= 28 ? ['火', '土'] : ['木', '火'];
         bufferUseful = [primaryUseful.includes('木') ? '土' : '木'];
         avoidElements = ['水', '金'];
       } else {
@@ -1887,10 +1982,10 @@ function resolveBalanceElements(dmWx, wxPct, strengthTier, isSummer, isWinter) {
         primaryUseful = [resWx, dmWx];
         avoidElements = [offWx, outWx];
       }
-      if (isSummer && wxPct['火'] >= 28 && !primaryUseful.includes('水') && !avoidElements.includes('水')) {
+      if (isSummer && !isSummerCoolOrWet && wxPct['火'] >= 28 && !primaryUseful.includes('水') && !avoidElements.includes('水')) {
         bufferUseful.push('水');
       }
-      if (isWinter && wxPct['水'] >= 28 && !primaryUseful.includes('火') && !avoidElements.includes('火')) {
+      if (isWinter && !isWinterWarmOrHot && wxPct['水'] >= 28 && !primaryUseful.includes('火') && !avoidElements.includes('火')) {
         bufferUseful.push('火');
       }
     } else {
@@ -1928,7 +2023,10 @@ function resolveBalanceElements(dmWx, wxPct, strengthTier, isSummer, isWinter) {
   bufferUseful = [...new Set(bufferUseful.filter(x => !primaryUseful.includes(x)))];
   avoidElements = [...new Set(avoidElements.filter(x => !primaryUseful.includes(x) && !bufferUseful.includes(x)))];
 
-  return { primaryUseful, bufferUseful, avoidElements, needSummerCool, needWinterWarm };
+  return {
+    primaryUseful, bufferUseful, avoidElements,
+    isWinterWarmOrHot, isSummerCoolOrWet, needsSummerCool, needsWinterWarm
+  };
 }
 
 // 某五行对应四库墓支（木库未、火库戌、金库丑、水土库辰）
@@ -2034,49 +2132,42 @@ function computeNatalEngine(bjtParts, bjtMs, tstParts, ziRule, gender, unknownTi
     a.isKongWang = xunKong.includes(a.zhiIdx);
   });
 
-  // 1. 孤立月令权重折损扫描（月令无透干生助且遭盖头/邻柱克泄冲时，按受攻强度折损月令基础权重）
+  // 1. 孤令受制折损扫描（月支本气在天干无透出、他支无本气根/生源、且遭邻柱盖头/泄耗/冲克受压项 >= 2 时折损 14%–32%）
   const mp = pillars[1];
-  const mWx = mp.zhiWx;
+  const mWx = mp.hidden[0].wx;
   const mGenWx = WX_ORDER[(WX_IDX[mWx] + 4) % 5];
   const mKeWx = WX_ORDER[(WX_IDX[mWx] + 3) % 5];
   const mXieWx = WX_ORDER[(WX_IDX[mWx] + 1) % 5];
   const mHaoWx = WX_ORDER[(WX_IDX[mWx] + 2) % 5];
 
-  const hasMonthStemSupport = pillars.some(p => p.ganWx === mWx || p.ganWx === mGenWx);
-  const otherMonthBranchSupport = pillars.filter((p, idx) => idx !== 1 && (p.zhiWx === mWx || p.zhiWx === mGenWx)).length;
+  const hasMonthStemOut = pillars.some(p => p.ganWx === mWx);
+  const hasOtherMonthRootOrGen = pillars.some((p, idx) => idx !== 1 && (p.hidden[0].wx === mWx || p.hidden[0].wx === mGenWx));
 
-  let monthAttackPts = 0;
-  if (mp.ganWx === mKeWx) monthAttackPts += 1.5;
-  else if (mp.ganWx === mXieWx) monthAttackPts += 1.2;
-  else if (mp.ganWx === mHaoWx) monthAttackPts += 0.8;
+  let monthPressCount = 0;
+  if (mp.ganWx === mKeWx || mp.ganWx === mXieWx || mp.ganWx === mHaoWx) monthPressCount += 1.0;
 
   [0, 2].forEach(ni => {
     const nb = pillars[ni];
-    if (isChong(nb.zhiIdx, mp.zhiIdx)) monthAttackPts += 2.2;
-    else if (nb.zhiWx === mKeWx) monthAttackPts += 1.6;
-    else if (nb.zhiWx === mXieWx) monthAttackPts += 1.4;
-    else if (nb.zhiWx === mHaoWx) monthAttackPts += 0.9;
-    if (isXing(nb.zhiIdx, mp.zhiIdx) || isChuanHai(nb.zhiIdx, mp.zhiIdx)) monthAttackPts += 0.8;
+    if (isChong(nb.zhiIdx, mp.zhiIdx)) monthPressCount += 1.5;
+    else if (nb.hidden[0].wx === mKeWx || nb.hidden[0].wx === mXieWx || nb.hidden[0].wx === mHaoWx) monthPressCount += 1.0;
+    if (isXing(nb.zhiIdx, mp.zhiIdx) || isChuanHai(nb.zhiIdx, mp.zhiIdx)) monthPressCount += 0.5;
   });
 
   if (pillars.length > 3) {
     const hb = pillars[3];
-    if (isChong(hb.zhiIdx, mp.zhiIdx)) monthAttackPts += 1.8;
-    else if (isXing(hb.zhiIdx, mp.zhiIdx) || isChuanHai(hb.zhiIdx, mp.zhiIdx)) monthAttackPts += 0.7;
-    else if (hb.zhiWx === mKeWx || hb.zhiWx === mXieWx) monthAttackPts += 0.6;
+    if (isChong(hb.zhiIdx, mp.zhiIdx)) monthPressCount += 1.5;
+    else if (isXing(hb.zhiIdx, mp.zhiIdx) || isChuanHai(hb.zhiIdx, mp.zhiIdx)) monthPressCount += 0.5;
   }
 
-  let monthDiscount = 0;
-  if (!hasMonthStemSupport && otherMonthBranchSupport === 0 && monthAttackPts >= 2.0) {
-    monthDiscount = Math.min(0.35, 0.16 + (monthAttackPts - 2.0) * 0.06);
-  } else if (!hasMonthStemSupport && otherMonthBranchSupport === 1 && monthAttackPts >= 3.2) {
-    monthDiscount = Math.min(0.18, 0.10 + (monthAttackPts - 3.2) * 0.04);
+  let monthAttenuation = 0;
+  if (!hasMonthStemOut && !hasOtherMonthRootOrGen && monthPressCount >= 2.0) {
+    monthAttenuation = Number(Math.min(0.32, Math.max(0.14, 0.14 + (monthPressCount - 2.0) * 0.06)).toFixed(2));
   }
-  const effMonthBranchW = Number((42 * (1 - monthDiscount)).toFixed(2));
+  const effMonthBranchW = Number((42 * (1 - monthAttenuation)).toFixed(2));
   const lostMonthBranchW = Number((42 - effMonthBranchW).toFixed(2));
   pillars[1].branchW = effMonthBranchW;
 
-  // 2. 加权五行定量（兼容四柱 / 三柱归一化 + 三会局 / 三合局 / 含中神紧贴半合局加权）
+  // 2. 加权五行定量（三会局 +12 / 三合局 +10 / 含中神紧贴半合局 透干+8 未透+6，同五行不重复叠加）
   const wxWeight = { '木': 0, '火': 0, '土': 0, '金': 0, '水': 0 };
   const tgScore = {};
   let dryEarthPts = 0, wetEarthPts = 0;
@@ -2097,7 +2188,13 @@ function computeNatalEngine(bjtParts, bjtMs, tstParts, ziRule, gender, unknownTi
   });
 
   const natalBranches = pillars.map(p => p.zhiIdx);
-  const natalFormations = detectBranchFormations(natalBranches, true);
+  const natalStemWx = pillars.map(p => p.ganWx);
+  const natalSanHui = detectSanHui(natalBranches);
+  const coveredFormWx = new Set(natalSanHui.map(f => f.wx));
+  const natalSanHe = detectTriads(natalBranches).filter(f => !coveredFormWx.has(f.wx));
+  natalSanHe.forEach(f => coveredFormWx.add(f.wx));
+  const natalHalfTriads = detectHalfTriads(natalBranches, natalStemWx, coveredFormWx, true);
+  const natalFormations = [...natalSanHui, ...natalSanHe, ...natalHalfTriads];
   natalFormations.forEach(fm => { wxWeight[fm.wx] += fm.bonus; });
 
   const totalW = Object.values(wxWeight).reduce((a, b) => a + b, 0);
@@ -2121,9 +2218,9 @@ function computeNatalEngine(bjtParts, bjtMs, tstParts, ziRule, gender, unknownTi
   const isSummer = [5, 6, 7].includes(monthZhiIdx);
   const isWinter = [11, 0, 1].includes(monthZhiIdx);
 
-  // 3. 五档旺衰：燥湿土精细修正 + 非月令多实根党众加成
+  // 3. 五档旺衰：按月支本气实根判定 monthStrong（规避阴干逆行十二长生误判）+ 燥湿土修正 + 非月令多根党众 multiRootBonus（上限 +7.5）
   let supportScore = (wxWeight[dmWx] + wxWeight[resWx]) / totalW * 100;
-  const monthStrong = (pillars[1].changSheng === '临官' || pillars[1].changSheng === '帝旺');
+  const monthStrong = (pillars[1].hidden[0].wx === dmWx);
 
   if (dmWx === '火') {
     supportScore += (dryEarthPts / totalW) * 100 * 0.52 - (wetEarthPts / totalW) * 100 * 0.25;
@@ -2143,43 +2240,41 @@ function computeNatalEngine(bjtParts, bjtMs, tstParts, ziRule, gender, unknownTi
     if (isWinter && wetEarthPts > 0) supportScore -= 2.5;
   }
 
-  let nonMonthStrongRoots = 0;
-  let nonMonthHasLuRen = false;
+  let nonMonthDmRoots = 0;
+  let nonMonthResRoots = 0;
   pillars.forEach((p, idx) => {
     if (idx === 1) return;
-    const isLuRen = (p.changSheng === '临官' || p.changSheng === '帝旺');
-    const isYangChangSheng = (p.changSheng === '长生' && dayGanIdx % 2 === 0);
-    if (isLuRen || p.zhiWx === dmWx || p.zhiWx === resWx || isYangChangSheng) {
-      nonMonthStrongRoots++;
-      if (isLuRen) nonMonthHasLuRen = true;
-    }
+    const bMainWx = p.hidden[0].wx;
+    if (bMainWx === dmWx) nonMonthDmRoots++;
+    else if (bMainWx === resWx) nonMonthResRoots++;
   });
+  const nonMonthRootCount = nonMonthDmRoots + nonMonthResRoots;
   const stemAllyCount = pillars.filter((p, idx) => idx !== 2 && (p.ganWx === dmWx || p.ganWx === resWx)).length;
 
-  let nonMonthRootBonus = 0;
-  if (nonMonthStrongRoots >= 3) {
-    nonMonthRootBonus = 4.5 + (stemAllyCount >= 2 ? 1.0 : 0);
-  } else if (nonMonthStrongRoots === 2) {
-    nonMonthRootBonus = 2.5 + (stemAllyCount >= 2 ? 1.0 : 0);
-  } else if (nonMonthStrongRoots === 1 && nonMonthHasLuRen && stemAllyCount >= 2) {
-    nonMonthRootBonus = 1.5;
+  let multiRootBonus = 0;
+  if (nonMonthRootCount >= 2) {
+    const baseRootPts = nonMonthRootCount >= 3 ? 5.0 : 3.5;
+    const extraPts = nonMonthDmRoots * 0.5 + Math.min(1.5, stemAllyCount * 0.6);
+    multiRootBonus = Math.min(7.5, Number((baseRootPts + extraPts).toFixed(1)));
+    if (monthStrong) {
+      multiRootBonus = Number((multiRootBonus * 0.4).toFixed(1));
+    }
   }
-  if (mp.zhiWx === dmWx || mp.zhiWx === resWx) {
-    nonMonthRootBonus *= 0.35;
-  }
-  supportScore += nonMonthRootBonus;
+  supportScore += multiRootBonus;
 
   const strengthTier = getStrengthTier(supportScore);
 
-  // 4. 喜用神与调候/扶抑/病药通关解析（取消夏冬一刀切强制调候）
+  // 4. 喜用神与调候/扶抑/病药通关解析（取消夏冬一刀切）
   const bal = resolveBalanceElements(dmWx, wxPct, strengthTier, isSummer, isWinter);
   const primaryUseful = bal.primaryUseful;
   const bufferUseful = bal.bufferUseful;
   const avoidElements = bal.avoidElements;
-  const needSummerCool = bal.needSummerCool;
-  const needWinterWarm = bal.needWinterWarm;
+  const isWinterWarmOrHot = bal.isWinterWarmOrHot;
+  const isSummerCoolOrWet = bal.isSummerCoolOrWet;
+  const needsSummerCool = bal.needsSummerCool;
+  const needsWinterWarm = bal.needsWinterWarm;
 
-  // 5. 升级项：全五行 × 核心十神「孤弱关键星」通用扫描器
+  // 4.5 原局孤弱关键星通用扫描器
   const solitaryKeyStars = [];
   const checkSolitary = (wx, role, desc) => {
     if (wxPct[wx] >= 1 && wxPct[wx] <= 11) {
@@ -2191,8 +2286,8 @@ function computeNatalEngine(bjtParts, bjtMs, tstParts, ziRule, gender, unknownTi
   }
   checkSolitary(weaWx, 'sole_wealth', '财源承载关键位');
   checkSolitary(offWx, 'sole_officer', '平台秩序关键位');
-  if (needSummerCool) checkSolitary('水', 'sole_climate', '调候平衡关键位');
-  if (needWinterWarm) checkSolitary('火', 'sole_climate', '调候暖局关键位');
+  if (needsSummerCool) checkSolitary('水', 'sole_climate', '调候平衡关键位');
+  if (needsWinterWarm) checkSolitary('火', 'sole_climate', '调候暖局关键位');
 
   // 5. 生成完整 12 步大运（严格锁死精确起运年月）
   const isYangYear = yearGanIdx % 2 === 0;
@@ -2235,8 +2330,8 @@ function computeNatalEngine(bjtParts, bjtMs, tstParts, ziRule, gender, unknownTi
     dmWx, resWx, outWx, weaWx, offWx,
     xunKongIdx: xunKong,
     wxWeight, totalW, wxPct, tgScore, dryEarthPts, wetEarthPts,
-    natalFormations, monthDiscount, lostMonthBranchW, nonMonthRootBonus,
-    supportScore, strengthTier, isSummer, isWinter, needSummerCool, needWinterWarm,
+    natalFormations, monthAttenuation, lostMonthBranchW, multiRootBonus, monthStrong,
+    supportScore, strengthTier, isSummer, isWinter, isWinterWarmOrHot, isSummerCoolOrWet, needsSummerCool, needsWinterWarm,
     primaryUseful, bufferUseful, avoidElements, solitaryKeyStars,
     jieQiWarning, birthYear: bjtParts.y,
     dayunMeta: { isForward, startYears, startMonths, startDays, firstDayunYear, firstDayunMonth, firstDayunDay },
@@ -2262,12 +2357,11 @@ function getActiveDayunAtMs(natal, targetMs) {
   return { dy: active, dyIdx: idx, notEnteredFirst, isTransitionWindow };
 }
 
-// 分运动态喜用神重算（原局为体、大运为用：补齐动态合会、孤令回暖、实根冲合与防“喜运反客为主”机制）
+// 分运动态喜用神重算（同步健康版 v6.2 口径：本气得地、三会/三合/透干半合、multiRootBonus 比例继承、夏冬反推校验与防喜运翻转）
 function recalcDecadeBalance(natal, dy) {
   const dyW = { ...natal.wxWeight };
   const dyHidden = HIDDEN_STEMS[dy.zhi];
   const ratios = dyHidden.length === 1 ? [1.0] : (dyHidden.length === 2 ? [0.72, 0.28] : [0.62, 0.24, 0.14]);
-  // 大运注入权重（天干 6 + 地支 18 = 24），既体现十年气候转向，又避免喧宾夺主覆盖原局底盘
   dyW[dy.ganWx] += 6;
   let dyDry = natal.dryEarthPts, dyWet = natal.wetEarthPts;
   dyHidden.forEach((st, hi) => {
@@ -2280,27 +2374,32 @@ function recalcDecadeBalance(natal, dy) {
     }
   });
 
-  // 1. 若原局存在孤立折损月令，大运透干或坐支生助月令时，温和恢复部分月令力量
+  // 1. 若原局存在孤令折损，大运透干或坐支生助月令时温和回补
   const mp = natal.pillars[1];
-  const mWx = mp.zhiWx;
+  const mWx = mp.hidden[0].wx;
   const mGenWx = WX_ORDER[(WX_IDX[mWx] + 4) % 5];
   if (natal.lostMonthBranchW > 0 && (dy.ganWx === mWx || dy.ganWx === mGenWx || dy.zhiWx === mWx || dy.zhiWx === mGenWx)) {
     const bothHelp = (dy.ganWx === mWx || dy.ganWx === mGenWx) && (dy.zhiWx === mWx || dy.zhiWx === mGenWx);
     dyW[mWx] += natal.lostMonthBranchW * (bothHelp ? 0.25 : 0.15);
   }
 
-  // 2. 大运地支与原局地支凑成新的三会局、三合局或含中神半合局加权
+  // 2. 大运地支凑成的新三会局 / 三合局 / 含中神半合局（同五行不与原局成局重复叠加）
   const natalBranches = natal.pillars.map(p => p.zhiIdx);
+  const natalStemWx = natal.pillars.map(p => p.ganWx);
   const natalFormations = natal.natalFormations || [];
   const natalFullWx = new Set(natalFormations.filter(f => f.type === 'sanhui' || f.type === 'sanhe').map(f => f.wx));
   const natalAnyWx = new Set(natalFormations.map(f => f.wx));
-  const dyForms = detectBranchFormations([...natalBranches, dy.zhiIdx], false, dy.zhiIdx);
-  dyForms.forEach(df => {
-    if (natalFullWx.has(df.wx)) return;
-    if (df.type === 'sanhui') dyW[df.wx] += 9;
-    else if (df.type === 'sanhe') dyW[df.wx] += 6.5;
-    else if (df.type === 'banhe' && !natalAnyWx.has(df.wx)) dyW[df.wx] += 3.5;
-  });
+
+  const dySanHui = detectSanHui([...natalBranches, dy.zhiIdx], dy.zhiIdx).filter(f => !natalFullWx.has(f.wx));
+  const dyCov = new Set([...natalFullWx, ...dySanHui.map(f => f.wx)]);
+  const dySanHe = detectTriads([...natalBranches, dy.zhiIdx], dy.zhiIdx).filter(f => !dyCov.has(f.wx));
+  dySanHe.forEach(f => dyCov.add(f.wx));
+  const dyHalf = detectHalfTriads([...natalBranches, dy.zhiIdx], [...natalStemWx, dy.ganWx], new Set([...dyCov, ...natalAnyWx]), false, dy.zhiIdx);
+
+  dySanHui.forEach(df => { dyW[df.wx] += 9; });
+  dySanHe.forEach(df => { dyW[df.wx] += 6.5; });
+  dyHalf.forEach(df => { dyW[df.wx] += Number((df.bonus * 0.65).toFixed(2)); });
+  const dyFormations = [...dySanHui, ...dySanHe, ...dyHalf];
 
   const decTotalW = Object.values(dyW).reduce((a, b) => a + b, 0);
   const dyWxPct = {};
@@ -2316,7 +2415,7 @@ function recalcDecadeBalance(natal, dy) {
 
   const { dmWx, resWx } = natal;
   let score = (dyW[dmWx] + dyW[resWx]) / decTotalW * 100;
-  const monthStrong = (mp.changSheng === '临官' || mp.changSheng === '帝旺');
+  const monthStrong = (mp.hidden[0].wx === dmWx);
 
   if (dmWx === '火') {
     score += (dyDry / decTotalW) * 100 * 0.52 - (dyWet / decTotalW) * 100 * 0.25 + (monthStrong ? 6.0 : 0);
@@ -2334,36 +2433,27 @@ function recalcDecadeBalance(natal, dy) {
     if (natal.isWinter && dyWet > 0) score -= 2.5;
   }
 
-  // 3. 继承原局非月令多实根党众加成（若大运直冲原局实根则衰减，若大运再添强根则略加）
-  const clashedRoots = natal.pillars.filter((p, idx) =>
-    idx !== 1 && (p.zhiWx === dmWx || p.zhiWx === resWx || p.changSheng === '临官' || p.changSheng === '帝旺') && isChong(dy.zhiIdx, p.zhiIdx)
-  ).length;
-  let decRootBonus = Math.max(0, (natal.nonMonthRootBonus || 0) - clashedRoots * 1.5);
-  const dyCS = getChangSheng(natal.dmGanIdx, dy.zhiIdx);
-  if (dy.zhiWx === dmWx || dy.zhiWx === resWx || dyCS === '临官' || dyCS === '帝旺') {
-    decRootBonus += 1.2;
-  }
-  score += decRootBonus;
+  // 3. 按 natal.totalW / decTotalW 比例继承非月令多根党众加成
+  const decMultiRootBonus = (natal.multiRootBonus || 0) * (natal.totalW / decTotalW);
+  score += decMultiRootBonus;
 
   const decTier = getStrengthTier(score);
 
-  // 4. 动态喜忌重算 + 防「喜用大运反把喜用算成忌神」护栏
+  // 4. 动态喜忌重算（含夏冬反推校验 + 防「喜用大运反客为主」护栏）
   const natalStrong = (natal.strengthTier === '偏强' || natal.strengthTier === '中和偏强');
   const natalWeak = (natal.strengthTier === '偏弱' || natal.strengthTier === '中和偏弱');
+  const dynBal = resolveBalanceElements(dmWx, dyWxPct, decTier, natal.isSummer, natal.isWinter);
 
   let decUseful, decBuffer, decAvoid;
   if (natalStrong && score >= 40 && (decTier === '中和' || decTier === '中和偏弱')) {
-    // 原局偏强步入喜用大运使整体趋于平衡：属于喜运成局，沿用原局喜忌（仅深跌 <40 真转弱时翻转）
     decUseful = [...natal.primaryUseful];
     decBuffer = [...natal.bufferUseful];
     decAvoid = [...natal.avoidElements];
   } else if (natalWeak && score < 56 && (decTier === '中和' || decTier === '中和偏强')) {
-    // 原局偏弱步入扶身大运使整体趋于平衡：属于喜运托底，沿用原局喜忌（仅冲高 >=56 真转强时翻转）
     decUseful = [...natal.primaryUseful];
     decBuffer = [...natal.bufferUseful];
     decAvoid = [...natal.avoidElements];
   } else {
-    const dynBal = resolveBalanceElements(dmWx, dyWxPct, decTier, natal.isSummer, natal.isWinter);
     decUseful = dynBal.primaryUseful;
     decBuffer = dynBal.bufferUseful;
     decAvoid = dynBal.avoidElements;
@@ -2373,7 +2463,15 @@ function recalcDecadeBalance(natal, dy) {
   decBuffer = [...new Set(decBuffer.filter(x => !decUseful.includes(x)))];
   decAvoid = [...new Set(decAvoid.filter(x => !decUseful.includes(x) && !decBuffer.includes(x)))];
 
-  return { decSupportScore: Number(score.toFixed(1)), decTier, decUseful, decBuffer, decAvoid, dyW, dyWxPct, decTotalW };
+  return {
+    decSupportScore: Number(score.toFixed(1)),
+    decTier, decUseful, decBuffer, decAvoid,
+    dyW, dyWxPct, decTotalW, dyFormations,
+    isWinterWarmOrHot: dynBal.isWinterWarmOrHot,
+    isSummerCoolOrWet: dynBal.isSummerCoolOrWet,
+    needsSummerCool: dynBal.needsSummerCool,
+    needsWinterWarm: dynBal.needsWinterWarm
+  };
 }
 
 // 评估任意时间切片【原局 + 大运 + 流年 (+ 可选流月)】的十神高张力、表里分层与体感/结果双轨分
@@ -2590,7 +2688,7 @@ function evaluateSlice(natal, dyInfo, yearGanIdx, yearZhiIdx, monthGanIdx = null
   }
 
   // 7. 孤弱关键星复核补丁
-  const triadsNow = detectTriads(allZhiIdx);
+  const triadsNow = [...detectSanHui(allZhiIdx), ...detectTriads(allZhiIdx)];
   natal.solitaryKeyStars.forEach(sk => {
     const attackedBySlice = (focusGanWx === sk.attackerWx && focusZhiWx === sk.attackerWx) ||
       triadsNow.some(t => t.wx === sk.attackerWx) ||
@@ -2884,14 +2982,19 @@ function buildCareerReportData(natal, identity, actions) {
     bearingText = '专注做一两件核心事时效率很高，但如果同时大包大揽太多杂事，精力消耗会偏快，学会分工借力、保住主线会顺手很多。';
   }
 
-  const leakyRisk = (peerSum >= 4.2 && wealthSum <= 3.5) || futureTensions.includes('jie_duo_cai') || futureTensions.includes('cai_huai_yin');
+  // 模块 01 留钱习惯严格还原为纯原局底色（剔除未来一年流年张力，短期破耗交由模块 03 与模块 05 提示）
+  const natalStemTGs = natal.pillars.filter(p => !p.isDay).map(p => p.tenGod);
+  const natalJieNextToCai = natalStemTGs.includes('劫财') && (natalStemTGs.includes('正财') || natalStemTGs.includes('偏财'));
+  const natalWeakHeavyWealth = (natal.strengthTier === '偏弱' || natal.strengthTier === '中和偏弱') && wealthSum >= 4.0 && resourceSum < 2.5;
+  const natalLeakyRisk = (peerSum >= 4.2 && wealthSum <= 3.5) || natalJieNextToCai || natalWeakHeavyWealth;
+
   const retentionText = natal.unknownTime
-    ? (leakyRisk
-      ? '在留钱习惯上，进账后容易因为人情往来、临时周转或想尝试新方向而分流，建议养成收到钱先划出一笔固定储蓄的习惯。'
-      : '在花钱上整体心里有数，只要避开情绪化消费和冲动投入，慢慢都能把家底攒稳。')
-    : (leakyRisk
-      ? '进账能力不差，但钱到手后容易因为人情开销、临时垫资或突发琐事流出去，建议把生活备用金和业务/投资资金严格分开存放。'
-      : '对待财务偏务实克制，不容易乱花冤枉钱，只要选对稳定渠道并控制大额风险，资产沉淀能力相对较好。');
+    ? (natalLeakyRisk
+      ? '在天生留钱习惯上，进账后容易因为人情往来、临时周转或想尝试新方向而分流，建议养成收到钱先划出一笔固定储蓄的习惯。'
+      : '在花钱上天生心里有数，只要避开情绪化消费和冲动投入，慢慢都能把家底攒稳。')
+    : (natalLeakyRisk
+      ? '进账能力不差，但天生偏重人情或容易在周转、尝试新方向上花销变快，建议平时就把生活备用金和业务资金严格分开存放。'
+      : '对待财务天生偏务实克制，不容易乱花冤枉钱，只要选对稳定渠道并控制大额风险，资产沉淀能力相对较好。');
 
   // 挑选最贴合的双面代价与预防性优化提醒
   const maxAxis = [
@@ -2908,8 +3011,16 @@ function buildCareerReportData(natal, identity, actions) {
     solitaryPreventNote = '另外值得提前留意的是，你的整体精力结构里有几处比较细腻的平衡点：一旦工作节奏骤然被打乱，或同时面对多方人情和资金拉扯，状态容易跟着起伏。平时提前留出 15%–20% 的时间与资金缓冲，是最省心的优化方式。';
   }
 
-  // 4. 模块二：基于「分运动态喜用神 × 核心十神方式 × 当前身份」三维匹配行业与具体岗位/职业
-  const usefulPick = [...new Set([...curDecCtx.decUseful, ...curDecCtx.decBuffer, ...natal.primaryUseful])].slice(0, 2);
+  // 4. 模块二：基于「分运动态喜用神 × 核心十神方式 × 当前身份」三维匹配（严格过滤大运忌神，杜绝误推忌神行业）
+  const decAvoidSet = new Set(curDecCtx.decAvoid || []);
+  const safeIndustryPool = [
+    ...curDecCtx.decUseful,
+    ...curDecCtx.decBuffer,
+    ...natal.primaryUseful.filter(wx => !decAvoidSet.has(wx)),
+    ...natal.bufferUseful.filter(wx => !decAvoidSet.has(wx)),
+    ...WX_ORDER.filter(wx => !decAvoidSet.has(wx))
+  ];
+  const usefulPick = [...new Set(safeIndustryPool.filter(wx => !decAvoidSet.has(wx)))].slice(0, 2);
   const recommendedIndustries = usefulPick.map(wx => resolveIndustryRecommendation(wx, identity, workStyleKey));
   const workStyle = WORKSTYLE_MAP[workStyleKey];
 
@@ -2942,26 +3053,37 @@ function buildCareerReportData(natal, identity, actions) {
     pastExtraDetail = '去年在钱财或业绩分配上容易遇到同行分流、人情破费或意外开销，显得“流水在走但留存偏薄”。';
   }
 
-  // 当下所处阶段（仅一句话点明，不展开流年细析）
-  let currentStageLabel = '平稳过渡阶段';
-  let currentStageNote = '你目前正处在今年整体节奏的平稳过渡节点，适合边观察边理顺手头重点。';
+  // 当下所处阶段（与模块 03 的 60 / 50 五档标尺严格同源）
+  const curQuad = classifyDualTrack(curSlice.feelScore, curSlice.resultScore);
+  const stageMap = {
+    dual_high: {
+      label: '顺势推进阶段',
+      note: '你目前正处在全年阻力相对较小的推进节点，之前筹备好的事可以稳步往前落。'
+    },
+    feel_high_result_low: {
+      label: '蓄力沉淀阶段',
+      note: '你目前正处在心态渐稳、默默打基础的蓄力节点，重点在于攒本事和理关系，不急于求快。'
+    },
+    feel_low_result_high: {
+      label: '压力测试阶段',
+      note: '你目前正处在机会与消耗并存的压力测试节点，能拿到产出，但要防着精力过快透支。'
+    },
+    steady_balanced: {
+      label: '平稳过渡阶段',
+      note: '你目前正处在今年整体节奏的平稳过渡节点，适合边观察边理顺手头重点。'
+    },
+    dual_pressure: {
+      label: '整理减负阶段',
+      note: '你目前正处在全年的承压整理节点，核心任务是先卸下不必要的消耗、稳住基本盘。'
+    }
+  };
+  let currentStageLabel = stageMap[curQuad].label;
+  let currentStageNote = stageMap[curQuad].note;
   if (curSlice.tensions.includes('dayun_transition')) {
     currentStageLabel = '换轨适应阶段';
     currentStageNote = (futureQuad === 'dual_high' || futureQuad === 'steady_balanced')
       ? '你目前正处在新旧大周期交替的过渡节点，眼下还在磨合适应，熬过交接后未来一年的整体走势会明显转顺。'
       : '你目前正处在大周期交替的适应期，内外节奏都在重新磨合，不必急着一步到位。';
-  } else if (curSlice.feelScore < 48 && curSlice.resultScore < 52) {
-    currentStageLabel = '整理减负阶段';
-    currentStageNote = '你目前正处在全年的承压整理节点，核心任务是先卸下不必要的消耗、稳住基本盘。';
-  } else if (curSlice.feelScore < 52 && curSlice.resultScore >= 56) {
-    currentStageLabel = '压力测试阶段';
-    currentStageNote = '你目前正处在机会与消耗并存的压力测试节点，能拿到产出，但要防着精力过快透支。';
-  } else if (curSlice.resultScore >= 62 && curSlice.feelScore >= 58) {
-    currentStageLabel = '顺势推进阶段';
-    currentStageNote = '你目前正处在全年阻力相对较小的推进节点，之前筹备好的事可以稳步往前落。';
-  } else if (curSlice.feelScore >= 58 && curSlice.resultScore < 55) {
-    currentStageLabel = '蓄力沉淀阶段';
-    currentStageNote = '你目前正处在心态渐稳、默默打基础的蓄力节点，重点在于攒本事和理关系，不急于求快。';
   }
 
   // 心理感受 vs 现实结果对照解读（与五档状态严格同源，确保进度条、双轨解读与年度基调完全自洽）
@@ -2991,20 +3113,17 @@ function buildCareerReportData(natal, identity, actions) {
     surfaceVsRootNote = '从内外表现来看，外界变化与自身节奏联动较紧，保持规律作息、把决定拆成小步试错，整体都在可控范围内。';
   }
 
-  // 6. 模块四：分身份 × 动作诉求中性推演（不锁死单一事件）
-  const scenarioBlocks = buildScenarioBlocks(identity, actions, futureTensions, futureQuad, curDecCtx.decTier);
-
-  // 7. 模块五：精简防坑与止损红线（精准筛选 2–3 条，总字数约 150–190 字）
-  const redLines = buildRedLines(futureTensions, curDecCtx.decTier, actions);
-
-  // 8. 模块六：未来 4 个月行动节奏提醒（支持多变体防重复）
-  const next4Months = computeNext4FlowMonths(natal, now).map(m => {
+  // 6. 先算未来 4 个月流月节奏，供模块 04 交叉校验是否存在正向/平稳窗口
+  const rawNext4 = computeNext4FlowMonths(natal, now);
+  const hasSmoothWindow = rawNext4.some(m => m.code === 'push_forward' || m.code === 'steady_accumulate');
+  const next4Months = rawNext4.map(m => {
     const tpl = FLOW_MONTH_TEMPLATES[m.code];
     const tipPool = tpl.tips[identity] || tpl.tips.salaried;
     const chosenTip = Array.isArray(tipPool)
       ? tipPool[m.variantIdx % tipPool.length]
       : tipPool;
     return {
+      code: m.code,
       monthHeading: m.monthHeading,
       dateRange: m.dateRange,
       solarTitle: m.solarTitle,
@@ -3014,12 +3133,30 @@ function buildCareerReportData(natal, identity, actions) {
     };
   });
 
+  // 7. 模块四：分身份 × 动作诉求 × futureQuad × 4个月实际窗口联动推演
+  const scenarioBlocks = buildScenarioBlocks(identity, actions, futureTensions, futureQuad, curDecCtx.decTier, hasSmoothWindow);
+
+  // 8. 模块五：精简防坑与止损红线（精准筛选 2–3 条，总字数约 150–190 字）
+  const redLines = buildRedLines(futureTensions, curDecCtx.decTier, actions);
+
   return {
+    reportCode: generateAnonymousReportCode(),
     generatedDate: `${curY}年${curM}月${curD}日`,
     identityObj: IDENTITY_OPTIONS.find(x => x.id === identity),
     actionObjs: ACTION_OPTIONS.filter(x => actions.includes(x.id)),
+    debugSummary: {
+      curDy: curDyInfo.dy,
+      curDecCtx,
+      usefulPick,
+      pastQuad, curQuad, futureQuad,
+      pastFeel, pastResult,
+      curFeel: curSlice.feelScore, curResult: curSlice.resultScore,
+      futureFeel, futureResult,
+      hasSmoothWindow,
+      rawNext4
+    },
     module1: {
-      careerEssence: SIXTY_CAREER_DB[natal.dayPillarKey],
+      careerEssence: getAdaptiveCareerEssence(natal.dayPillarKey, curDecCtx.decTier),
       earningText,
       bearingText,
       retentionText,
@@ -3051,15 +3188,23 @@ function buildCareerReportData(natal, identity, actions) {
   };
 }
 
-function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier) {
+function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier, hasSmoothWindow = true) {
   const blocks = [];
   const hasFriction = tensions.includes('shang_jian_guan') || tensions.includes('he_ban_yong_shen');
   const hasChange = tensions.includes('tian_ke_di_chong') || tensions.includes('core_pillar_clash') || tensions.includes('dayun_transition');
   const hasMoneyLeak = tensions.includes('jie_duo_cai') || tensions.includes('cai_ku_open') || tensions.includes('cai_huai_yin');
   const isSlow = tensions.includes('wet_earth_slow') || tensions.includes('dry_earth_block');
   const isWeak = (decTier === '偏弱' || decTier === '中和偏弱');
+  const isUpbeat = (futureQuad === 'dual_high');
+  const isDefensive = (futureQuad === 'dual_pressure');
+  const isBusyDrain = (futureQuad === 'feel_low_result_high');
+  const isBuildUp = (futureQuad === 'feel_high_result_low');
 
-  // 主身份专属推演块
+  const timingCue = hasSmoothWindow
+    ? '优先在后面 4 个月里节奏偏顺或平稳的月份集中推进与面谈'
+    : '先趁前几个月打磨筹备、控制节奏，等外部风向明朗再集中发力';
+
+  // 主身份专属推演块（全部 4 类身份均与模块 03 的 futureQuad 及模块 06 的 4 个月窗口严格对齐）
   if (identity === 'salaried') {
     const possibilities = [
       hasChange
@@ -3074,11 +3219,29 @@ function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier) {
     ];
     let advice = '';
     if (actions.includes('switch')) {
-      advice = '如果你正在考虑跳槽或转行，建议采取「先留守稳住现金流，再低调接触外部机会」的双轨策略：先把近两年的核心成果整理成清晰案例，优先在后面 4 个月里阻力较小的月份集中投递与面谈，不建议在情绪最疲惫时一时冲动裸辞。';
+      if (isUpbeat) {
+        advice = `未来一年整体走势偏顺，很适合主动争取更匹配的平台或职级跃升：先把近两年的核心成果整理成量化案例，${timingCue}；谈薪与定级时可以更有底气，同时走稳流程、拿到正式书面录用再提离职。`;
+      } else if (isDefensive) {
+        advice = `未来一年外部变动阻力偏高，建议坚持「先留守保现金流、宁稳勿急」的策略：低调更新简历观察行情，${timingCue}，切忌在情绪最疲惫时一时冲动裸辞。`;
+      } else {
+        advice = `如果你正在考虑跳槽或转行，建议采取「先留守稳住现金流，再低调接触外部机会」的双轨策略：先把近两年的核心成果整理成清晰案例，${timingCue}，不建议在未落袋前仓促裸辞。`;
+      }
     } else if (actions.includes('expand')) {
-      advice = '如果你考虑在上班之外尝试副业或准备创业，现阶段更适合从「低成本、不压货、靠手艺或信息差」的轻副业做起，先跑通前 10 个真实付费客户，再决定要不要投入更多时间和资金。';
+      advice = isUpbeat
+        ? `未来一年精力与外部反馈相对同步，上班之余很适合把看准的轻副业推进落地：从「不压货、靠手艺或信息差」的小闭环切入，${timingCue}，跑通前 10 个真实付费客户后再逐步放大。`
+        : `如果你考虑在上班之外尝试副业或准备创业，现阶段更适合先做低成本试水，${timingCue}，把主业稳定现金流当成底仓，切忌过早重资产投入。`;
     } else {
-      advice = '现阶段的核心策略是「稳住核心岗位价值、守好沟通边界」：重要工作节点尽量留下书面确认，把精力优先放在能直接体现个人不可替代性的任务上，减少卷入无意义的人事内耗。';
+      if (isUpbeat) {
+        advice = '未来一年整体顺手，不必只做被动防守：在守好日常交付的同时，适合主动争取能见度更高的核心项目、述职机会或关键人信任，把好周期转化成实打实的职级与口碑积累。';
+      } else if (isBusyDrain) {
+        advice = '未来一年任务和机会并存但精力消耗偏快，核心策略是「抓高价值交付、果断减掉低效杂活」：重要工作节点尽量留下书面确认，学会向上对齐优先级，避免靠熬夜硬扛。';
+      } else if (isBuildUp) {
+        advice = '未来一年心态渐稳但短期升迁变现偏慢，最划算的做法是借平台练内功：沉淀拿得出手的代表项目、拓展跨部门靠谱人脉，把根基扎牢，等待下一波窗口释放。';
+      } else if (isDefensive) {
+        advice = '未来一年以「稳住核心岗位价值、守好沟通边界」为先：重要节点留好文字记录，优先完成最直接影响考核的主线任务，少卷入无意义的人事站队与情绪内耗。';
+      } else {
+        advice = '现阶段适合「稳中求进、守好沟通边界」：把精力集中在最能体现个人不可替代性的主线工作上，重要协作留书面确认，循序渐进积累口碑与话语权。';
+      }
     }
     blocks.push({ title: '职场上班族 · 未来一年走向与决策准则', possibilities, advice });
   } else if (identity === 'business') {
@@ -3095,9 +3258,15 @@ function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier) {
     ];
     let advice = '';
     if (actions.includes('expand')) {
-      advice = isWeak || futureQuad === 'dual_pressure'
-        ? '如果你正盘算扩店、招人或铺新项目，未来一年更适合「小步试错、严控重资产投入」：先把现有业务的利润率和回款周期理顺，任何新扩张都先设好止损上限，宁可慢半拍也别把流动资金全押进去。'
-        : '如果你准备做业务扩张，可以优先围绕已有老客户做延伸产品或轻资产合作，扩张前确保账上留足至少 6 个月以上的固定开销安全垫。';
+      advice = isWeak || isDefensive
+        ? `如果你正盘算扩店、招人或铺新项目，未来一年更适合「小步试错、严控重资产投入」：先把现有业务的利润率和回款周期理顺，${timingCue}，任何新扩张都先设好止损上限，宁可慢半拍也别把流动资金全押进去。`
+        : `如果你准备做业务扩张，未来一年具备一定的推进条件：可以优先围绕已有老客户做延伸产品或轻资产合作，${timingCue}，同时确保账上留足至少 6 个月以上的固定开销安全垫。`;
+    } else if (isUpbeat) {
+      advice = '未来一年经营环境相对顺手，在守住回款和成本底线的前提下，很适合主动回访老客做复购升级、适度推出高毛利新品，把顺风期的流水稳稳沉淀成账上净利润。';
+    } else if (isBusyDrain) {
+      advice = '未来一年订单和事务都不算少，但亲力亲为容易把自己耗垮：经营重心放在「抓大单、理顺分工与标准化交付」，把重复性杂活交给团队或外包，同时盯紧应收账款。';
+    } else if (isBuildUp) {
+      advice = '未来一年回款和转化节奏偏缓，更适合把功夫花在内部练兵：优化产品结构、梳理老客复购体系与控制固定开销，把毛利率和口碑做厚，不急着盲目砸钱冲规模。';
     } else {
       advice = '经营重心建议牢牢盯住两件事：一是「催回款、控库存、砍掉只赚吆喝不赚钱的耗人业务」，二是「把核心流程沉淀下来」，降低对单个员工或单一渠道的过度依赖。';
     }
@@ -3112,7 +3281,18 @@ function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier) {
         ? '如果同时接太多琐碎低价单，个人精力很容易被切碎，导致没时间开发高价值客户。'
         : '只要守住稳定的内容输出或老客维护，个人口碑仍有稳步放大的空间。'
     ];
-    let advice = '自由职业最怕「靠熬夜硬换单子」。建议未来一年做好三件小事：开工前白纸黑字定好服务范围与分期/定金比例；行情平淡期抓紧整理代表作与报价单，逐步淘汰耗神又低价的客户；同时留出一笔独立的应急生活金，心态稳了议价底气才会足。';
+    let advice = '';
+    if (isUpbeat) {
+      advice = `未来一年状态和外部反馈都比较顺，很适合把个人服务往「高客单、标准化」方向升级：${timingCue}，敢于淘汰低价耗神单、适度优化报价，同时把好口碑沉淀成固定复购老客。`;
+    } else if (isBusyDrain) {
+      advice = '未来一年单量和机会并不缺，最需要防的是「靠熬夜硬换单子」：开工前白纸黑字定好服务范围、改稿次数与定金比例，学会筛选预算匹配的客户，把精力留给高性价比项目。';
+    } else if (isBuildUp) {
+      advice = `未来一年心态更稳但成单节奏偏慢，正好用来打磨拿得出手的代表作与报价体系：${timingCue}，稳住现有老客转介绍，不必因短期淡季而焦虑乱降价。`;
+    } else if (isDefensive) {
+      advice = '未来一年外部波动偏多，自由职业的首要准则是「守好定金底线与现金备用金」：未收定金不盲目铺大工作量，优先维系付款爽快的老客户，减少被边界模糊的新单消耗精力。';
+    } else {
+      advice = '自由职业贵在稳住节奏：开工前白纸黑字定好服务范围与分期/定金比例；平时持续整理代表作与报价单，逐步淘汰耗神又低价的客户，并留出一笔独立的应急生活金，议价底气才会足。';
+    }
     blocks.push({ title: '自由职业 / 个人单干 · 接单节奏与决策准则', possibilities, advice });
   } else if (identity === 'job_seeking') {
     const possibilities = [
@@ -3123,7 +3303,14 @@ function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier) {
         ? '期间你可能会重新权衡目标城市、行业赛道，或者在“先稳住收入”和“再等等理想机会”之间做取舍。'
         : '面试中对方会格外看重你解决具体问题的实在案例，而不只是泛泛的履历头衔。'
     ];
-    let advice = '建议把求职目标分成「保底稳现金流」和「理想发力方向」两档，避免只死磕一类窄岗位把自己困住。投递节奏上，把最用心的定制简历和人脉内推集中在后面 4 个月里阻力较小的窗口，平时保持规律作息，状态松弛时面试通过率反而更高。';
+    let advice = '';
+    if (isUpbeat) {
+      advice = `未来一年整体求职势头相对偏顺，可以把目标适当放宽到更有成长空间的好平台：梳理好 2–3 个可量化的代表项目，${timingCue}，积极动用老同事与行业内推，面试谈薪时不必过度压低预期。`;
+    } else if (isDefensive) {
+      advice = `未来一年外部筛选偏严、周期容易拉长，建议把求职策略调整为「先保底稳现金流、再图后续跃升」：接受务实的过渡岗位或项目制切入，${timingCue}，同时管好备用金和作息心态。`;
+    } else {
+      advice = `建议把求职目标分成「保底稳现金流」和「理想发力方向」两档，避免只死磕一类窄岗位把自己困住。投递节奏上，${timingCue}，平时保持规律作息，状态松弛时面试通过率反而更高。`;
+    }
     blocks.push({ title: '待业 / 求职转型 · 破局思路与决策准则', possibilities, advice });
   }
 
@@ -3137,7 +3324,7 @@ function buildScenarioBlocks(identity, actions, tensions, futureQuad, decTier) {
         ? '合作方可能因自身主业或家庭精力分散，导致原本说好的投入和执行节奏打折扣，甚至出现中途调整股权或拆伙的可能。'
         : '如果双方能力真正互补、且角色边界清晰，小规模试水合作仍有磨合出成绩的机会。'
     ];
-    const partnerAdvice = (hasMoneyLeak || isWeak)
+    const partnerAdvice = (hasMoneyLeak || isWeak || isDefensive)
       ? '结合你当下的节律状态，对外合伙或投资建议坚持「宁小勿大、先试后合」：尽量避免仅凭熟人情面就重仓投钱或替项目做担保；更适合先以单个项目分成、轻投入试跑 3–6 个月，并且无论关系多熟，出资比例、权责分工、财务共管与中途退出机制都必须提前落到纸面。'
       : '评估合伙或对外投资时，核心不是看对方画的蓝图有多大，而是核实三点：对方最坏情况下的兜底能力、财务账目是否公开透明、以及如果合作不及预期怎么体面退出。建议先用不影响正常生活的闲钱小步验证。';
     blocks.push({ title: '专项决策准则 · 合伙、入股与对外投资', possibilities: partnerPossibilities, advice: partnerAdvice });
@@ -3289,9 +3476,42 @@ function runCareerAssessment() {
 function renderReportView(res) {
   const { cityName, applyDst, unknownTime, tstInfo, natal, report } = res;
 
-  // 顶部铭牌
+  // 顶部铭牌（含匿名随机编号）
+  document.getElementById('reportCodeBadge').textContent = `编号：${report.reportCode}`;
   document.getElementById('reportDateBadge').textContent = `评估日期：${report.generatedDate}`;
   document.getElementById('reportHeadline').textContent = `${report.identityObj.title} · 个人事业发展预测与决策辅助`;
+
+  // 同步微信号隐藏开关状态
+  const wxRow = document.getElementById('wechatContactRow');
+  if (wxRow) wxRow.classList.toggle('hidden', APP_STATE.hideWechat);
+
+  // 渲染仅顾问可见的后台算理速查条（.no-print，绝不进入长图）
+  const dbg = report.debugSummary;
+  const pillarsTxt = natal.pillars.map(p => `${p.gan}${p.zhi}`).join(' ');
+  const wxTxt = WX_ORDER.map(w => `${w}${natal.wxPct[w]}%`).join(' · ');
+  const formTxt = natal.natalFormations.length ? natal.natalFormations.map(f => `${f.name}(+${f.bonus})`).join('、') : '无';
+  const dyFormTxt = dbg.curDecCtx.dyFormations.length ? dbg.curDecCtx.dyFormations.map(f => f.name).join('、') : '无';
+  const attTxt = natal.monthAttenuation > 0 ? `折损 ${Math.round(natal.monthAttenuation * 100)}%` : '无折损';
+  const climateFlagTxt = natal.isWinterWarmOrHot
+    ? '冬月木火成势(反推扶抑)'
+    : (natal.isSummerCoolOrWet
+      ? '夏月金水成片(反推扶抑)'
+      : (natal.needsSummerCool ? '夏月真燥(调候水)' : (natal.needsWinterWarm ? '冬月真寒(调候火)' : '常规扶抑')));
+  document.getElementById('consultantDebugBar').innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-white/15">
+      <span class="font-semibold text-brass-200">顾问后台算理速查（仅本机可见，导出长图自动隐藏）</span>
+      <span class="font-mono text-stone-300">${report.reportCode} · ${unknownTime ? '三柱模式' : '四柱模式'}</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
+      <div><span class="text-stone-400">四柱干支：</span><strong class="text-white">${pillarsTxt}</strong>（日主 ${natal.dayPillarKey} · 本气得地：${natal.monthStrong ? '是' : '否'}）</div>
+      <div><span class="text-stone-400">原局五行：</span>${wxTxt}</div>
+      <div><span class="text-stone-400">合会与修正：</span>${formTxt} ｜ 孤令${attTxt} ｜ 多根+${natal.multiRootBonus}</div>
+      <div><span class="text-stone-400">原局旺衰喜忌：</span><strong>${natal.strengthTier}(${natal.supportScore.toFixed(1)})</strong> · 喜 ${natal.primaryUseful.join('')} ${natal.bufferUseful.length ? '(辅' + natal.bufferUseful.join('') + ')' : ''} · 忌 ${natal.avoidElements.join('')}</div>
+      <div><span class="text-stone-400">当前大运(${dbg.curDy.pillar})：</span><strong>${dbg.curDecCtx.decTier}(${dbg.curDecCtx.decSupportScore})</strong> · 喜 ${dbg.curDecCtx.decUseful.join('')} ${dbg.curDecCtx.decBuffer.length ? '(辅' + dbg.curDecCtx.decBuffer.join('') + ')' : ''} · 忌 ${dbg.curDecCtx.decAvoid.join('')} ｜ 大运合会：${dyFormTxt}</div>
+      <div><span class="text-stone-400">调候与推荐：</span>${climateFlagTxt} ｜ 模块02行业：<strong>${dbg.usefulPick.join('、')}</strong></div>
+      <div class="sm:col-span-2"><span class="text-stone-400">双轨与流月：</span>过去(${dbg.pastFeel}/${dbg.pastResult} ${dbg.pastQuad}) · 当下(${dbg.curFeel}/${dbg.curResult} ${dbg.curQuad}) · 未来(${dbg.futureFeel}/${dbg.futureResult} ${dbg.futureQuad}) ｜ 近4月：${dbg.rawNext4.map(m => `${m.monthHeading}:${m.code}`).join(' / ')}</div>
+    </div>
+  `;
 
   const fmtOff = (n) => (n >= 0 ? `+${n.toFixed(1)}` : n.toFixed(1));
   const timeCalibrationStr = unknownTime
@@ -3690,9 +3910,13 @@ function copyBriefReport() {
     return;
   }
   const { cityName, report } = APP_STATE.lastResult;
+  const wechatTail = APP_STATE.hideWechat
+    ? `全年12个月的深度事业分析和决策辅助：可联系我们获取一对一的全年逐月就业与事业推算、事业机会点与风险点决策辅助等深度分析服务。`
+    : `全年12个月的深度事业分析和决策辅助：可联系我们获取一对一的全年逐月就业与事业推算、事业机会点与风险点决策辅助等深度分析服务（顾问微信：AlanLeeFans，备注「事业决策」）。`;
+
   const lines = [
     `【VIKIVI MANASE · 事业建议 · 发展预测 · 决策辅助】`,
-    `评估日期：${report.generatedDate} · 出生地校准：${cityName}`,
+    `报告编号：${report.reportCode} · 评估日期：${report.generatedDate} · 出生地校准：${cityName}`,
     `当前身份：${report.identityObj.title} · 关注：${report.actionObjs.map(a => a.title).join('、')}`,
     `────────────────`,
     `一、在事业上你的性格与习惯`,
@@ -3715,7 +3939,7 @@ function copyBriefReport() {
     `五、预测未来4个月内的事业变动`,
     ...report.module6.months.map(m => `• ${m.solarTitle}【${m.label}】：${m.tip}`),
     `────────────────`,
-    `全年12个月的深度事业分析和决策辅助：可联系我们获取一对一的全年逐月就业与事业推算、事业机会点与风险点决策辅助等深度分析服务。`
+    wechatTail
   ].join('\n');
 
   const fallbackCopy = () => {
